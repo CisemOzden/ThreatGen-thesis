@@ -1,0 +1,320 @@
+{
+  "Spoofing": [
+    {
+      "name": "EVSE identity spoofing",
+      "category": "Spoofing",
+      "description": "Spoof the EVSE identity to steal the FW. Can be used to reverse engineering and attack",
+      "target": [
+        "N1 [CDN]"
+      ],
+      "mitigations": [],
+      "id": "a2a185b8-4343-4ebe-bf48-4b3287b9f059"
+    },
+    {
+      "name": "Insider signing malicious FW",
+      "category": "Spoofing",
+      "description": "An insider with access to the code-signing key signs malicious firmware, so it passes signature verification and is accepted by EVSEs as legitimate.",
+      "target": [
+        "N2 [FW Dev]"
+      ],
+      "mitigations": [
+        {
+          "name": "",
+          "description": "Separation of duties/Logging write-only",
+          "type": ""
+        }
+      ],
+      "id": "47426efe-4f78-48cd-8db1-e57698a45ebe"
+    },
+    {
+      "name": "Weak update verification bypass",
+      "category": "Spoofing",
+      "description": "Bypass the weak signature verification to install a malicious FW",
+      "target": [
+        "N5 [Update Process]"
+      ],
+      "mitigations": [
+        {
+          "name": "",
+          "description": "Provide remediation for this threat or a reason if status is N/A",
+          "type": ""
+        }
+      ],
+      "id": "23080b04-ec8d-46ba-b5bf-1825e6299e26"
+    },
+    {
+      "name": "CDN spoofing",
+      "category": "Spoofing",
+      "description": "Network attacks on the local network (e.g., MitM, DNS poisoning, ARP spoofing, ...)",
+      "target": [
+        "N6 [User PC]"
+      ],
+      "mitigations": [],
+      "id": "42c86d4d-9c60-4e8d-a6bc-05714f912468"
+    }
+  ],
+  "Repudiation": [
+    {
+      "name": "Update repudiation",
+      "category": "Repudiation",
+      "description": "An insider sysadmin push an update and delete the logs",
+      "target": [
+        "N1 [CDN]"
+      ],
+      "mitigations": [
+        {
+          "name": "",
+          "description": "Separation of duties\nBlock FW backtracking",
+          "type": ""
+        }
+      ],
+      "id": "17056223-c6f2-48fb-9646-2aa7832b98ca"
+    }
+  ],
+  "Denial of Service": [
+    {
+      "name": "Flooding",
+      "category": "Denial of Service",
+      "description": "Flooding attack to prevent the new FW distribution",
+      "target": [
+        "N1 [CDN]"
+      ],
+      "mitigations": [],
+      "id": "f3ae6bd4-0446-475c-a563-f905ce6e8c21"
+    },
+    {
+      "name": "ECU brick",
+      "category": "Denial of Service",
+      "description": "A malicious update corrupts the ECU's status, bricking it",
+      "target": [
+        "N5 [Update Process]"
+      ],
+      "mitigations": [],
+      "id": "e2b8d075-d64c-4d14-bb75-8ac6c9c5c298"
+    },
+    {
+      "name": "CAN bus flooding",
+      "category": "Denial of Service",
+      "description": "A compromised ECU floods the CAN-bus, interrupting other operations",
+      "target": [
+        "N5 [Update Process]"
+      ],
+      "mitigations": [],
+      "id": "af7e57e3-149f-4f02-9df9-8c444f3ae800"
+    },
+    {
+      "name": "Jamming",
+      "category": "Denial of Service",
+      "description": "Jamming the  signal disrupts the network and the possibility for an update",
+      "target": [
+        "F6 [FW]"
+      ],
+      "mitigations": [],
+      "id": "82dfde32-7d78-470e-928d-f6219ef757e3"
+    },
+    {
+      "name": "Jamming",
+      "category": "Denial of Service",
+      "description": "Jamming the  signal disrupts the network and the possibility for an update",
+      "target": [
+        "F7 [Firmware, Update command]"
+      ],
+      "mitigations": [],
+      "id": "3a98dd81-e94c-499b-8ed0-249138787aa3"
+    }
+  ],
+  "Tampering": [
+    {
+      "name": "At-rest FW tampering",
+      "category": "Tampering",
+      "description": "Exploit a server's vulnerability to tamper with the FW being distributed",
+      "target": [
+        "N1 [CDN]"
+      ],
+      "mitigations": [],
+      "id": "61485e7b-c017-47b3-bae2-cb5677fa9b70"
+    },
+    {
+      "name": "FW tampering before production",
+      "category": "Tampering",
+      "description": "An insider inserts malicious code into the EV FW",
+      "target": [
+        "N2 [FW Dev]"
+      ],
+      "mitigations": [],
+      "id": "7a0a03a4-a8c0-47f9-89d8-8907f917e3b1"
+    },
+    {
+      "name": "Malicious code inclusion",
+      "category": "Tampering",
+      "description": "A developer injects malicious code into the firmware source; without adequate peer review and static analysis it is built into the offline update package and deployed to EVSEs.",
+      "target": [
+        "N2 [FW Dev]"
+      ],
+      "mitigations": [
+        {
+          "name": "",
+          "description": "Peer review/Static Analysis tools",
+          "type": ""
+        }
+      ],
+      "id": "cbf92e31-af02-42c8-87f5-ac8844591b07"
+    },
+    {
+      "name": "Supply chain tampering",
+      "category": "Tampering",
+      "description": "Tamper with a TPL to insert a vulnerability in the EVSE",
+      "target": [
+        "N4 [TPL]"
+      ],
+      "mitigations": [],
+      "id": "2579e75c-b211-4093-9e83-44f4e9171033"
+    },
+    {
+      "name": "File Tampering",
+      "category": "Tampering",
+      "description": "The computer is infected and the FW file can be arbitrarily modified",
+      "target": [
+        "N6 [User PC]"
+      ],
+      "mitigations": [],
+      "id": "880da9ae-a334-4e1c-9f74-ac771bed2fdd"
+    },
+    {
+      "name": "In-transit FW tampering",
+      "category": "Tampering",
+      "description": "Network tampering attack (e.g., MitM) to tamper with the FW in-transit",
+      "target": [
+        "F6 [FW]"
+      ],
+      "mitigations": [],
+      "id": "7fddb657-958f-4412-bc28-49d1d3ecfbd5"
+    },
+    {
+      "name": "Update command tampering",
+      "category": "Tampering",
+      "description": "Network tampering attack (e.g., MitM) to tamper with the FW in-transit or the update command in general",
+      "target": [
+        "F7 [Firmware, Update command]"
+      ],
+      "mitigations": [],
+      "id": "82874a23-1fc8-419a-ac40-b1324bb70f57"
+    },
+    {
+      "name": "FW Downgrade",
+      "category": "Tampering",
+      "description": "Updating with an old signed FW to exploit known vulnerabilities",
+      "target": [
+        "F7 [Firmware, Update command]"
+      ],
+      "mitigations": [],
+      "id": "f4d3c2af-f2f4-433a-bd10-4cb4f4a9a321"
+    },
+    {
+      "name": "Update with Malicious cable",
+      "category": "Tampering",
+      "description": "An attacker uses a malicious cable or interposer during the wired update to perform a man-in-the-middle attack, altering the firmware image or update commands as they are transferred to the EVSE.",
+      "target": [
+        "F7 [Firmware, Update command]"
+      ],
+      "mitigations": [
+        {
+          "name": "",
+          "description": "Use trusted cables",
+          "type": ""
+        }
+      ],
+      "id": "e5f67adb-6751-4233-ab51-99134f57d560"
+    }
+  ],
+  "Information Disclosure": [
+    {
+      "name": "Keys extraction",
+      "category": "Information Disclosure",
+      "description": "Extraction of cryptographic keys using side-channel attacks",
+      "target": [
+        "N3 [HSM]"
+      ],
+      "mitigations": [
+        {
+          "name": "",
+          "description": "Use device-unique keys",
+          "type": ""
+        }
+      ],
+      "id": "2551a265-a17d-48ec-880d-fa60e592927d"
+    },
+    {
+      "name": "FW eavesdropping",
+      "category": "Information Disclosure",
+      "description": "If the protocol is clear-text, the attacker can eavesdrop and get the FW file to reverse-engineer",
+      "target": [
+        "F6 [FW]"
+      ],
+      "mitigations": [],
+      "id": "dd4fba89-9547-4cbd-8bf4-89655ffa5032"
+    },
+    {
+      "name": "Update command eavesdropping",
+      "category": "Information Disclosure",
+      "description": "If the protocol is clear-text, the attacker can eavesdrop and get the FW file to reverse-engineer",
+      "target": [
+        "F7 [Firmware, Update command]"
+      ],
+      "mitigations": [],
+      "id": "a9db7270-a819-418e-ab80-f058b9e58e93"
+    },
+    {
+      "name": "Media went missing/stolen",
+      "category": "Information Disclosure",
+      "description": "Leak FW file, credentials. May lead to downgrade attacks",
+      "target": [
+        "F7 [Firmware, Update command]"
+      ],
+      "mitigations": [],
+      "id": "27769fb5-3632-4ba2-b808-29cfd88bd03a"
+    }
+  ],
+  "Elevation of Privilege": [
+    {
+      "name": "Exploiting update process vulnerability",
+      "category": "Elevation of Privilege",
+      "description": "Exploiting a vulnerability in the update process to gain higher level access",
+      "target": [
+        "N5 [Update Process]"
+      ],
+      "mitigations": [],
+      "id": "6de0b874-2618-41f7-97e8-6aad282959ea"
+    },
+    {
+      "name": "Gain lateral movement to critical ECU",
+      "category": "Elevation of Privilege",
+      "description": "Use an update process' vulnerability to attack a critical ECU",
+      "target": [
+        "N5 [Update Process]"
+      ],
+      "mitigations": [],
+      "id": "85560836-07f5-404c-9f49-fe0f251f1f7f"
+    },
+    {
+      "name": "Replace bootloader",
+      "category": "Elevation of Privilege",
+      "description": "Use original vulnerability to flash a new bootloader and gain persistent access",
+      "target": [
+        "N5 [Update Process]"
+      ],
+      "mitigations": [],
+      "id": "33e369d4-c704-4863-8553-e3e3d20f6dd0"
+    },
+    {
+      "name": "Infected PC",
+      "category": "Elevation of Privilege",
+      "description": "Malware on the technician's PC tampers with the update payload and abuses the established connection to the EVSE to move laterally, gaining elevated access to the device.",
+      "target": [
+        "N6 [User PC]"
+      ],
+      "mitigations": [],
+      "id": "3f3fb482-da5a-4e28-9391-b0f0663dcd9b"
+    }
+  ]
+}

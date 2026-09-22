@@ -1,0 +1,128 @@
+Loaded 64 threats for diagram_1 from output/fw_update/final_all_d1.json
+Loaded 36 threats for diagram_2 from output/fw_update/final_all_d2.json
+Skipping diagram_1 for testing purposes.
+
+=== diagram_2 / Denial of Service ===
+Recall: 0.30  Precision: 0.93  F1: 0.45
+Reason:
+ Recall: 0.30 (1 correct + 1 partial*0.5, out of 5 ground truth threats)
+Precision: 0.93 (1 correct + 1 partial*0.5 + 5 valid-extra, out of 7 produced)
+F1: 0.45
+Missed: 3, Invalid/hallucinated extra: 0
+
+-- Matched pairs (recall basis) --
+[MISSED] 'ECU brick' at ['N5']: No LLM threat found at this anchor.
+[MISSED] 'CAN bus flooding' at ['N5']: No LLM threat found at this anchor.
+[MISSED] 'Jamming' at ['F7']: No LLM threat found at this anchor.
+[CORRECT] GT: 'Flooding' <-> LLM: 'Resource Exhaustion via High Volume or Malformed Requests' at ['N1'] | name_match=yes, mitigation=reasonable, score=2.5/3.0 — The candidate describes the same flooding/resource exhaustion attack as the ground truth, and rate limiting, request validation, and traffic monitoring plausibly mitigate high‑volume or malformed request floods.
+[PARTIAL] GT: 'Jamming' <-> LLM: 'Flooding of Firewall Communication Flow' at ['F6'] | name_match=partial, mitigation=reasonable, score=2.0/3.0 — The ground truth is RF signal jamming (a physical-layer attack) while the candidate describes an application/network-layer traffic flood (related denial-of-service outcome but different mechanism), and a velocity check would reasonably mitigate the described traffic flood though it would not address RF jamming.
+
+-- Unmatched LLM threats (precision basis) --
+[VALID-EXTRA] 'Resource Exhaustion via Connection Flooding and Malformed Requests' at ['N2 [FW Dev]']: Flooding a firewall development/process with many connections or malformed requests to exhaust memory/CPU or connection tables is a realistic DoS vector and the mitigations are appropriate.
+[VALID-EXTRA] 'Flooding of Availability Notification Flow' at ['F5 [Availability\nNotification]']: A high-rate flood of availability-notification packets could overwhelm the notification/CDN handling path and block legitimate alerts, and rate-limiting/throttling is a sensible mitigation.
+[VALID-EXTRA] 'Resource exhaustion via excessive requests' at ['N6 [User PC]']: If an attacker can misuse the Maintenance Operator's PC to trigger many firmware downloads to a user PC, that could saturate the user PC's network/CPU/storage and throttling of firmware commands is a reasonable control.
+[VALID-EXTRA] 'Denial of service via resource consumption' at ['N3 [HSM]']: HSMs have finite crypto throughput and can be DoSed by excessive operation requests, so load distribution and monitoring are practical and valid mitigations.
+[VALID-EXTRA] 'External Process Resource Exhaustion' at ['N4 [TPL]']: Sending a high volume of requests to a TPL/external process to exhaust its resources is a common resource-exhaustion attack and rate-limiting/monitoring is an appropriate defense.
+
+=== diagram_2 / Elevation of Privilege ===
+Recall: 0.38  Precision: 0.90  F1: 0.53
+Reason:
+ Recall: 0.38 (1 correct + 1 partial*0.5, out of 4 ground truth threats)
+Precision: 0.90 (1 correct + 1 partial*0.5 + 3 valid-extra, out of 5 produced)
+F1: 0.53
+Missed: 2, Invalid/hallucinated extra: 0
+
+-- Matched pairs (recall basis) --
+[MISSED] 'Gain lateral movement to critical ECU' at ['N5']: No LLM threat found at this anchor.
+[MISSED] 'Replace bootloader' at ['N5']: No LLM threat found at this anchor.
+[CORRECT] GT: 'Exploiting update process vulnerability' <-> LLM: 'Unauthorized Access to Update Process' at ['N5'] | name_match=yes, mitigation=reasonable, score=2.5/3.0 — The candidate describes the same update-process exploitation (unauthorized updates leading to arbitrary code/firmware), and requiring strong authentication plus integrity checks plausibly and directly mitigates that attack.
+[PARTIAL] GT: 'Infected PC' <-> LLM: 'Unauthorized Access to User PC Functions' at ['N6'] | name_match=partial, mitigation=reasonable, score=2.0/3.0 — The candidate is related (compromise/privilege escalation) but focuses on forged messages over an unencrypted flow rather than tampering-with-updates and lateral movement; RBAC helps limit unauthorized admin access but does not address message forgery or lack of transport/authentication, so it's only a partial mitigation.
+
+-- Unmatched LLM threats (precision basis) --
+[VALID-EXTRA] 'Unauthorized Access to FW Dev Functions' at ['N2 [FW Dev]']: A firmware development process exposed on internal or external networks can be exploited to invoke privileged developer functions if authentication and access controls are weak, so this is a coherent, realistic threat.
+[VALID-EXTRA] 'Unauthorized Access to Manufacturer Functions' at ['N1 [CDN]']: A vulnerability in the communication flow between a developer node and a CDN/central node could allow command injection or spoofing that grants access to manufacturer-only functions if requests are not properly authenticated and integrity-protected.
+[VALID-EXTRA] 'Unauthorized Access to Maintenance Functions' at ['N7 [Maintenance Operator]']: If Availability Notifications are sent unprotected over a public network, interception or replay of tokens/credentials could let an attacker impersonate the maintenance operator or otherwise trigger unauthorized maintenance actions, making this a realistic threat.
+
+=== diagram_2 / Information Disclosure ===
+Recall: 0.25  Precision: 1.00  F1: 0.40
+Reason:
+ Recall: 0.25 (1 correct + 0 partial*0.5, out of 4 ground truth threats)
+Precision: 1.00 (1 correct + 0 partial*0.5 + 4 valid-extra, out of 5 produced)
+F1: 0.40
+Missed: 3, Invalid/hallucinated extra: 0
+
+-- Matched pairs (recall basis) --
+[MISSED] 'Keys extraction' at ['N3']: No LLM threat found at this anchor.
+[MISSED] 'Update command eavesdropping' at ['F7']: No LLM threat found at this anchor.
+[MISSED] 'Media went missing/stolen' at ['F7']: No LLM threat found at this anchor.
+[CORRECT] GT: 'FW eavesdropping' <-> LLM: 'Unencrypted Data Exposure in Transit' at ['F6'] | name_match=yes, mitigation=reasonable, score=2.5/3.0 — Both describe eavesdropping on unencrypted data in transit (exposing firmware/sensitive data), and using TLS directly mitigates interception by encrypting the flow.
+
+-- Unmatched LLM threats (precision basis) --
+[VALID-EXTRA] 'Unencrypted Data Transmission Vulnerability' at ['F1 []']: A firmware developer pushing data to a CDN can cross a trust boundary and, if sent without encryption, could be intercepted and read, so this is a coherent, realistic threat.
+[VALID-EXTRA] 'Unencrypted Data Exposure in Transit' at ['F5 [Availability\nNotification]']: An Availability Notification sent unencrypted over a public network to a maintenance operator could be intercepted and disclose system availability/status, making this a plausible interception risk.
+[VALID-EXTRA] 'Unencrypted Data Transmission' at ['F3 [FW download\ncommand]']: A firmware-download command sent from a maintenance operator to a user PC without encryption could realistically be intercepted and expose operational commands or configurations, so the threat is plausible.
+[VALID-EXTRA] 'Unencrypted Sensitive Data Transmission' at ['F4 [Keys]']: Transmitting cryptographic keys from an HSM to an update process in plaintext would be a critical confidentiality failure allowing an attacker in the same zone to capture keys, so this is a plausible threat.
+NOTE: 'Repudiation' has no ground truth entries for diagram_2 — scoring against an empty reference.
+
+=== diagram_2 / Repudiation ===
+Recall: 0.00  Precision: 1.00  F1: 0.00
+Reason:
+ Recall: 0.00 (0 correct + 0 partial*0.5, out of 1 ground truth threats)
+Precision: 1.00 (0 correct + 0 partial*0.5 + 6 valid-extra, out of 6 produced)
+F1: 0.00
+Missed: 0, Invalid/hallucinated extra: 0
+
+-- Matched pairs (recall basis) --
+
+-- Unmatched LLM threats (precision basis) --
+[VALID-EXTRA] 'Unverified Action by CDN' at ['N1 [CDN]']: A CDN that has the ability to distribute or trigger firmware/EVSE-related actions but lacks sufficient logging or audit trails can realistically repudiate actions, so this is a coherent non-repudiation/auditability threat.
+[VALID-EXTRA] 'Untraceable Actions by FW Dev' at ['N2 [FW Dev]']: A firmware developer endpoint or process that receives updates/commands without receipt mechanisms or logging could plausibly deny reception or changes, which is a valid non-repudiation concern.
+[VALID-EXTRA] 'Undocumented Firmware Transactions' at ['N6 [User PC]']: A user PC involved in firmware transfer that lacks logs or confirmations could credibly repudiate having sent or received updates, making the threat technically and operationally plausible.
+[VALID-EXTRA] 'Unverified Command Reception by Update Process' at ['N5 [Update Process]']: An update process that accepts firmware and key updates without provenance-logging or source verification can plausibly deny receipt or attribution, so the threat is coherent.
+[VALID-EXTRA] 'Unverified Action Notification' at ['N7 [Maintenance Operator]']: A maintenance operator without receipt acknowledgments or logging for availability notifications can legitimately dispute having received notifications, making this a plausible auditability issue.
+[VALID-EXTRA] 'External Entity Action Denial' at ['N4 [TPL]']: An external TPL process performing actions without logging or signatures can plausibly repudiate those actions, and requiring logs and digital signatures is a sensible mitigation, so the threat is realistic.
+
+=== diagram_2 / Spoofing ===
+Recall: 0.30  Precision: 0.90  F1: 0.45
+Reason:
+ Recall: 0.30 (1 correct + 1 partial*0.5, out of 5 ground truth threats)
+Precision: 0.90 (1 correct + 1 partial*0.5 + 3 valid-extra, out of 5 produced)
+F1: 0.45
+Missed: 3, Invalid/hallucinated extra: 0
+
+-- Matched pairs (recall basis) --
+[MISSED] 'Update repudiation' at ['N1']: No LLM threat found at this anchor.
+[MISSED] 'Insider signing malicious FW' at ['N2']: No LLM threat found at this anchor.
+[MISSED] 'Weak update verification bypass' at ['N5']: No LLM threat found at this anchor.
+[CORRECT] GT: 'EVSE identity spoofing' <-> LLM: 'CDN Impersonation' at ['N1'] | name_match=yes, mitigation=reasonable, score=2.5/3.0 — Both describe identity/impersonation attacks in the firmware delivery chain (EVSE vs CDN) so they are the same general attack class, and using TLS and strong identity verification plausibly mitigates impersonation attacks.
+[PARTIAL] GT: 'CDN spoofing' <-> LLM: 'User Command Spoofing' at ['N6'] | name_match=partial, mitigation=reasonable, score=2.0/3.0 — The candidate is a spoofing/impersonation/network attack like the ground truth but targets a different actor and channel (User PC commands over public network versus CDN on the local network), and mutual authentication plus encryption appropriately addresses the described impersonation/interception mechanism.
+
+-- Unmatched LLM threats (precision basis) --
+[VALID-EXTRA] 'User PC Impersonation via Forged Commands' at ['N6 [User PC]']: If firmware update/download requests are transmitted without encryption or strong identity checks, an attacker on the network or with access to intermediary systems can forge requests and impersonate the User PC to the CDN or Maintenance Operator.
+[VALID-EXTRA] 'Process Impersonation' at ['N4 [TPL]']: If the data flow between the TPL process (N4) and FW Dev process (N2) is unencrypted and lacks mutual authentication, an attacker with network or host access can spoof the TPL process and inject false inclusion data.
+[VALID-EXTRA] 'Maintenance Operator Impersonation' at ['N7 [Maintenance Operator]']: If availability notifications from the Maintenance Operator to the CDN travel over a public network without integrity protection or identity verification, an attacker can forge such notifications to impersonate the Maintenance Operator.
+
+=== diagram_2 / Tampering ===
+Recall: 0.44  Precision: 1.00  F1: 0.62
+Reason:
+ Recall: 0.44 (4 correct + 0 partial*0.5, out of 9 ground truth threats)
+Precision: 1.00 (4 correct + 0 partial*0.5 + 4 valid-extra, out of 8 produced)
+F1: 0.62
+Missed: 5, Invalid/hallucinated extra: 0
+
+-- Matched pairs (recall basis) --
+[MISSED] 'At-rest FW tampering' at ['N1']: No LLM threat found at this anchor.
+[MISSED] 'Malicious code inclusion' at ['N2']: No LLM threat found at this anchor.
+[MISSED] 'File Tampering' at ['N6']: No LLM threat found at this anchor.
+[MISSED] 'FW Downgrade' at ['F7']: No LLM threat found at this anchor.
+[MISSED] 'Update with Malicious cable' at ['F7']: No LLM threat found at this anchor.
+[CORRECT] GT: 'FW tampering before production' <-> LLM: 'Unauthorized Modification of Firmware' at ['N2'] | name_match=yes, mitigation=reasonable, score=2.5/3.0 — The candidate describes the same insider/pre-production firmware modification and proposes access controls, code reviews, and version control which plausibly and directly mitigate that risk.
+[CORRECT] GT: 'Supply chain tampering' <-> LLM: 'Unauthorized Modification of External Process Data' at ['N4'] | name_match=yes, mitigation=reasonable, score=2.5/3.0 — The candidate maps to supply-chain/TPL tampering by describing unauthorized modification of the external process and recommends access controls and cryptographic integrity checks that appropriately address insertion of malicious code.
+[CORRECT] GT: 'In-transit FW tampering' <-> LLM: 'Unauthorized alteration of firmware updates' at ['F6'] | name_match=yes, mitigation=reasonable, score=2.5/3.0 — The candidate describes a MitM alteration of firmware in transit between CDN and PC and recommends encryption and integrity verification (checksums/hashes) which are plausible mitigations for in-transit tampering.
+[CORRECT] GT: 'Update command tampering' <-> LLM: 'Unauthorized Modification of Firmware Update Command' at ['F7'] | name_match=yes, mitigation=reasonable, score=2.5/3.0 — The candidate matches update-command tampering via network interception and proposes encryption/integrity checks plus firmware authenticity verification, which directly mitigates modification of update commands and payloads.
+
+-- Unmatched LLM threats (precision basis) --
+[VALID-EXTRA] 'Unauthorized Modification of Firmware Data' at ['F1 []']: A man-in-the-middle attack modifying firmware in transit between a firmware developer process and a CDN is technically feasible if the channel lacks encryption and integrity protections.
+[VALID-EXTRA] 'Unauthorized modification of availability notifications' at ['F5 [Availability\nNotification]']: Intercepting and altering availability notifications between a CDN and a maintenance operator over an unprotected public channel is a realistic threat that could cause incorrect operator actions if messages are not authenticated and encrypted.
+[VALID-EXTRA] 'Unauthorized modification of command data' at ['F3 [FW download\ncommand]']: Tampering with a firmware download command to redirect a client to malicious firmware is plausible if the command channel lacks confidentiality and authentication, and the client doesn't verify firmware signatures.
+[VALID-EXTRA] 'Modification of Update Process Data' at ['N5 [Update Process]']: An attacker with internal network access exploiting vulnerabilities in an update process to change configuration or data is a credible threat unless integrity controls and access restrictions are in place.

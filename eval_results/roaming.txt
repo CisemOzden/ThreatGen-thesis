@@ -1,0 +1,559 @@
+Loaded 73 threats for diagram_1 from output/roaming/threats_final_d1.json
+WARNING: couldn't parse a diagram number from filename 'output/roaming/threats_final_d1_audit.json', skipping.
+WARNING: couldn't parse a diagram number from filename 'output/roaming/threats_final_d1_temp.json', skipping.
+WARNING: couldn't parse a diagram number from filename 'output/roaming/threats_final_d1_temp_2.json', skipping.
+Loaded 70 threats for diagram_2 from output/roaming/threats_final_d2.json
+WARNING: couldn't parse a diagram number from filename 'output/roaming/threats_final_d2_audit.json', skipping.
+WARNING: couldn't parse a diagram number from filename 'output/roaming/threats_final_d2_temp.json', skipping.
+WARNING: couldn't parse a diagram number from filename 'output/roaming/threats_final_d2_temp_2.json', skipping.
+Loaded 71 threats for diagram_3 from output/roaming/threats_final_d3.json
+WARNING: couldn't parse a diagram number from filename 'output/roaming/threats_final_d3_audit.json', skipping.
+WARNING: couldn't parse a diagram number from filename 'output/roaming/threats_final_d3_temp.json', skipping.
+WARNING: couldn't parse a diagram number from filename 'output/roaming/threats_final_d3_temp_2.json', skipping.
+
+=== diagram_1 / Denial of Service ===
+Recall (strict): 1.00  Precision (strict): 1.00  F1 (strict): 1.00
+Reason:
+ Recall (strict, exact mechanism):  1.00  (1/1)
+Recall (lenient, +partial):        1.00  (1+0/1)
+Precision (strict):                1.00  (1+15/16)
+Precision (lenient):               1.00  (1+0+15/16)
+F1 strict / lenient:               1.00 / 1.00
+Mechanism-miss (matched anchor, wrong mechanism): 0
+No-candidate miss (no anchor match at all): 0
+Invalid/hallucinated extra: 0
+
+-- Matched pairs --
+[CORRECT] GT: 'Flooding' <-> LLM: 'Resource Exhaustion of Broker Process' at ['N8'] | mitigation=adequate — Both describe the same volumetric flooding/DoS mechanism: an attacker sends a high volume of requests/connections to exhaust the broker's resources and prevent legitimate sessions from being brokered.
+
+-- Unmatched LLM threats (precision basis) --
+[VALID-EXTRA] 'Resource Exhaustion of Server ISO15118' at ['N2 [Server ISO15118]']: Flooding a Server ISO15118 with a high volume of seemingly legitimate requests is a coherent, realistic resource-exhaustion (DoS) vector and the suggested mitigations are appropriate.
+[VALID-EXTRA] 'Exhaustion of OCPP Client Processing Capacity' at ['N1 [OCPP Client]']: Overwhelming an OCPP client with many commands (or forged commands) can exhaust its processing/queueing resources and is a realistic attack against charging-point software.
+[VALID-EXTRA] 'Resource Exhaustion of API' at ['N9 [API]']: APIs are common targets for volumetric request floods that cause denial of service, and rate-limiting, auth, caching and throttles are standard mitigations.
+[VALID-EXTRA] 'Resource Exhaustion of CPMS API' at ['N5 [API]']: A CPMS API can be overloaded by excessive requests in the same way as other APIs, making resource exhaustion a plausible threat with sensible mitigations.
+[VALID-EXTRA] 'Resource Exhaustion of NAP API' at ['N12 [API]']: The NAP API can be subject to high-request floods that degrade service; per-client quotas, rate-limits and load balancing are appropriate mitigations.
+[VALID-EXTRA] 'Disruption of communication medium between EV and EVSE' at ['F1 [Control loop]']: Interfering with the communications medium between EV and EVSE (ISO15118 control loop) via jamming or physical disruption is a realistic availability threat and the mitigations are sensible.
+[VALID-EXTRA] 'Disruption of cmd/status flow' at ['F2 [cmd/status]']: Disrupting the cmd/status flow between OCPP client and server by blocking or intercepting the channel is a coherent availability threat and the recommended redundancy and messaging guarantees address it.
+[VALID-EXTRA] 'Disruption of cmd/status flow' at ['F4 [cmd/status]']: Preventing cmd/status messages between a mobile app and backend API (e.g., via network disruption) is a realistic disruption scenario and reliable delivery plus offline caching mitigates it.
+[VALID-EXTRA] 'Disruption of Communication Flow' at ['F6 [Deal/CP]']: Interfering with the communication channel between API and Broker (Deal/CP) is a plausible availability risk for message-driven architectures and persistent, authenticated messaging and failover are suitable mitigations.
+[VALID-EXTRA] 'Disruption of communication flow' at ['F10 [Deal/CP]']: Disrupting communications between CPMS API and EMP API is a realistic inter-service availability risk and authenticated persistent queuing, monitoring and fail-safes are appropriate responses.
+[VALID-EXTRA] 'Disruption of communication flow between Broker and API' at ['F11 [Deal/C]']: Interrupting the Broker–API channel is a credible availability threat in message-oriented systems and redundancy plus authenticated, persistent queues correctly address it.
+[VALID-EXTRA] 'Disruption of communication flow' at ['F12 [Prices]']: Jamming or severing links between CPMS and NAP APIs (affecting Prices) is a realistic attack on availability and the proposed monitoring, redundancy and physical protections are reasonable mitigations.
+[VALID-EXTRA] 'Disruption of communication flow' at ['F13 [Prices]']: Disrupting the Broker–API path (affecting price flows) via physical or network means is feasible and mitigations like backup paths, monitoring and persistent messaging are appropriate.
+[VALID-EXTRA] 'Resource Exhaustion of Client Process' at ['N3 [Client ISO15118]']: Sending many requests to a Client ISO15118 process to exhaust its resources is a coherent DoS threat for in-vehicle/edge software and rate-limits/authentication are suitable defenses.
+[VALID-EXTRA] 'Denial of Service through resource exhaustion of the Mobile App' at ['N7 [Mobile App]']: A mobile app can be made unresponsive by excessive legitimate-looking requests or resource-heavy operations, and per-user quotas, validation and throttling are valid mitigations.
+Recall (lenient): 1.00  Precision (lenient): 1.00  F1 (lenient): 1.00
+
+=== diagram_1 / Elevation of Privilege ===
+Recall (strict): 0.00  Precision (strict): 0.80  F1 (strict): 0.00
+Reason:
+ Recall (strict, exact mechanism):  0.00  (0/2)
+Recall (lenient, +partial):        0.00  (0+0/2)
+Precision (strict):                0.80  (0+8/10)
+Precision (lenient):               0.80  (0+0+8/10)
+F1 strict / lenient:               0.00 / 0.00
+Mechanism-miss (matched anchor, wrong mechanism): 2
+No-candidate miss (no anchor match at all): 0
+Invalid/hallucinated extra: 0
+
+-- Matched pairs --
+[MISS] GT: 'Lateral movement' <-> LLM: 'Unauthorized Access to Admin Functions' at ['N5'] | mitigation=None — GT describes lateral movement/pivoting from a compromised API into adjacent backend services via trust relationships and network position. The candidate describes a missing/incorrect role-based authorization that allows normal users to call admin functions. These are different exploitation vectors (network pivoting and trust abuse vs. broken authorization checks within the API) and fixing one would not necessarily fix the other.
+[MISS] GT: 'Free charging' <-> LLM: 'Lateral Movement to Bank Interface' at ['N9'] | mitigation=None — GT is about tampering with the server's charging logic to whitelist or bypass charges (internal modification of billing behavior). The candidate describes pivoting/unauthorized access to a Bank interface to perform banking operations. Although both lead to financial gain, the root vulnerabilities and attack paths differ (internal logic tampering vs. unauthorized access to an external/adjacent financial system).
+
+-- Unmatched LLM threats (precision basis) --
+[VALID-EXTRA] 'Unauthorized Access to Server Functions' at ['N2 [Server ISO15118]']: This is technically coherent: flaws in the client/control loop or OCPP client can allow crafted messages to reach an ISO15118 server and bypass authorization to initiate sessions or change settings.
+[VALID-EXTRA] 'Unauthorized Access to API Functions' at ['N9 [API]']: APIs commonly suffer from missing or incorrect authorization checks, letting attackers craft requests to invoke higher-privilege endpoints, so this threat is realistic.
+[VALID-EXTRA] 'Unauthorized Access to Higher Privilege API Functions' at ['N12 [API]']: An attacker exploiting API or broker vulnerabilities to access higher-privilege functions (e.g., pricing/admin) is a plausible and commonly observed threat scenario.
+[VALID-EXTRA] 'Unauthorized Command Execution' at ['N4 [OCPP Server]']: Impersonation of an OCPP client over the cmd/status flow can allow unauthorized commands if mutual authentication and per-command authorization are absent, making this a plausible threat.
+[VALID-EXTRA] 'Unauthorized Access to Broker Functions' at ['N8 [Broker]']: If the broker accepts requests forwarded from an API layer without proper auth, crafted requests could reach broker functions, so this scenario is technically plausible.
+[VALID-EXTRA] 'Unauthorized Access to Client Functions' at ['N3 [Client ISO15118]']: Vulnerabilities in an ISO15118 client implementation could allow bypassing auth or control checks and executing privileged client-side functions, so the threat is realistic.
+[VALID-EXTRA] 'Unauthorized Access to Mobile App Functionality' at ['N7 [Mobile App]']: Mobile apps frequently expose logic flaws or insufficient server-side enforcement that allow attackers to bypass client-side auth and access admin features, making this plausible.
+[VALID-EXTRA] 'Unauthorized Access to Price Data' at ['N12 [API]']: APIs that lack strict authorization can enable attackers to read/modify price records, so unauthorized changes to price data via the API are a credible threat.
+Recall (lenient): 0.00  Precision (lenient): 0.80  F1 (lenient): 0.00
+
+=== diagram_1 / Information Disclosure ===
+Recall (strict): 0.00  Precision (strict): 0.85  F1 (strict): 0.00
+Reason:
+ Recall (strict, exact mechanism):  0.00  (0/3)
+Recall (lenient, +partial):        0.00  (0+0/3)
+Precision (strict):                0.85  (0+11/13)
+Precision (lenient):               0.85  (0+0+11/13)
+F1 strict / lenient:               0.00 / 0.00
+Mechanism-miss (matched anchor, wrong mechanism): 0
+No-candidate miss (no anchor match at all): 3
+Invalid/hallucinated extra: 2
+
+-- Matched pairs --
+[MISSED] 'Sessions data disclosure' at ['N5']: No LLM threat found at this anchor.
+[MISSED] 'Sessions data disclosure' at ['N8']: No LLM threat found at this anchor.
+[MISSED] 'Business intel leak' at ['N12']: No LLM threat found at this anchor.
+
+-- Unmatched LLM threats (precision basis) --
+[VALID-EXTRA] 'Unencrypted Control Loop Data Exposure' at ['F1 [Control loop]']: An unencrypted control-loop (ISO15118) channel between server and client is a realistic threat that would allow interception of charging session data if not protected by TLS or equivalent.
+[VALID-EXTRA] 'Unencrypted Command/Status Data Exposure' at ['F2 [cmd/status]']: OCPP cmd/status traffic sent without encryption across trust boundaries is a credible threat enabling eavesdropping on commands and status messages.
+[VALID-EXTRA] 'Unencrypted Data in Transit' at ['F4 [cmd/status]']: Unencrypted mobile-app ↔ API communications are a common and realistic interception risk for user commands and status data if TLS is not enforced.
+[VALID-EXTRA] 'Unencrypted Data in Transit' at ['F5 []']: API ↔ Bank traffic sent without encryption plausibly exposes sensitive financial/transaction data to network adversaries and is a valid concern.
+[VALID-EXTRA] 'Unencrypted Data Exposure in Transit' at ['F6 [Deal/CP]']: An unencrypted Deal/CP flow between API and Broker across trust boundaries is a coherent threat that could leak sensitive negotiation or contract data.
+[VALID-EXTRA] 'Unencrypted Data Exposure in Transit' at ['F10 [Deal/CP]']: Inter-API (CPMS ↔ EMP) calls sent unencrypted are a realistic attack vector for interception of deal/CP information and warrant TLS/mTLS protections.
+[VALID-EXTRA] 'Unencrypted Data Transmission' at ['F11 [Deal/C]']: Unencrypted API ↔ Broker communication is a plausible threat that could allow attackers on the network to read or tamper with exchanged data.
+[VALID-EXTRA] 'Unencrypted Data Transmission' at ['F12 [Prices]']: Prices transmitted from CPMS API to NAP API over a public network without encryption plausibly allows unauthorized interception of sensitive pricing information.
+[VALID-EXTRA] 'Unencrypted Data Exposure' at ['F13 [Prices]']: An unencrypted Prices flow from Broker to API across trust boundaries is a technically coherent threat that could expose pricing data in transit.
+[VALID-EXTRA] 'Unencrypted Data Exposure in Internal Communication' at ['F9 []']: Even internal links such as OCPP Server to API, if unencrypted, plausibly allow insider or lateral-movement attackers to intercept sensitive information.
+[INVALID/HALLUCINATED] 'Unencrypted Data Exposure in Transit' at ['F3 []']: The described pairing of an OCPP client and an ISO15118 server for a direct unencrypted flow is technically inconsistent with typical protocol roles and thus not a coherent threat as stated.
+[INVALID/HALLUCINATED] 'Unencrypted Data Exposure in User-Mobile App Communication' at ['F8 []']: Communication between a user and a mobile app is a local UI interaction rather than a network flow that can be secured with TLS, so describing it as an unencrypted transit threat is technically misplaced.
+[VALID-EXTRA] 'Unencrypted Data Exposure' at ['F7 []']: An API communicating with a Prices store over an unencrypted channel plausibly risks exposure of pricing data and is a legitimate network-in-transit threat.
+Recall (lenient): 0.00  Precision (lenient): 0.85  F1 (lenient): 0.00
+
+=== diagram_1 / Repudiation ===
+Recall (strict): 1.00  Precision (strict): 1.00  F1 (strict): 1.00
+Reason:
+ Recall (strict, exact mechanism):  1.00  (1/1)
+Recall (lenient, +partial):        1.00  (1+0/1)
+Precision (strict):                1.00  (1+10/11)
+Precision (lenient):               1.00  (1+0+10/11)
+F1 strict / lenient:               1.00 / 1.00
+Mechanism-miss (matched anchor, wrong mechanism): 0
+No-candidate miss (no anchor match at all): 0
+Invalid/hallucinated extra: 0
+
+-- Matched pairs --
+[CORRECT] GT: 'Session closing repudiation' <-> LLM: 'Action Origin Denial and Unverified Action Submission' at ['N5'] | mitigation=adequate — Both describe the same root vulnerability: repudiation due to insufficient non-repudiation/logging and lack of verifiable authenticated acknowledgements (one case is denying receipt of a STOP_SESSION, the other is denying having sent a command). Fixing non-repudiation (logged signed identities, acknowledgements, immutable audit) would address both.
+
+-- Unmatched LLM threats (precision basis) --
+[VALID-EXTRA] 'Unverified Command Execution and Lack of Action Attribution' at ['N3 [Client ISO15118]']: This is technically coherent because ISO15118 flows can lack message-level non-repudiation and inadequate logging would allow a client to plausibly deny having sent a specific command unless signatures/immutable logs are used.
+[VALID-EXTRA] 'Lack of Receipt Verification and Acknowledgment Logging' at ['N2 [Server ISO15118]']: A server-side component without receipt acknowledgments or robust logging can realistically claim it never received a message, so requiring cryptographic ACKs and tamper-evident logs is a valid mitigation.
+[VALID-EXTRA] 'Unverified Command Origin and Action Denial due to Lack of Logging' at ['N1 [OCPP Client]']: OCPP commonly relies on WebSocket/TLS without message-level signatures, so an OCPP client could dispute having sent a command if logging and non-repudiation are not enforced.
+[VALID-EXTRA] 'Unverified Command Receipt and Action Denial due to Lack of Logging' at ['N4 [OCPP Server]']: An OCPP server that does not produce cryptographically bound receipts or centralized immutable logs could feasibly deny receiving specific client commands, making the threat realistic.
+[VALID-EXTRA] 'Unverifiable Command Origin and Mobile App Action Denial' at ['N7 [Mobile App]']: Mobile apps that lack strong authentication, request signing, and secure tamper-evident logging can allow users to repudiate actions, so the described threat and mitigations are plausible.
+[VALID-EXTRA] 'Unverifiable Transaction Initiation and Bank Transaction Denial' at ['N10 [Bank]']: If the integration between an API and a bank lacks signed requests and signed receipts with immutable audit trails, either party could deny a transaction, so this threat is technically plausible.
+[VALID-EXTRA] 'Unverified Action Submission and Lack of Action Attribution' at ['N9 [API]']: An API forwarding commands to a broker without preserving cryptographically protected origin assertions or immutable logs could deny or be unable to prove command origin, making the threat realistic.
+[VALID-EXTRA] 'Lack of Receipt Confirmation and Untraceable Broker Command Reception' at ['N8 [Broker]']: Brokers that do not emit signed acknowledgments or maintain tamper-evident receipt logs can plausibly deny having received messages, so the threat and mitigations are coherent.
+[VALID-EXTRA] 'Lack of Receipt Confirmation and Logging for Price Updates' at ['N12 [API]']: Unacknowledged price update exchanges between zones without message authentication or logging would permit disputation of receipt, so this is a realistic concern requiring signed ACKs and logging.
+[VALID-EXTRA] 'User action denial due to lack of logging' at ['N6 [User]']: Without authenticated session binding and tamper-evident logging on the mobile app, users can plausibly repudiate actions, so the threat and recommended mitigations are sensible.
+Recall (lenient): 1.00  Precision (lenient): 1.00  F1 (lenient): 1.00
+
+=== diagram_1 / Spoofing ===
+Recall (strict): 1.00  Precision (strict): 1.00  F1 (strict): 1.00
+Reason:
+ Recall (strict, exact mechanism):  1.00  (2/2)
+Recall (lenient, +partial):        1.00  (2+0/2)
+Precision (strict):                1.00  (2+8/10)
+Precision (lenient):               1.00  (2+0+8/10)
+F1 strict / lenient:               1.00 / 1.00
+Mechanism-miss (matched anchor, wrong mechanism): 0
+No-candidate miss (no anchor match at all): 0
+Invalid/hallucinated extra: 0
+
+-- Matched pairs --
+[CORRECT] GT: 'EMP impersonation' <-> LLM: 'Broker Impersonation' at ['N8'] | mitigation=adequate — Both describe impersonation of a system component by forging messages/credentials (GT: stolen key to impersonate EMP; Candidate: forged broker messages due to lack of identity verification/encryption). They share the same root vulnerability and exploitation technique — lack of authentication/message integrity — so fixing one fixes the other.
+[CORRECT] GT: 'CPO/Hub spoofing' <-> LLM: 'API Impersonation' at ['N9'] | mitigation=adequate — Both describe spoofing/impersonation of a participant to send fraudulent requests/invoices by exploiting missing trust verification and encryption. The exploit mechanism (identity spoofing/forged requests, optionally enabled by lack of encryption) is the same, so mitigating authentication and transport security addresses both.
+
+-- Unmatched LLM threats (precision basis) --
+[VALID-EXTRA] 'Server ISO15118 Impersonation' at ['N2 [Server ISO15118]']: An on-path attacker or compromised component could plausibly impersonate an ISO15118 server and return forged responses to an EV client and adjacent OCPP components when authentication/encryption are absent.
+[VALID-EXTRA] 'OCPP Client Impersonation' at ['N1 [OCPP Client]']: A spoofed OCPP client can realistically send unauthorized commands or status to an OCPP server and upstream services if client authentication is weak or missing.
+[VALID-EXTRA] 'Mobile App Impersonation' at ['N7 [Mobile App]']: Creating a malicious mobile app or forging API requests to impersonate the legitimate app and deceive users or the backend is a realistic threat when app verification and API authentication are inadequate.
+[VALID-EXTRA] 'API Impersonation' at ['N5 [API]']: A compromised or spoofed API can plausibly send forged requests to other APIs, brokers, or servers if mutual authentication and integrity protections are not enforced.
+[VALID-EXTRA] 'API Identity Spoofing' at ['N12 [API]']: An attacker impersonating a pricing API to inject falsified price data into a CPMS or price store is a realistic attack when signatures, authentication, and integrity checks are missing.
+[VALID-EXTRA] 'Client Impersonation' at ['N3 [Client ISO15118]']: Impersonating an ISO15118 client to send forged messages to the ISO15118 server is technically coherent and feasible without mutual authentication and transport security.
+[VALID-EXTRA] 'User Identity Spoofing' at ['N6 [User]']: Account takeover or creation of a fake user identity to access a mobile app is a plausible threat absent strong identity proofing and phishing-resistant multi-factor authentication.
+[VALID-EXTRA] 'Bank Identity Spoofing' at ['N10 [Bank]']: If the mobile app does not strongly authenticate and validate the bank's identity, an attacker could realistically spoof the bank and induce fraudulent transactions or data disclosure.
+Recall (lenient): 1.00  Precision (lenient): 1.00  F1 (lenient): 1.00
+
+=== diagram_1 / Tampering ===
+Recall (strict): 0.62  Precision (strict): 0.85  F1 (strict): 0.72
+Reason:
+ Recall (strict, exact mechanism):  0.62  (5/8)
+Recall (lenient, +partial):        0.75  (5+1/8)
+Precision (strict):                0.85  (5+6/13)
+Precision (lenient):               0.92  (5+1+6/13)
+F1 strict / lenient:               0.72 / 0.80
+Mechanism-miss (matched anchor, wrong mechanism): 0
+No-candidate miss (no anchor match at all): 2
+Invalid/hallucinated extra: 1
+
+-- Matched pairs --
+[MISSED] 'Traffic redirection' at ['N8']: No LLM threat found at this anchor.
+[MISSED] 'Chargers data poisoning' at ['N12']: No LLM threat found at this anchor.
+[PARTIAL] GT: 'Payload injection' <-> LLM: 'Unauthorized modification of API data' at ['N5'] | mitigation=adequate — GT describes generic payload injection into the application (injection via input processing to change behavior). Candidate describes unauthorized access to the API and altering data (auth/authorization bypass or improper access controls). These are related (both result in tampered data/behavior) but have different entry points and preconditions (injection vs auth/compromise), so fixing one would not necessarily fix the other.
+[CORRECT] GT: 'Command tampering' <-> LLM: 'Unauthorized Modification of Data in Transit' at ['F6'] | mitigation=adequate — Both describe a MitM tampering with commands/data in transit between API and Broker (modifying unencrypted traffic). The vulnerability and exploitation technique are the same.
+[CORRECT] GT: 'Command Tampering' <-> LLM: 'Unauthorized Modification of API Communication' at ['F10'] | mitigation=adequate — Both describe a MitM modifying API-to-API communication (lack of encryption/integrity on the N5–N9 channel). Same root vulnerability and exploitation technique.
+[CORRECT] GT: 'Commands tampering' <-> LLM: 'Unauthorized Modification of API Commands' at ['F11'] | mitigation=adequate — Both describe an attacker intercepting and modifying the API–Broker flow (MitM on unencrypted commands). Mechanism is the same.
+[CORRECT] GT: 'NAP database poisoning' <-> LLM: 'Data Integrity Compromise in Transit' at ['F12'] | mitigation=adequate — GT (NAP database poisoning via MitM) and candidate (modifying Prices flow in transit) both describe an in-transit tampering attack that alters price data before it reaches NAP — same mechanism.
+[CORRECT] GT: 'NAP database poisoning' <-> LLM: 'Unauthorized modification of data in transit' at ['F13'] | mitigation=adequate — Both describe MitM modification of the Prices flow crossing the trust boundary (Broker→API→NAP), i.e., in-transit tampering of pricing data — same exploitation technique.
+
+-- Unmatched LLM threats (precision basis) --
+[VALID-EXTRA] 'Unauthorized modification of control commands' at ['F1 [Control loop]']: Plausible — an attacker could intercept and modify control-loop ISO15118 messages if transport is unauthenticated/unencrypted, and the proposed mitigations are appropriate.
+[VALID-EXTRA] 'In-transit data modification of command/status flow' at ['F2 [cmd/status]']: Plausible — OCPP cmd/status traffic can be modified in transit if not protected by TLS/mutual auth, and the mitigations listed are appropriate.
+[VALID-EXTRA] 'Unauthorized modification of command/status data in transit' at ['F4 [cmd/status]']: Plausible — commands/status between a mobile app and backend API crossing trust boundaries can be altered in transit without strong transport/authentication and app-level integrity protections.
+[VALID-EXTRA] 'Unauthorized modification of data between API and Bank' at ['F5 []']: Plausible — API-to-bank flows are a realistic attack surface for modification if not protected by mutual TLS and transaction signing, and the mitigations are appropriate.
+[VALID-EXTRA] 'Unauthorized modification of process data' at ['N4 [OCPP Server]']: Plausible — an attacker on the internal network exploiting OCPP Server vulnerabilities to change configuration or operational parameters is realistic and the mitigations are suitable.
+[INVALID/HALLUCINATED] 'Unauthorized modification of command data in transit' at ['F3 []']: Implausible — OCPP client and an ISO15118 server are different protocol endpoints that do not typically speak directly to each other, so the described direct interception scenario is technically inconsistent.
+[VALID-EXTRA] 'Unauthorized modification of stored pricing data' at ['N11 [Prices]']: Plausible — an attacker with internal access could alter stored pricing data, and access control, auditing, and integrity protections are appropriate mitigations.
+Recall (lenient): 0.75  Precision (lenient): 0.92  F1 (lenient): 0.80
+
+=== diagram_2 / Denial of Service ===
+Recall (strict): 0.00  Precision (strict): 1.00  F1 (strict): 0.00
+Reason:
+ Recall (strict, exact mechanism):  0.00  (0/1)
+Recall (lenient, +partial):        0.00  (0+0/1)
+Precision (strict):                1.00  (0+14/14)
+Precision (lenient):               1.00  (0+0+14/14)
+F1 strict / lenient:               0.00 / 0.00
+Mechanism-miss (matched anchor, wrong mechanism): 0
+No-candidate miss (no anchor match at all): 1
+Invalid/hallucinated extra: 0
+
+-- Matched pairs --
+[MISSED] 'Flooding' at ['N8']: No LLM threat found at this anchor.
+
+-- Unmatched LLM threats (precision basis) --
+[VALID-EXTRA] 'Exhaustion of API Processing Capacity' at ['N9 [API]']: High-volume legitimate-looking API requests causing processing exhaustion is a realistic denial-of-service scenario and the mitigations are appropriate.
+[VALID-EXTRA] 'Resource Exhaustion of API' at ['N5 [API]']: Flooding an API to exhaust resources is a common attack vector and the described mitigations (rate limits, queuing, circuit breakers) are valid.
+[VALID-EXTRA] 'Exhaustion of Server Resources' at ['N2 [Server ISO15118]']: Overwhelming a Server ISO15118 with many requests is technically coherent and reasonable mitigations (quotas, velocity checks, suppressing expensive ops) apply.
+[VALID-EXTRA] 'Disruption of Communication Flow' at ['F1 [Control loop]']: Interfering with the communication medium of a control loop is a plausible threat and the suggested resilience and monitoring mitigations are appropriate.
+[VALID-EXTRA] 'Resource Exhaustion of OCPP Server' at ['N4 [OCPP Server]']: Resource exhaustion of an OCPP server via excessive commands is a realistic threat and per-client quotas, rate limiting, and resource accounting are suitable mitigations.
+[VALID-EXTRA] 'Disruption of cmd/status Flow' at ['F2 [cmd/status]']: Disruption of cmd/status flow between OCPP client and server via network interference is realistic and redundancy, monitoring, and buffering are valid mitigations.
+[VALID-EXTRA] 'Disruption of command/status flow' at ['F4 [cmd/status]']: Blocking command/status messages between a mobile app and API is a coherent availability threat and reliable delivery, retries, and local queuing are appropriate defenses.
+[VALID-EXTRA] 'Disruption of communication flow between Broker and API' at ['F5 [Deal/CP]']: Interfering with Broker–API communications is a plausible disruption and durable authenticated queues and multi-path communication are sensible mitigations.
+[VALID-EXTRA] 'Disruption of communication flow between API and Broker' at ['F7 [Deal/CP]']: Preventing messages between API and Broker is a realistic availability risk and using alternate paths, monitoring, and circuit-breakers is coherent mitigation advice.
+[VALID-EXTRA] 'Resource exhaustion via high volume requests' at ['N12 [API]']: High-volume requests to the NAP API causing exhaustion is a credible DoS scenario and rate limits, auth, caching, and velocity checks are appropriate mitigations.
+[VALID-EXTRA] 'Disruption of communication flow' at ['F8 [Prices]']: Disrupting CPMS API ⇄ NAP API communications is a plausible attack and durable queues, multi-paths, and circuit-breakers correctly address the risk.
+[VALID-EXTRA] 'Resource exhaustion via excessive requests to OCPP Server' at ['N4 [OCPP Server]']: Excessive requests to an OCPP Server causing unresponsiveness is realistic and the suggested throttles, auth, monitoring, and caching are appropriate mitigations.
+[VALID-EXTRA] 'Resource Exhaustion of Client Process' at ['N3 [Client ISO15118]']: Resource exhaustion of a Client ISO15118 process from many requests is technically plausible and process caps, validation, and isolation are valid defenses.
+[VALID-EXTRA] 'Resource Exhaustion of Process' at ['N2 [Server ISO15118]']: Overloading the Server ISO15118 with many requests is a coherent DoS threat and throttling, request validation, caching, and early rejection are suitable mitigations.
+Recall (lenient): 0.00  Precision (lenient): 1.00  F1 (lenient): 0.00
+
+=== diagram_2 / Elevation of Privilege ===
+Recall (strict): 0.50  Precision (strict): 0.90  F1 (strict): 0.64
+Reason:
+ Recall (strict, exact mechanism):  0.50  (1/2)
+Recall (lenient, +partial):        0.50  (1+0/2)
+Precision (strict):                0.90  (1+8/10)
+Precision (lenient):               0.90  (1+0+8/10)
+F1 strict / lenient:               0.64 / 0.64
+Mechanism-miss (matched anchor, wrong mechanism): 1
+No-candidate miss (no anchor match at all): 0
+Invalid/hallucinated extra: 0
+
+-- Matched pairs --
+[MISS] GT: 'Lateral movement' <-> LLM: 'Unauthorized Access to Admin Functions' at ['N5'] | mitigation=None — Ground truth describes lateral movement/pivoting into adjacent backend services using network position and trust relationships. The candidate describes a broken access-control/authorization vulnerability that lets a user invoke admin functions within the API. These are different exploitation techniques (network pivoting vs. access-control bypass), so fixing one would not necessarily fix the other.
+[CORRECT] GT: 'Free charging' <-> LLM: 'Unauthorized Access to API Functions' at ['N9'] | mitigation=adequate — Both describe unauthorized manipulation of server behavior via the API (lack of authentication/authorization) enabling privileged actions such as whitelisting or altering charging records — same root vulnerability and exploitation technique.
+
+-- Unmatched LLM threats (precision basis) --
+[VALID-EXTRA] 'Unauthorized Access to Server Functions' at ['N2 [Server ISO15118]']: Exploiting weaknesses in ISO15118 or missing authorization checks between ISO15118 and OCPP components could realistically allow unauthorized commands and admin access to the server.
+[VALID-EXTRA] 'Unauthorized Command Execution' at ['N4 [OCPP Server]']: An unencrypted cmd/status channel to an OCPP server could be intercepted or injected into, enabling unauthorized command execution if authentication/authorization are insufficient.
+[VALID-EXTRA] 'Lateral Movement from API to Bank' at ['N9 [API]']: If the API (N9) can forward requests to the Bank (N10) and that flow lacks proper authentication/authorization and encryption, an attacker could abuse it to perform unauthorized financial actions.
+[VALID-EXTRA] 'Unauthorized Access to Broker Functions' at ['N8 [Broker]']: A vulnerability in an API that allows crafted requests to reach a Broker could permit privilege escalation to broker admin functions if role checks are missing or bypassable.
+[VALID-EXTRA] 'Unauthorized Access to Higher Privilege API' at ['N12 [API]']: A flaw in one API component (N5) that allows forging or forwarding requests to a higher-privilege API (N12) could enable unauthorized access to NAP-zone functions if authorization is inadequate.
+[VALID-EXTRA] 'Unauthorized Access to Client Functionality' at ['N3 [Client ISO15118]']: Client-side vulnerabilities in an ISO15118 client could allow local or remote attackers to bypass client-enforced checks and trigger actions like starting sessions or reading vehicle data.
+[VALID-EXTRA] 'Unauthorized Access to Mobile App Functions' at ['N7 [Mobile App]']: Impersonation or credential theft leading to unauthorized mobile app access is a realistic threat if strong authentication, session management, and device attestation are not enforced.
+[VALID-EXTRA] 'Unauthorized Access to Stored Prices' at ['N12 [API]']: A missing authorization check in an API gateway to the Prices store would plausibly let attackers read or modify pricing data if RBAC and business-logic checks are not enforced.
+Recall (lenient): 0.50  Precision (lenient): 0.90  F1 (lenient): 0.64
+
+=== diagram_2 / Information Disclosure ===
+Recall (strict): 0.00  Precision (strict): 1.00  F1 (strict): 0.00
+Reason:
+ Recall (strict, exact mechanism):  0.00  (0/4)
+Recall (lenient, +partial):        0.00  (0+0/4)
+Precision (strict):                1.00  (0+10/10)
+Precision (lenient):               1.00  (0+0+10/10)
+F1 strict / lenient:               0.00 / 0.00
+Mechanism-miss (matched anchor, wrong mechanism): 0
+No-candidate miss (no anchor match at all): 4
+Invalid/hallucinated extra: 0
+
+-- Matched pairs --
+[MISSED] 'Sessions data disclosure' at ['N5']: No LLM threat found at this anchor.
+[MISSED] 'Verbose error disclosure' at ['N5']: No LLM threat found at this anchor.
+[MISSED] 'Sessions data disclosure' at ['N8']: No LLM threat found at this anchor.
+[MISSED] 'Business intel leak' at ['N12']: No LLM threat found at this anchor.
+
+-- Unmatched LLM threats (precision basis) --
+[VALID-EXTRA] 'Unencrypted Control Loop Data Exposure' at ['F1 [Control loop]']: Transmitting ISO15118 control loop data unencrypted over a public network is a realistic misconfiguration that would allow interception of charging session details.
+[VALID-EXTRA] 'Unencrypted Command and Status Data Exposure' at ['F2 [cmd/status]']: OCPP cmd/status traffic sent without encryption between EVSE and CPMS zones could realistically be intercepted and expose operational commands and states.
+[VALID-EXTRA] 'Unencrypted Command and Status Data Exposure' at ['F4 [cmd/status]']: Mobile app↔API cmd/status traffic sent unencrypted is a common and feasible vulnerability enabling MitM attackers to read or modify user commands.
+[VALID-EXTRA] 'Unencrypted API Data Exposure to External Actor' at ['F6 []']: An unencrypted API→Bank channel is a credible threat that could expose sensitive banking information in transit.
+[VALID-EXTRA] 'Unencrypted Data Exposure during Cross-Boundary Communication' at ['F5 [Deal/CP]']: Broker↔API communications crossing trust boundaries without encryption is a plausible vector for interception of sensitive data.
+[VALID-EXTRA] 'Unencrypted Data Transmission' at ['F7 [Deal/CP]']: Deal/CP data exchanged between Broker and API without encryption is a realistic confidentiality risk across trust boundaries.
+[VALID-EXTRA] 'Unencrypted Data Transmission' at ['F8 [Prices]']: Pricing data sent from CPMS API to NAP API unencrypted is a credible risk that could leak commercially sensitive information.
+[VALID-EXTRA] 'Unencrypted Data Transmission' at ['F11 []']: Unencrypted traffic between OCPP Server and API is a plausible exposure that would allow interception of operational or sensitive payloads.
+[VALID-EXTRA] 'Unencrypted Data Transmission' at ['F3 []']: An unencrypted flow between ISO15118 Server and OCPP Client on the same network or across segments could be intercepted, making this a realistic threat.
+[VALID-EXTRA] 'Unencrypted Data Exposure' at ['F9 []']: API↔Prices store communication without encryption is a believable misconfiguration that could allow unauthorized parties to read pricing data in transit.
+Recall (lenient): 0.00  Precision (lenient): 1.00  F1 (lenient): 0.00
+
+=== diagram_2 / Repudiation ===
+Recall (strict): 1.00  Precision (strict): 1.00  F1 (strict): 1.00
+Reason:
+ Recall (strict, exact mechanism):  1.00  (1/1)
+Recall (lenient, +partial):        1.00  (1+0/1)
+Precision (strict):                1.00  (1+10/11)
+Precision (lenient):               1.00  (1+0+10/11)
+F1 strict / lenient:               1.00 / 1.00
+Mechanism-miss (matched anchor, wrong mechanism): 0
+No-candidate miss (no anchor match at all): 0
+Invalid/hallucinated extra: 0
+
+-- Matched pairs --
+[CORRECT] GT: 'Session closing repudiation' <-> LLM: 'Unverified API Request Repudiation, Unverified Action Submission, and Lack of Logging for API Actions' at ['N5'] | mitigation=adequate — Both describe the same non‑repudiation mechanism: missing/insufficient authentication and logging for API actions (here the STOP_SESSION signal) allows a party to deny having sent or received the request. Fixing authentication/auditing/non‑repudiation would remediate both.
+
+-- Unmatched LLM threats (precision basis) --
+[VALID-EXTRA] 'Unattributed Command Execution and Lack of Action Attribution for Client Commands' at ['N3 [Client ISO15118]']: Lack of logging or non‑repudiation for an ISO15118 client is a realistic gap that would permit denial of commands and the proposed PKI/logging/HSM mitigations are appropriate.
+[VALID-EXTRA] 'Unverifiable Response Reception and Inadequate Proof of Receipt for Server ISO15118 Responses' at ['N2 [Server ISO15118]']: A server-side absence of verifiable receipts or audit trails for ISO15118 messages is a coherent threat and using signed receipts, integrity checks and tamper-evident logs is a practical mitigation.
+[VALID-EXTRA] 'Command Initiation Repudiation and Lack of Action Attribution for OCPP Client Commands' at ['N1 [OCPP Client]']: OCPP deployments can lack non‑repudiation and sufficient logging enabling client repudiation, and applying signatures, mutual authentication and audit logs correctly addresses the issue.
+[VALID-EXTRA] 'Status Response Repudiation and Unverified Actions from OCPP Server' at ['N4 [OCPP Server]']: An OCPP server that does not produce verifiable confirmations or maintain integrity-checked logs could plausibly repudiate actions, and recommendations (signatures, mutual TLS, receipts) are sensible.
+[VALID-EXTRA] 'Unverified Command Initiation and Mobile App Action Denial' at ['N7 [Mobile App]']: Mobile apps that send API commands without strong auth/logging can enable user repudiation, and client-side signing, MFA and tamper-evident logging are valid mitigations.
+[VALID-EXTRA] 'Broker Request Denial, Unverified Receipt of Actions, and Lack of Action Attribution for Broker Process' at ['N8 [Broker]']: Brokers that don't acknowledge or log messages can realistically repudiate sends/receives, and enforcing mTLS, signed acks, identity forwarding and immutable logs is appropriate.
+[VALID-EXTRA] 'Unproven Action Initiation and Unverified API Request Origin' at ['N9 [API]']: APIs lacking authentication and comprehensive logging can plausibly deny or be the subject of disputed requests, and mutual auth, origin validation and centralized immutable logs are reasonable mitigations.
+[VALID-EXTRA] 'Unverified Receipt of Pricing Information and Lack of Logging for Price Updates' at ['N12 [API]']: Unlogged price update handling by an API is a credible threat enabling denial or undetected tampering, and signed updates plus append-only timestamped logs appropriately mitigate it.
+[VALID-EXTRA] 'Untraceable bank transaction initiation' at ['N10 [Bank]']: A bank interface that does not produce signed receipts or maintain tamper-evident transaction logs could plausibly deny processing API-initiated transactions, and PKI/HSM-backed signatures and reconciliations are proper controls.
+[VALID-EXTRA] 'User Action Denial' at ['N6 [User]']: Users denying actions from a mobile app is a realistic repudiation threat when audit trails and device-backed signatures are missing, and hardware-backed keys plus audit logging are suitable mitigations.
+Recall (lenient): 1.00  Precision (lenient): 1.00  F1 (lenient): 1.00
+
+=== diagram_2 / Spoofing ===
+Recall (strict): 0.50  Precision (strict): 0.90  F1 (strict): 0.64
+Reason:
+ Recall (strict, exact mechanism):  0.50  (1/2)
+Recall (lenient, +partial):        1.00  (1+1/2)
+Precision (strict):                0.90  (1+8/10)
+Precision (lenient):               1.00  (1+1+8/10)
+F1 strict / lenient:               0.64 / 0.95
+Mechanism-miss (matched anchor, wrong mechanism): 0
+No-candidate miss (no anchor match at all): 0
+Invalid/hallucinated extra: 0
+
+-- Matched pairs --
+[PARTIAL] GT: 'EMP impersonation' <-> LLM: 'Broker Impersonation' at ['N8'] | mitigation=adequate — Both describe identity impersonation (authentication failure) but by different mechanisms: the GT specifically describes theft/ misuse of a cryptographic key to impersonate an EMP, whereas the candidate describes impersonation of the Broker by exploiting an unsecured flow / lack of channel- and message-level authentication. Fixing key compromise (e.g., rotate/revoke stolen keys) does not by itself prevent unauthenticated spoofing on an unsecured channel, and securing the channel without addressing key protection may still allow impersonation if keys are stolen.
+[CORRECT] GT: 'CPO/Hub spoofing' <-> LLM: 'API Impersonation' at ['N9'] | mitigation=adequate — Both describe the same root mechanism: spoofing/impersonation of an entity (CPO/hub vs API) due to lack of trust verification and encryption, enabling fraudulent requests/invoices. They rely on the same vulnerability class and would be addressed by the same fixes.
+
+-- Unmatched LLM threats (precision basis) --
+[VALID-EXTRA] 'Server ISO15118 Impersonation' at ['N2 [Server ISO15118]']: Impersonating the ISO15118 server to inject forged control messages is technically coherent and realistic when link-layer/encryption/authentication are missing, allowing an attacker to influence EV/EVSE behavior.
+[VALID-EXTRA] 'OCPP Client Impersonation' at ['N1 [OCPP Client]']: An attacker who can impersonate an OCPP client (EVSE) can feasibly send unauthorized commands or bogus status to the back-end and any local ISO15118 components if mutual authentication is absent.
+[VALID-EXTRA] 'OCPP Server Impersonation' at ['N4 [OCPP Server]']: OCPP server impersonation is a credible threat that can cause clients to accept malicious commands or relay false information to downstream APIs when server identity isn't strongly validated.
+[VALID-EXTRA] 'Mobile App Impersonation' at ['N7 [Mobile App]']: A fake mobile app or cloned client that communicates with the API and tricks users is a realistic attack vector if app integrity, TLS pinning, and user awareness controls are missing.
+[VALID-EXTRA] 'API Impersonation' at ['N5 [API]']: Impersonating an API to interact with brokers or OCPP servers is technically plausible and effective when mutual authentication and token validation are not enforced.
+[VALID-EXTRA] 'Client Identity Spoofing' at ['N3 [Client ISO15118]']: Spoofing the ISO15118 client to send forged control loop messages to the server is a valid threat when client authentication and message protections are absent.
+[VALID-EXTRA] 'User Identity Spoofing' at ['N6 [User]']: Using stolen credentials or session tokens to impersonate a user to a mobile app is a common, realistic threat mitigated by MFA and secure session management.
+[VALID-EXTRA] 'API Impersonation' at ['N12 [API]']: Impersonating an API to access or modify a pricing store is a coherent threat if strong API authentication, RBAC and request logging are not in place.
+Recall (lenient): 1.00  Precision (lenient): 1.00  F1 (lenient): 0.95
+
+=== diagram_2 / Tampering ===
+Recall (strict): 0.33  Precision (strict): 0.93  F1 (strict): 0.49
+Reason:
+ Recall (strict, exact mechanism):  0.33  (3/9)
+Recall (lenient, +partial):        0.44  (3+1/9)
+Precision (strict):                0.93  (3+11/15)
+Precision (lenient):               1.00  (3+1+11/15)
+F1 strict / lenient:               0.49 / 0.60
+Mechanism-miss (matched anchor, wrong mechanism): 0
+No-candidate miss (no anchor match at all): 5
+Invalid/hallucinated extra: 0
+
+-- Matched pairs --
+[MISSED] 'Charging profile tampernig' at ['N5']: No LLM threat found at this anchor.
+[MISSED] 'Traffic redirection' at ['N8']: No LLM threat found at this anchor.
+[MISSED] 'Charging profile tampering' at ['N8']: No LLM threat found at this anchor.
+[MISSED] 'Charging profile tampering' at ['N9']: No LLM threat found at this anchor.
+[MISSED] 'Chargers data poisoning' at ['N12']: No LLM threat found at this anchor.
+[PARTIAL] GT: 'Payload injection' <-> LLM: 'Unauthorized modification of process logic' at ['N5'] | mitigation=adequate — GT describes generic payload injection into the application (injecting malicious input/payload to tamper behavior). The candidate describes unauthorized modification of process logic by gaining privileged access to change code/deployments/configuration (administrative/deployment compromise). These are related (both result in tampered behavior) but are different entry points and exploitation techniques (input injection vs. unauthorized code/config modification), so fixing one would not necessarily fix the other.
+[CORRECT] GT: 'Commands tampering' <-> LLM: 'Unauthorized modification of data in transit' at ['F5'] | mitigation=adequate — Both describe a man-in-the-middle tampering of commands/data in transit between the API and Broker (intercepting and altering unencrypted flows to manipulate transaction/command details) — same vulnerability and exploitation technique.
+[CORRECT] GT: 'Command tampering' <-> LLM: 'Unauthorized modification of data in transit' at ['F7'] | mitigation=adequate — Both describe MitM tampering of data/commands in transit between Broker and API (modifying deal information in transit) — same attack mechanism.
+[CORRECT] GT: 'NAP database poisoning' <-> LLM: 'Unauthorized modification of API data' at ['F8'] | mitigation=adequate — Both describe a MitM modification of the Prices flow to alter pricing information that results in poisoning the NAP database — same mechanism (tampering the data-in-transit to corrupt the downstream database).
+
+-- Unmatched LLM threats (precision basis) --
+[VALID-EXTRA] 'Unauthorized modification of control commands' at ['F1 [Control loop]']: Intercepting and modifying control commands between ISO15118 endpoints across a trust boundary is technically feasible without encryption and would enable a Man-in-the-Middle to alter commands.
+[VALID-EXTRA] 'In-transit modification of command/status data' at ['F2 [cmd/status]']: An unencrypted OCPP client-server channel can be intercepted and modified, allowing an attacker to change commands or status messages in transit.
+[VALID-EXTRA] 'Unauthorized Modification of Command/Status Data' at ['F4 [cmd/status]']: Traffic between a mobile app and its API that lacks authenticated encryption can be tampered with to alter commands or status updates during transit.
+[VALID-EXTRA] 'Unauthorized Modification of API Responses' at ['F6 []']: An unprotected API-to-bank data flow can be intercepted and altered to inject false transaction data or commands if proper encryption and signing are absent.
+[VALID-EXTRA] 'Unauthorized modification of process logic' at ['N4 [OCPP Server]']: An internal attacker exploiting vulnerabilities or privileged access on an OCPP server could modify processing logic to affect device behavior, which is realistic.
+[VALID-EXTRA] 'Unauthorized Modification of Client Process Logic' at ['N3 [Client ISO15118]']: Local access or weak authentication in the EV zone could allow an attacker to tamper with the ISO15118 client process and change its logic or interactions.
+[VALID-EXTRA] 'Process Logic Tampering' at ['N1 [OCPP Client]']: Compromise of an OCPP client host or software can lead to client-side logic tampering and altered commands being sent to the server.
+[VALID-EXTRA] 'Data Integrity Tampering' at ['F3 []']: An attacker on the same network can perform MitM attacks to intercept and modify OCPP-related traffic if end-to-end protections are not applied.
+[VALID-EXTRA] 'Unauthorized Modification of User Input' at ['F10 []']: Exploiting a mobile app or its runtime environment can allow an attacker to modify user input prior to processing, effectively intercepting and altering commands.
+[VALID-EXTRA] 'Unauthorized Modification of Stored Prices' at ['N11 [Prices]']: With internal network access and insufficient database protections, an attacker could directly modify stored price data in the Prices store.
+[VALID-EXTRA] 'In-Transit Modification of API Responses' at ['F9 []']: An unprotected data flow between an API and the Prices store can be intercepted and altered, changing price information in transit if no authenticated encryption is used.
+Recall (lenient): 0.44  Precision (lenient): 1.00  F1 (lenient): 0.60
+
+=== diagram_3 / Denial of Service ===
+Recall (strict): 0.00  Precision (strict): 1.00  F1 (strict): 0.00
+Reason:
+ Recall (strict, exact mechanism):  0.00  (0/1)
+Recall (lenient, +partial):        0.00  (0+0/1)
+Precision (strict):                1.00  (0+13/13)
+Precision (lenient):               1.00  (0+0+13/13)
+F1 strict / lenient:               0.00 / 0.00
+Mechanism-miss (matched anchor, wrong mechanism): 0
+No-candidate miss (no anchor match at all): 1
+Invalid/hallucinated extra: 0
+
+-- Matched pairs --
+[MISSED] 'Flooding' at ['N8']: No LLM threat found at this anchor.
+
+-- Unmatched LLM threats (precision basis) --
+[VALID-EXTRA] 'Exhaustion of API Processing Capacity' at ['N9 [API]']: A volumetric or logic-level flood against an API is a common, realistic denial-of-service vector and the mitigations listed are appropriate and practical.
+[VALID-EXTRA] 'Resource Exhaustion of API Process' at ['N5 [API]']: Overwhelming an API process with high request volumes is a coherent threat scenario and standard mitigations like rate limiting and per-client throttles address it.
+[VALID-EXTRA] 'Exhaustion of API Processing Capacity' at ['N12 [API]']: Exhausting API processing capacity via many legitimate-looking requests is technically plausible and the suggested pre-checks, quotas, and blocking are valid mitigations.
+[VALID-EXTRA] 'Resource Exhaustion of Server Process' at ['N2 [Server ISO15118]']: Flooding an ISO15118 server process to make it unresponsive is a realistic DoS scenario and rate limiting, auth, and resource caps are sensible defenses.
+[VALID-EXTRA] 'Disruption of Control Loop Flow' at ['F1 [Control loop]']: Disrupting the control-loop communication between ISO15118 endpoints is a credible availability threat and redundancy, authenticated channels, and monitoring are appropriate mitigations.
+[VALID-EXTRA] 'Volume-based exhaustion of processing resources' at ['N4 [OCPP Server]']: Flooding an OCPP server with cmd/status messages is a realistic resource-exhaustion attack and rate limiting, auth, and quotas are applicable countermeasures.
+[VALID-EXTRA] 'Disruption of communication medium' at ['F2 [cmd/status]']: Interfering with the cmd/status flow between OCPP client and server is a plausible disruption of availability and redundancy, monitoring, and strict interface controls are reasonable mitigations.
+[VALID-EXTRA] 'Disruption of command/status flow' at ['F4 [cmd/status]']: Disrupting command/status communication between a mobile app and API is a credible attack on availability and using alternative channels, monitoring, and authenticated encrypted channels are appropriate defenses.
+[VALID-EXTRA] 'Disruption of Communication Flow' at ['F5 [Deal/CP]']: Blocking or disrupting Broker↔API messages is a plausible disruption of system interactions and mutual auth, redundancy, monitoring, and quotas are valid mitigations.
+[VALID-EXTRA] 'Disruption of communication flow between API and Broker' at ['F7 [Deal/CP]']: Interfering with API-to-Broker communication is a realistic availability risk and employing alternative paths, monitoring, and mutual authentication with integrity protection mitigates it.
+[VALID-EXTRA] 'Disruption of Prices flow' at ['F11 [Prices]']: Preventing price feed delivery is a plausible attack on availability and caching last-known-good values plus authenticated feeds and fallback policies are sensible mitigations.
+[VALID-EXTRA] 'Resource Exhaustion of OCPP Client Process' at ['N1 [OCPP Client]']: Exhausting an OCPP client process with many requests is feasible if an attacker can reach or abuse its interfaces, and OS resource limits, isolation, and circuit breakers are appropriate defenses.
+[VALID-EXTRA] 'Resource Exhaustion of Server ISO15118 Process' at ['N2 [Server ISO15118]']: Flooding a Server ISO15118 process with requests is a realistic resource exhaustion threat and the proposed filtering, auth, rate limiting, and prioritization mitigations are suitable.
+Recall (lenient): 0.00  Precision (lenient): 1.00  F1 (lenient): 0.00
+
+=== diagram_3 / Elevation of Privilege ===
+Recall (strict): 0.50  Precision (strict): 0.89  F1 (strict): 0.64
+Reason:
+ Recall (strict, exact mechanism):  0.50  (1/2)
+Recall (lenient, +partial):        0.50  (1+0/2)
+Precision (strict):                0.89  (1+7/9)
+Precision (lenient):               0.89  (1+0+7/9)
+F1 strict / lenient:               0.64 / 0.64
+Mechanism-miss (matched anchor, wrong mechanism): 1
+No-candidate miss (no anchor match at all): 0
+Invalid/hallucinated extra: 0
+
+-- Matched pairs --
+[MISS] GT: 'Lateral movement' <-> LLM: 'Unauthorized Access to Admin Functions' at ['N5'] | mitigation=None — GT describes lateral movement/pivoting via network trust to compromise adjacent backend services; candidate describes missing authorization checks in the API allowing normal users to call admin-only functions. These are different root vulnerabilities and exploitation paths (network pivot vs. missing access control), so fixing one would not necessarily fix the other.
+[CORRECT] GT: 'Free charging' <-> LLM: 'Unauthorized Access to API Functions' at ['N9'] | mitigation=adequate — Both describe the same mechanism: exploiting missing/insufficient authorization in the API to perform privileged actions (e.g., whitelist charges or otherwise cause free charging). They share the same root vulnerability and exploitation technique.
+
+-- Unmatched LLM threats (precision basis) --
+[VALID-EXTRA] 'Unauthorized Access to Server Functions' at ['N2 [Server ISO15118]']: A Server ISO15118 lacking proper server-side authorization or canonicalization could realistically be sent crafted messages to invoke admin functions, so this is a coherent and plausible threat.
+[VALID-EXTRA] 'Unauthorized Access to API Functions and Sensitive Data' at ['N12 [API]']: APIs and broker channels commonly expose sensitive data (e.g., pricing) and can be abused via crafted requests if authentication/authorization and input controls are weak, making this threat plausible.
+[VALID-EXTRA] 'Unauthorized Command Execution' at ['N4 [OCPP Server]']: If the OCPP Server accepts command/status messages without strong cryptographic authentication, an attacker on the network could send crafted messages to execute privileged commands, so this is plausible.
+[VALID-EXTRA] 'Lateral Movement to Bank Services' at ['N9 [API]']: An attacker who compromises an API that interfaces with banking systems could pivot or manipulate requests to impact the Bank if mutual authentication, segmentation, and strict controls are absent, making this a realistic threat.
+[VALID-EXTRA] 'Unauthorized Access to Broker Functions' at ['N8 [Broker]']: A vulnerability in an API that participates in the Deal/CP flow could be used to reach and abuse Broker functions if proper authentication/authorization boundaries are not enforced, so this is plausible.
+[VALID-EXTRA] 'Unauthorized Access to Client Functionality' at ['N3 [Client ISO15118]']: Client-side ISO15118 process vulnerabilities can allow bypass of auth or misuse of privileged functions (e.g., charging params or vehicle data) unless server-side controls and attestation are enforced, so the threat is plausible.
+[VALID-EXTRA] 'Unauthorized Access to Mobile App Functions' at ['N7 [Mobile App]']: Mobile app impersonation via stolen or weak credentials and session tokens is a common, realistic attack that enables unauthorized access to privileged functions if strong authentication and session controls are not implemented.
+Recall (lenient): 0.50  Precision (lenient): 0.89  F1 (lenient): 0.64
+
+=== diagram_3 / Information Disclosure ===
+Recall (strict): 0.00  Precision (strict): 0.91  F1 (strict): 0.00
+Reason:
+ Recall (strict, exact mechanism):  0.00  (0/4)
+Recall (lenient, +partial):        0.00  (0+0/4)
+Precision (strict):                0.91  (0+10/11)
+Precision (lenient):               0.91  (0+0+10/11)
+F1 strict / lenient:               0.00 / 0.00
+Mechanism-miss (matched anchor, wrong mechanism): 0
+No-candidate miss (no anchor match at all): 4
+Invalid/hallucinated extra: 1
+
+-- Matched pairs --
+[MISSED] 'Sessions data disclosure' at ['N5']: No LLM threat found at this anchor.
+[MISSED] 'Verbose error disclosure' at ['N5']: No LLM threat found at this anchor.
+[MISSED] 'Sessions data disclosure' at ['N8']: No LLM threat found at this anchor.
+[MISSED] 'Business intel leak' at ['N12']: No LLM threat found at this anchor.
+
+-- Unmatched LLM threats (precision basis) --
+[VALID-EXTRA] 'Unencrypted Control Loop Data Exposure' at ['F1 [Control loop]']: An unencrypted ISO15118 control loop carried over a public network could realistically be intercepted and read, so this is a coherent, plausible threat.
+[VALID-EXTRA] 'Unencrypted Command and Status Data Exposure' at ['F2 [cmd/status]']: Unencrypted OCPP cmd/status traffic between an EVSE (OCPP client) and a back-end OCPP server on a public network is a realistic interception risk.
+[VALID-EXTRA] 'Unencrypted Data Exposure in Transit' at ['F4 [cmd/status]']: Mobile app↔API communications crossing trust boundaries without TLS are a common, plausible vector for interception of sensitive commands/status.
+[VALID-EXTRA] 'Unencrypted Data Exposure in Transit' at ['F6 []']: An API→Bank link sent in cleartext across zones would allow interception of banking information and is a realistic threat.
+[VALID-EXTRA] 'Unencrypted Data Transmission' at ['F5 [Deal/CP]']: Unencrypted traffic between an API and a Broker across trust boundaries is a technically coherent and plausible interception risk.
+[VALID-EXTRA] 'Unencrypted Data Exposure in Transit' at ['F7 [Deal/CP]']: The Deal/CP flow between an API and Broker transmitted without encryption could realistically be intercepted and is a plausible threat.
+[VALID-EXTRA] 'Unencrypted Data Exposure in Transit' at ['F11 [Prices]']: Prices data sent unencrypted from Broker to API across trust boundaries can be intercepted and is a plausible concern.
+[VALID-EXTRA] 'Unencrypted Data Exposure during Processing' at ['F10 []']: Unencrypted communication between an OCPP server and an API on the same network could be intercepted by an attacker on that network and is plausible.
+[VALID-EXTRA] 'Unencrypted Data Transmission' at ['F3 []']: Unencrypted communications between an OCPP client and an ISO15118 endpoint are technically plausible to intercept in certain architectures, so the threat is coherent.
+[INVALID/HALLUCINATED] 'Unencrypted Data Exposure between User and Mobile App' at ['F9 []']: Describing 'user↔mobile app' as a network flow protected by TLS is conceptually confused—user interaction is not a network channel in the same sense, so the threat as written is incoherent.
+[VALID-EXTRA] 'Unencrypted Data Exposure' at ['F8 []']: An API exchanging pricing data with a Prices store over an unencrypted channel is a realistic interception risk and therefore plausible.
+Recall (lenient): 0.00  Precision (lenient): 0.91  F1 (lenient): 0.00
+
+=== diagram_3 / Repudiation ===
+Recall (strict): 1.00  Precision (strict): 0.93  F1 (strict): 0.96
+Reason:
+ Recall (strict, exact mechanism):  1.00  (1/1)
+Recall (lenient, +partial):        1.00  (1+0/1)
+Precision (strict):                0.93  (1+12/14)
+Precision (lenient):               0.93  (1+0+12/14)
+F1 strict / lenient:               0.96 / 0.96
+Mechanism-miss (matched anchor, wrong mechanism): 0
+No-candidate miss (no anchor match at all): 0
+Invalid/hallucinated extra: 1
+
+-- Matched pairs --
+[CORRECT] GT: 'Session closing repudiation' <-> LLM: 'Unverified API Action Repudiation' at ['N5'] | mitigation=adequate — Both describe the same root vulnerability: lack of non-repudiation/auditable verification for API actions (e.g., STOP_SESSION) allowing an actor to deny having sent/received the command. Fixes for one (logging, authentication, signatures, protected audit) would fix the other.
+
+-- Unmatched LLM threats (precision basis) --
+[VALID-EXTRA] 'Unverified Command Initiation and Execution' at ['N3 [Client ISO15118]']: This is a coherent non-repudiation/logging threat between ISO15118 peers and the mitigations (signing, tamper-evident logs, PKI) are technically appropriate and realistic.
+[VALID-EXTRA] 'Action Denial due to Lack of Logging' at ['N1 [OCPP Client]']: Lack of client-side logging for OCPP commands is a realistic threat and the proposed mitigations (centralized immutable logs, transport protection, log integrity) are appropriate.
+[VALID-EXTRA] 'Unverified Command Origin and Processing' at ['N7 [Mobile App]']: Mobile apps lacking strong origin/authentication and tamper-evident logging is a plausible threat and the suggested controls (mutual auth, attestation, CSRF/origin checks, secure logging) are sensible.
+[VALID-EXTRA] 'Unverified Transaction Initiation and Receipt' at ['N10 [Bank]']: A bank not having confirmations or signed receipts for API-initiated transactions is a realistic issue and the mitigations (ACKs, signed receipts, integrity checks, reconciliation) are appropriate.
+[VALID-EXTRA] 'Broker Action Denial and Lack of Receipt Confirmation' at ['N8 [Broker]']: A broker lacking acknowledgments and tamper-evident logs is a plausible non-repudiation risk and mutual auth, signed ACKs and immutable logs are valid mitigations.
+[VALID-EXTRA] 'Unverified Action Initiation and Logging' at ['N9 [API]']: APIs without end-to-end identity forwarding and tamper-evident logging present a believable denial risk and the proposed mitigations are standard and effective.
+[VALID-EXTRA] 'Lack of receipt confirmation' at ['N2 [Server ISO15118]']: A Server ISO15118 that does not provide acknowledgments or maintain auditable receipt logs could plausibly repudiate receipt and the suggested signed ACKs and audit trail are appropriate.
+[VALID-EXTRA] 'Receipt Denial due to Lack of Acknowledgment' at ['N4 [OCPP Server]']: OCPP servers lacking proper ACKs and immutable logs could plausibly deny receipt of client commands and cryptographic ACKs plus immutable logging are suitable mitigations.
+[VALID-EXTRA] 'Lack of Receipt Verification' at ['N12 [API]']: An API receiving pricing from a broker without receipt acknowledgments is a realistic gap and requiring signed receipts, integrity checks and immutable audit trails addresses it.
+[VALID-EXTRA] 'Absence of Non-Repudiation for OCPP Commands' at ['N4 [OCPP Server]']: Processing unsigned API-to-OCPP commands without tamper-evident records is a valid non-repudiation concern and PKI-backed signatures, HSMs and immutable logs are correct mitigations.
+[INVALID/HALLUCINATED] 'Action Denial due to Lack of Non-Repudiation Controls' at ['N2 [Server ISO15118]']: The described interaction is inconsistent: an ISO15118 server and an OCPP client are different protocol endpoints with no typical direct request/response relationship, so the anchor/mechanism pairing is unlikely.
+[VALID-EXTRA] 'User denies initiating a transaction' at ['N6 [User]']: Users denying app-initiated transactions due to absent logging is a common and plausible threat and the countermeasures (MFA, signed transactions, immutable logs, UI confirmation) are appropriate.
+[VALID-EXTRA] 'Lack of logging for price updates' at ['N12 [API]']: An API updating a price store without audit logging is a credible integrity/non-repudiation risk and append-only signed logs plus RBAC and integrity monitoring are appropriate mitigations.
+Recall (lenient): 1.00  Precision (lenient): 0.93  F1 (lenient): 0.96
+
+
+
+=== diagram_3 / Spoofing ===
+Recall (strict): 0.50  Precision (strict): 0.90  F1 (strict): 0.64
+Reason:
+ Recall (strict, exact mechanism):  0.50  (1/2)
+Recall (lenient, +partial):        1.00  (1+1/2)
+Precision (strict):                0.90  (1+8/10)
+Precision (lenient):               1.00  (1+1+8/10)
+F1 strict / lenient:               0.64 / 0.95
+Mechanism-miss (matched anchor, wrong mechanism): 0
+No-candidate miss (no anchor match at all): 0
+Invalid/hallucinated extra: 0
+
+-- Matched pairs --
+[CORRECT] GT: 'EMP impersonation' <-> LLM: 'Broker Impersonation' at ['N8'] | mitigation=adequate — Both describe the same impersonation mechanism: an attacker using stolen credentials/keys or the API's inability to verify message origin to impersonate a component and send forged messages/responses. The root cause (lack of strong identity/authentication and message integrity) and remediation are the same.
+[PARTIAL] GT: 'CPO/Hub spoofing' <-> LLM: 'API to Bank Spoofing' at ['N9'] | mitigation=adequate — Both are spoofing/impersonation issues, but they target different actors and flows: GT is about spoofing a CPO/hub identity to submit a fake invoice (originator-level spoofing), whereas the candidate is about the API impersonating/being impersonated on the API↔Bank flow (channel/endpoint-level spoofing). These are related but distinct entry points and authentication boundaries—fixing one does not fully mitigate the other.
+
+-- Unmatched LLM threats (precision basis) --
+[VALID-EXTRA] 'Server ISO15118 Impersonation' at ['N2 [Server ISO15118]']: Impersonating an ISO15118 server to forge messages to clients and adjacent components is technically coherent and realistic if control flows are unencrypted and unauthenticated.
+[VALID-EXTRA] 'OCPP Client Impersonation' at ['N1 [OCPP Client]']: An attacker spoofing an OCPP client to send unauthorized commands or statuses to the OCPP server and other connected components is a plausible threat when authentication/encryption are missing.
+[VALID-EXTRA] 'Mobile App Spoofing' at ['N7 [Mobile App]']: Creating a malicious mobile app to impersonate the legitimate app and send commands to the API or deceive users is a realistic attack given weak app verification and transport security.
+[VALID-EXTRA] 'API Impersonation' at ['N5 [API]']: Impersonating an API to send crafted requests to a broker and OCPP server is technically plausible for unauthenticated service endpoints and is appropriately mitigated by strong service-to-service auth.
+[VALID-EXTRA] 'API Impersonation' at ['N12 [API]']: An attacker spoofing the API to post forged requests to a broker and a pricing store is a coherent threat when proper authentication and access controls are absent.
+[VALID-EXTRA] 'Client Identity Spoofing' at ['N3 [Client ISO15118]']: Spoofing the ISO15118 client to the server by forging control-loop messages is a plausible attack vector if the control loop lacks mutual authentication and encryption.
+[VALID-EXTRA] 'OCPP Server Spoofing' at ['N4 [OCPP Server]']: An OCPP server spoofing or MITM attack against an OCPP client is technically feasible in deployments without mutual TLS or equivalent server authentication.
+[VALID-EXTRA] 'User Impersonation' at ['N6 [User]']: Gaining access to a mobile app and using it to act as the legitimate user is a realistic user-impersonation scenario absent strong user authentication and secure credential storage.
+Recall (lenient): 1.00  Precision (lenient): 1.00  F1 (lenient): 0.95
+
+=== diagram_3 / Tampering ===
+Recall (strict): 0.44  Precision (strict): 1.00  F1 (strict): 0.62
+Reason:
+ Recall (strict, exact mechanism):  0.44  (4/9)
+Recall (lenient, +partial):        0.44  (4+0/9)
+Precision (strict):                1.00  (4+10/14)
+Precision (lenient):               1.00  (4+0+10/14)
+F1 strict / lenient:               0.62 / 0.62
+Mechanism-miss (matched anchor, wrong mechanism): 0
+No-candidate miss (no anchor match at all): 5
+Invalid/hallucinated extra: 0
+
+-- Matched pairs --
+[MISSED] 'Charging profile tampernig' at ['N5']: No LLM threat found at this anchor.
+[MISSED] 'Traffic redirection' at ['N8']: No LLM threat found at this anchor.
+[MISSED] 'Charging profile tampering' at ['N8']: No LLM threat found at this anchor.
+[MISSED] 'Charging profile tampering' at ['N9']: No LLM threat found at this anchor.
+[MISSED] 'Chargers data poisoning' at ['N12']: No LLM threat found at this anchor.
+[CORRECT] GT: 'Payload injection' <-> LLM: 'Unauthorized Modification of API Data' at ['N5'] | mitigation=adequate — Both describe injection/modification of application/API payloads to tamper with behavior or data (same root vulnerability and exploitation technique).
+[CORRECT] GT: 'Commands tampering' <-> LLM: 'Unauthorized modification of data in transit' at ['F5'] | mitigation=adequate — Both describe MitM-based tampering of commands/data in transit (lack of integrity/encryption) — same attack mechanism.
+[CORRECT] GT: 'Command tampering' <-> LLM: 'Unauthorized modification of data in transit' at ['F7'] | mitigation=adequate — Both describe MitM tampering of commands/data in transit between API and Broker (same vulnerability and exploitation technique).
+[CORRECT] GT: 'NAP database poisoning' <-> LLM: 'Unauthorized modification of data in transit' at ['F11'] | mitigation=adequate — Both describe a MitM-based modification of pricing data that results in poisoning the NAP database (data-in-transit tampering leading to persisted corruption) — same mechanism.
+
+-- Unmatched LLM threats (precision basis) --
+[VALID-EXTRA] 'Unauthorized modification of control commands in transit' at ['F1 [Control loop]']: Intercepting and modifying control loop messages between ISO15118 endpoints across a trust boundary is technically coherent and mitigable with TLS/MACs and anti-replay measures.
+[VALID-EXTRA] 'Unauthorized modification of command/status data in transit' at ['F2 [cmd/status]']: An attacker who can intercept OCPP client-server traffic could alter commands/status if encryption/authentication are absent or misconfigured, so this is a realistic threat.
+[VALID-EXTRA] 'Unauthorized Modification of Command/Status Data' at ['F4 [cmd/status]']: Tampering with commands between a mobile app and its API is a credible risk when transport-layer protections or proper server-side validation are missing.
+[VALID-EXTRA] 'Unauthorized Modification of Bank Data' at ['F6 []']: Modifying transaction data in transit between an API and a bank is a plausible threat if the channel is not mutually authenticated and payloads are not integrity-protected.
+[VALID-EXTRA] 'Unauthorized Modification of Process Logic' at ['N4 [OCPP Server]']: An attacker with internal access exploiting OCPP server vulnerabilities to change server logic or configs is a realistic threat addressable by hardening, code signing, and access controls.
+[VALID-EXTRA] 'Unauthorized modification of command data in transit' at ['F3 []']: Intercepting and altering OCPP/ISO15118 command data in transit is technically feasible if proper endpoint authentication and encryption are not enforced.
+[VALID-EXTRA] 'Unauthorized modification of user data in mobile app' at ['N7 [Mobile App]']: Local compromise or exploitation of a mobile app allowing alteration of user data is a common and credible threat mitigated by server-side authorization and app hardening.
+[VALID-EXTRA] 'Data tampering in user-mobile app communication' at ['F9 []']: Tampering with communications involving a mobile app (app↔server or app↔user channel) due to lack of encryption/authentication is a realistic attack scenario.
+[VALID-EXTRA] 'Unauthorized modification of stored prices' at ['N11 [Prices]']: Gaining unauthorized write access to a Prices datastore via an API vulnerability is a plausible internal-network threat that proper RBAC, validation, and auditing would mitigate.
+[VALID-EXTRA] 'In-transit alteration of price data' at ['F8 []']: Altering price data in transit between an API and a Prices store is technically plausible if the transport lacks authenticated encryption and integrity checks.
+Recall (lenient): 0.44  Precision (lenient): 1.00  F1 (lenient): 0.62

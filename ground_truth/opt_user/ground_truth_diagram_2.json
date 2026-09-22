@@ -1,0 +1,204 @@
+{
+  "Spoofing": [
+    {
+      "name": "CPMS spoofing",
+      "category": "Spoofing",
+      "description": "The attacker could spoof the CPMS and inject the charging profile",
+      "target": [
+        "N6 [EVSE Controller]"
+      ],
+      "mitigations": [],
+      "id": "e41de2b0-c164-4125-b9ab-469cf9b5328b"
+    },
+    {
+      "name": "App cloning",
+      "category": "Spoofing",
+      "description": "An attacker could clone the application inserting some malicious code",
+      "target": [
+        "N9 [MS app]"
+      ],
+      "mitigations": [],
+      "id": "907acfd6-2894-456d-99d7-527c2374eb32"
+    },
+    {
+      "name": "User impersonnation",
+      "category": "Spoofing",
+      "description": "An attacker could impersonate the user and control the charging requirements",
+      "target": [
+        "N10 [Compute/ relay profiles]"
+      ],
+      "mitigations": [],
+      "id": "af63672e-350e-4776-8074-7284dfa971df"
+    },
+    {
+      "name": "User impersonation",
+      "category": "Spoofing",
+      "description": "An attacker could impersonate the user and control the charging requirements",
+      "target": [
+        "N11 [Compute profiles]"
+      ],
+      "mitigations": [],
+      "id": "119ea77c-615a-4128-90ac-641f3909edcd"
+    }
+  ],
+  "Tampering": [
+    {
+      "name": "App exploitation",
+      "category": "Tampering",
+      "description": "Exploiting a vulnerability in the application can lead to tamper with the user charging requirements",
+      "target": [
+        "N9 [MS app]"
+      ],
+      "mitigations": [],
+      "id": "51d193dd-8d45-40cf-84cc-1b6b1f1b808b"
+    },
+    {
+      "name": "Malicious CP computation",
+      "category": "Tampering",
+      "description": "An insider could compute malicious CPs to destabilize the grid",
+      "target": [
+        "N12 [Compute Profiles]"
+      ],
+      "mitigations": [],
+      "id": "4f7cc34e-610d-4a40-826d-3a8ab5e8c048"
+    },
+    {
+      "name": "Malicious CP computation",
+      "category": "Tampering",
+      "description": "An insider could compute malicious CPs to destabilize the grid",
+      "target": [
+        "N13 [Compute Profiles]"
+      ],
+      "mitigations": [],
+      "id": "4f7cc34e-610d-4a40-826d-3a8ab5e8c048"
+    },
+    {
+      "name": "False data injection",
+      "category": "Tampering",
+      "description": "An attacker could tamper with the metering data",
+      "target": [
+        "F8 [Metering data]"
+      ],
+      "mitigations": [],
+      "id": "08c83247-ad25-4b6a-8825-e5492b3c1b3a"
+    },
+    {
+      "name": "Charging requirements tampering",
+      "category": "Tampering",
+      "description": "An attacker could tamper with the charging requirements",
+      "target": [
+        "F9 [Charging requirements]"
+      ],
+      "mitigations": [],
+      "id": "543f6b86-a235-4971-ba4c-c03bfc0417e3"
+    },
+    {
+      "name": "Charging profile tampering",
+      "category": "Tampering",
+      "description": "An attacker could use a network attack (e.g., MitM, replay attack) to tamper with the charging profile being set",
+      "target": [
+        "F10 [Charging profile]"
+      ],
+      "mitigations": [
+        {
+          "name": "",
+          "description": "Provide remediation for this threat or a reason if status is N/A",
+          "type": ""
+        }
+      ],
+      "id": "cbaca43e-ccaa-45ad-80e3-f205da6ff961"
+    },
+    {
+      "name": "Charging requirements tampering",
+      "category": "Tampering",
+      "description": "An attacker could tamper with the charging requirements",
+      "target": [
+        "F11 [Charging requirements]"
+      ],
+      "mitigations": [],
+      "id": "eb09bdb1-8ce6-4388-aac0-a28012a39a57"
+    },
+    {
+      "name": "Charging profile tampering",
+      "category": "Tampering",
+      "description": "An attacker could tamper with the charging profile",
+      "target": [
+        "F12 [Charging profile]"
+      ],
+      "mitigations": [],
+      "id": "c668c2b5-39f7-4705-9fa6-cbbfca3d525e"
+    },
+    {
+      "name": "CP tampering",
+      "category": "Tampering",
+      "description": "An attacker could tamper with the communication and insert malicious CPs to destabilize the grid",
+      "target": [
+        "F13 [Session data/ CP]"
+      ],
+      "mitigations": [],
+      "id": "6a822e85-a4f8-41be-8165-2594851fe494"
+    },
+    {
+      "name": "Control data tampering",
+      "category": "Tampering",
+      "description": "An attacker could tamper with the BESS data and fake availabity/unavailability of resources",
+      "target": [
+        "F17 [Control]"
+      ],
+      "mitigations": [],
+      "id": "a36aa0df-f346-497b-a0bd-886a3b6cca79"
+    },
+    {
+      "name": "Control data tampering",
+      "category": "Tampering",
+      "description": "An attacker could tamper with the DER data and fake availabity/unavailability of resources",
+      "target": [
+        "F18 [Control]"
+      ],
+      "mitigations": [],
+      "id": "ca990f8f-8ed5-4d1a-84e5-0de5e18ff7e8"
+    },
+    {
+      "name": "Control data tampering",
+      "category": "Tampering",
+      "description": "An attacker could tamper with the load's data and fake availabity/unavailability of resources",
+      "target": [
+        "F19 [Control]"
+      ],
+      "mitigations": [],
+      "id": "dc191894-e8fc-4e0c-b604-492ae1559350"
+    },
+    {
+      "name": "CP tampering",
+      "category": "Tampering",
+      "description": "An attacker could tamper with the communication and insert malicious CPs to destabilize the grid",
+      "target": [
+        "F20 [Session data/ CP]"
+      ],
+      "mitigations": [],
+      "id": "6a822e85-a4f8-41be-8165-2594851fe494"
+    }
+  ],
+  "Denial of Service": [
+    {
+      "name": "Jamming",
+      "category": "Denial of Service",
+      "description": "An attacker could jam the signal and block the metering data arriving from the local grid",
+      "target": [
+        "F8 [Metering data]"
+      ],
+      "mitigations": [],
+      "id": "1d85ca07-4b00-4226-bf45-8ad406d20419"
+    },
+    {
+      "name": "Jamming",
+      "category": "Denial of Service",
+      "description": "An attacker could jam the signal and isolate the EVSE",
+      "target": [
+        "F10 [Charging profile]"
+      ],
+      "mitigations": [],
+      "id": "ce36b511-c02d-4f4c-b5da-a6351237dc38"
+    }
+  ]
+}

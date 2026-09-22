@@ -1,0 +1,242 @@
+{
+  "Spoofing": [
+    {
+      "name": "Smart meter spoofing",
+      "category": "Spoofing",
+      "description": "Inject false meter readings to tamper with the local controller's decision",
+      "target": [
+        "N1 [Smart Meter]"
+      ],
+      "mitigations": [],
+      "id": "7b0d8e4d-5d17-4355-b328-cab7a10da645"
+    },
+    {
+      "name": "Controller impersonation",
+      "category": "Spoofing",
+      "description": "An attacker could spoof the controller to take biased decisions (e.g. charge/discharge only specific components)",
+      "target": [
+        "N3 [Local EMS]"
+      ],
+      "mitigations": [],
+      "id": "38292cdc-5bd2-4770-a5b3-a9fe3266b1a0"
+    },
+    {
+      "name": "Time protocol spoofing",
+      "category": "Spoofing",
+      "description": "An attacker could spoof the time protocol signal to tamper with the controller internal clock and trigger charges at peak hours and discharges otherwise.",
+      "target": [
+        "N3 [Local EMS]"
+      ],
+      "mitigations": [],
+      "id": "0a1f0fab-c792-45a4-a137-055b72824504"
+    }
+  ],
+  "Tampering": [
+    {
+      "name": "Inverter tampering",
+      "category": "Tampering",
+      "description": "Tamper with the inverter to modify it's behavior and generate instability",
+      "target": [
+        "N2 [Inverter]"
+      ],
+      "mitigations": [],
+      "id": "7c4aac96-a82f-4390-8279-911d8557ca95"
+    },
+    {
+      "name": "Vulnerability exploit",
+      "category": "Tampering",
+      "description": "An attacker could exploit a vulnerability on the local EMS controller to control its decisions",
+      "target": [
+        "N3 [Local EMS]"
+      ],
+      "mitigations": [],
+      "id": "c66926be-eff8-4bd4-bb70-9fe76136ccf8"
+    },
+    {
+      "name": "Battery degradation",
+      "category": "Tampering",
+      "description": "Tamper with the battery (e.g., via control communication tampering or EMS exploitation) to force high-stress usage and fasten the degradation",
+      "target": [
+        "N4 [BESS]"
+      ],
+      "mitigations": [],
+      "id": "ce001f07-4e26-42bd-b17a-587ced551c68"
+    },
+    {
+      "name": "Charging profile tampering",
+      "category": "Tampering",
+      "description": "An attacker could tamper with the charging profile in-transit",
+      "target": [
+        "F2 [Charging profile]"
+      ],
+      "mitigations": [],
+      "id": "b12c1b57-7d79-4c19-b92c-929379e2b291"
+    },
+    {
+      "name": "Market data manipulation",
+      "category": "Tampering",
+      "description": "An attacker could use a MitM/replay attack to tamper with the local controller's knowledge of the market's data",
+      "target": [
+        "F8 [Data]"
+      ],
+      "mitigations": [],
+      "id": "d988bc48-3352-44fc-841a-7e8b3ee0b76d"
+    },
+    {
+      "name": "Control data tampering",
+      "category": "Tampering",
+      "description": "An attacker could tamper with the BESS data and fake availabity/unavailability of resources",
+      "target": [
+        "F9 [Control]"
+      ],
+      "mitigations": [],
+      "id": "a36aa0df-f346-497b-a0bd-886a3b6cca79"
+    },
+    {
+      "name": "BESS configuration tampering",
+      "category": "Tampering",
+      "description": "An attacker could tamper with the BESS configuration parameters and cause it to work bad or in a dangerous way",
+      "target": [
+        "F9 [Control]"
+      ],
+      "mitigations": [],
+      "id": "a2de6653-4226-4c0b-807f-27754e5e5978"
+    },
+    {
+      "name": "Control data tampering",
+      "category": "Tampering",
+      "description": "An attacker could tamper with the DER data and fake availabity/unavailability of resources",
+      "target": [
+        "F10 [Control]"
+      ],
+      "mitigations": [],
+      "id": "ca990f8f-8ed5-4d1a-84e5-0de5e18ff7e8"
+    },
+    {
+      "name": "Control data tampering",
+      "category": "Tampering",
+      "description": "An attacker could tamper with the load's data and fake a load presence",
+      "target": [
+        "F11 [Control]"
+      ],
+      "mitigations": [],
+      "id": "dc191894-e8fc-4e0c-b604-492ae1559350"
+    },
+    {
+      "name": "Meter readings tampering",
+      "category": "Tampering",
+      "description": "An attacker could tamper with the meter's readings through a MitM/replay attack",
+      "target": [
+        "F12 [Metering data]"
+      ],
+      "mitigations": [],
+      "id": "ae144a1b-2a1c-44cd-8afb-4f45b797bff9"
+    }
+  ],
+  "Denial of Service": [
+    {
+      "name": "Flooding",
+      "category": "Denial of Service",
+      "description": "An attacker could flood the local controller and make it unreachable for every component in the microgrid",
+      "target": [
+        "N3 [Local EMS]"
+      ],
+      "mitigations": [],
+      "id": "f6c2e13e-5f0c-4891-b9e1-d8f2f33dc5aa"
+    },
+    {
+      "name": "Flooding",
+      "category": "Denial of Service",
+      "description": "An attacker could flood the BESS and make it unreachable for the local EMS",
+      "target": [
+        "N4 [BESS]"
+      ],
+      "mitigations": [],
+      "id": "1f5f2cfd-eedf-4651-b306-6cd1bb49a397"
+    },
+    {
+      "name": "Flooding",
+      "category": "Denial of Service",
+      "description": "An attacker could flood the BESS and make it unreachable for the local EMS",
+      "target": [
+        "N5 [DER]"
+      ],
+      "mitigations": [],
+      "id": "6a1074bb-e293-4b75-a9c9-e4d4c1b90b86"
+    },
+    {
+      "name": "Jamming",
+      "category": "Denial of Service",
+      "description": "An attacker could jam the signal and make the EVSE unreachable",
+      "target": [
+        "F2 [Charging profile]"
+      ],
+      "mitigations": [],
+      "id": "53a38855-776b-4258-b2f8-ef79fd2d8880"
+    },
+    {
+      "name": "Jamming",
+      "category": "Denial of Service",
+      "description": "An attacker could jam the signal and make the BESS unreachable",
+      "target": [
+        "F9 [Control]"
+      ],
+      "mitigations": [],
+      "id": "3a5024bc-63b7-4682-a9b4-32fcf30221b3"
+    },
+    {
+      "name": "Jamming",
+      "category": "Denial of Service",
+      "description": "An attacker could jam the signal and make the EVSE unreachable",
+      "target": [
+        "F10 [Control]"
+      ],
+      "mitigations": [],
+      "id": "99dc584a-aa8c-4c34-a5e8-145269b6bc66"
+    },
+    {
+      "name": "Jamming",
+      "category": "Denial of Service",
+      "description": "An attacker could jam the signal and isolate the local grid from the whole grid",
+      "target": [
+        "F12 [Metering data]"
+      ],
+      "mitigations": [],
+      "id": "3473b1c2-9557-43aa-85a8-ec5c4111d5a0"
+    }
+  ],
+  "Elevation of Privilege": [
+    {
+      "name": "Privilege escalation",
+      "category": "Elevation of Privilege",
+      "description": "Exploit of a software vulnerability to gain administrative privileges and/or persistency on the on the controller device",
+      "target": [
+        "N3 [Local EMS]"
+      ],
+      "mitigations": [],
+      "id": "fe4366dc-49cb-4fbd-8118-c464a158c399"
+    },
+    {
+      "name": "Physical exploitation",
+      "category": "Elevation of Privilege",
+      "description": "Connect to physical ports to gain root access",
+      "target": [
+        "N3 [Local EMS]"
+      ],
+      "mitigations": [],
+      "id": "8a82e9c4-733f-489e-9797-e4ac3fe04639"
+    }
+  ],
+  "Information Disclosure": [
+    {
+      "name": "Usage pattern recognition",
+      "category": "Information Disclosure",
+      "description": "An attacker could apply pattern recognition techniques to infer for example if someone's at home or not",
+      "target": [
+        "F8 [Data]"
+      ],
+      "mitigations": [],
+      "id": "fe9e288c-0bb9-4f29-94cb-eaa23e4207eb"
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "nodes": {
+    "N1": {
+      "role": "OCPP Client is a software process that implements the Open Charge Point Protocol for managing EV charging stations.",
+      "interaction_mode": "active",
+      "confidence": "known",
+      "is_networked": true,
+      "accepts_input_channel": "network"
+    },
+    "N2": {
+      "role": "Server ISO15118 is a software process that implements the ISO 15118 protocol for communication between electric vehicles and charging stations.",
+      "interaction_mode": "active",
+      "confidence": "known",
+      "is_networked": true,
+      "accepts_input_channel": "network"
+    },
+    "N3": {
+      "role": "Client ISO15118 is a software process that enables electric vehicles to communicate using the ISO 15118 protocol.",
+      "interaction_mode": "active",
+      "confidence": "known",
+      "is_networked": true,
+      "accepts_input_channel": "network"
+    },
+    "N4": {
+      "role": "OCPP Server is a software process that handles requests and commands from OCPP clients for managing charging functionalities.",
+      "interaction_mode": "active",
+      "confidence": "known",
+      "is_networked": true,
+      "accepts_input_channel": "network"
+    },
+    "N5": {
+      "role": "API is a software process that provides a set of functions for other software components to interact with the system.",
+      "interaction_mode": "active",
+      "confidence": "known",
+      "is_networked": true,
+      "accepts_input_channel": "network"
+    },
+    "N6": {
+      "role": "Manager is a software process responsible for overseeing and coordinating activities within the EV charging management system.",
+      "interaction_mode": "active",
+      "confidence": "known",
+      "is_networked": true,
+      "accepts_input_channel": "network"
+    }
+  },
+  "flows": {
+    "F1": {
+      "flow_kind": "data_transfer",
+      "description": "Data representing control commands is transferred from the Server ISO15118 to the Client ISO15118, allowing the EV and the server to communicate controls.",
+      "is_networked": true,
+      "interceptable": true
+    },
+    "F2": {
+      "flow_kind": "data_transfer",
+      "description": "Data is exchanged between the OCPP Server and the API, facilitating internal operations within the CPO and CPMS boundaries.",
+      "is_networked": false,
+      "interceptable": false
+    },
+    "F3": {
+      "flow_kind": "data_transfer",
+      "description": "Data flows from the Manager to the Server ISO15118 for internal communication, assisting in EV charging management.",
+      "is_networked": false,
+      "interceptable": false
+    },
+    "F4": {
+      "flow_kind": "data_transfer",
+      "description": "Data is sent from the Manager to the OCPP Client, allowing for management commands related to charging operations.",
+      "is_networked": false,
+      "interceptable": false
+    },
+    "F5": {
+      "flow_kind": "data_transfer",
+      "description": "A certificate or signature is sent from the Client ISO15118 to the Server ISO15118 to verify the identity and secure the communication.",
+      "is_networked": true,
+      "interceptable": true
+    },
+    "F6": {
+      "flow_kind": "data_transfer",
+      "description": "A certificate is transferred from the OCPP Client to the OCPP Server to authenticate and secure communications for charging management.",
+      "is_networked": true,
+      "interceptable": true
+    },
+    "F7": {
+      "flow_kind": "data_transfer",
+      "description": "Validity data is sent from the OCPP Server to the OCPP Client to assure proper session handling within the EV charging process.",
+      "is_networked": true,
+      "interceptable": true
+    }
+  }
+}

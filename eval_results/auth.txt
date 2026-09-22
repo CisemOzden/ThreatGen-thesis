@@ -1,0 +1,362 @@
+Loaded 101 threats for diagram_1 from output/auth/threats_final_d1.json
+WARNING: couldn't parse a diagram number from filename 'output/auth/threats_final_d1_audit.json', skipping.
+Loaded 38 threats for diagram_2 from output/auth/threats_final_d2.json
+WARNING: couldn't parse a diagram number from filename 'output/auth/threats_final_d2_audit.json', skipping.
+
+=== diagram_1 / Denial of Service ===
+Recall (strict): 0.00  Precision (strict): 0.81  F1 (strict): 0.00
+Reason:
+ Recall (strict, exact mechanism):  0.00  (0/6)
+Recall (lenient, +partial):        0.33  (0+2/6)
+Precision (strict):                0.81  (0+17/21)
+Precision (lenient):               0.90  (0+2+17/21)
+F1 strict / lenient:               0.00 / 0.47
+Mechanism-miss (matched anchor, wrong mechanism): 2
+No-candidate miss (no anchor match at all): 2
+Invalid/hallucinated extra: 0
+
+-- Matched pairs --
+[MISSED] 'DoS' at ['F14']: No LLM threat found at this anchor.
+[MISSED] 'DoS' at ['F16']: No LLM threat found at this anchor.
+[MISS] GT: 'RFID module physical DoS' <-> LLM: 'Resource Exhaustion of Process due to High Volume Requests' at ['N9'] | mitigation=None — GT is a physical/hardware-level attack (destroying or disabling the RFID module, e.g., mini-EMP). Candidate is an application-layer resource exhaustion (high-volume requests to an RFID process). These are different root vulnerabilities and exploitation techniques (physical destruction vs software flooding).
+[PARTIAL] GT: 'DoS' <-> LLM: 'Disruption of communication flow' at ['F3'] | mitigation=adequate — GT describes an application-layer volumetric DoS (flooding the remote-start endpoint with many requests). Candidate describes network/communication disruption (interfering with the medium so messages don't transmit). Both cause availability loss but use different vectors and defenses; fixing one (e.g., rate-limiting) would not fully mitigate the other (e.g., jamming or link severing).
+[MISS] GT: 'DoS' <-> LLM: 'Disruption of communication flow' at ['F13'] | mitigation=None — GT is malformed-input causing handler crashes or hangs (input validation/crash vulnerability). Candidate is network-layer disruption (jamming or interference preventing transmission). These are substantively different exploitation mechanisms (crash via bad input vs link-level availability attack).
+[PARTIAL] GT: 'DoS' <-> LLM: 'Disruption of Communication Flow' at ['F15'] | mitigation=adequate — GT is resource exhaustion on the backend via replay/repeated remote-start messages (connection/session resource exhaustion). Candidate is network partition/communication severing between APIs. Both are DoS outcomes but different techniques and mitigations; preventing replay/exhaustion does not prevent physical/link outages and vice versa.
+
+-- Unmatched LLM threats (precision basis) --
+[VALID-EXTRA] 'Exhaustion of API Processing Capacity' at ['N5 [API]']: A high volume of legitimate-looking requests is a realistic way to exhaust an API's processing capacity and the suggested mitigations (rate limiting, load balancing, per-key quotas) are appropriate.
+[VALID-EXTRA] 'Resource Exhaustion of Hub API' at ['N12 [API]']: The Hub API can be overloaded by excessive requests and the mitigations (rate limits, auth, quotas, throttling) correctly address this class of resource exhaustion.
+[VALID-EXTRA] 'Resource Exhaustion of API N8' at ['N8 [API]']: Sending many requests to N8 can overload API processing; validation, quotas and authorization gating are reasonable defenses.
+[VALID-EXTRA] 'Resource exhaustion of the server component' at ['N2 [Server ISO15118]']: Flooding the ISO15118 server with requests could plausibly deny service to legitimate clients and the proposed limits, monitoring and prioritization mitigations are sound.
+[VALID-EXTRA] 'Disruption of communication flow' at ['F1 [Control loop]']: Interfering with the network between server and client ISO15118 can disrupt the control loop and using alternate channels, monitoring and authenticated alerts are appropriate mitigations.
+[VALID-EXTRA] 'Disruption of Communication Flow' at ['F4 [Token]']: Disrupting the communication path for RFID/token operations can prevent legitimate token exchanges and redundancy, detection and access controls are valid countermeasures.
+[VALID-EXTRA] 'Resource exhaustion of API due to malformed requests' at ['N5 [API]']: Malformed or complex requests that force excessive processing are a known vector to exhaust APIs and strict validation, throttles and early rejection mitigate this risk.
+[VALID-EXTRA] 'Disruption of communication flow between APIs' at ['F10 [User ID]']: Severing or interfering with the network between CPMS and Hub APIs can disrupt User ID-related flows and redundancy, monitoring and authenticated inter-API messaging are reasonable mitigations.
+[VALID-EXTRA] 'Resource exhaustion via complex requests to API' at ['N12 [API]']: Complex or malformed Remote Start requests to the Hub API could consume excessive resources and gating expensive processing behind validation and quotas is an appropriate defense.
+[VALID-EXTRA] 'Disruption of communication medium for User ID flow' at ['F11 [User ID]']: Disrupting the User ID flow between Hub and API by severing the communication medium is feasible and redundancy, monitoring and store-and-forward are sensible mitigations.
+[VALID-EXTRA] 'Resource exhaustion of the OCPP Server' at ['N4 [OCPP Server]']: Flooding an OCPP server with auth requests is a realistic denial-of-service vector and per-client throttles, validation and caching are suitable mitigations.
+[VALID-EXTRA] 'Disruption of communication flow' at ['F12 [Auth Req]']: Interrupting the OCPP authentication request channel between client and server can prevent legitimate auth and using alternate paths, monitoring and authenticated alerts are appropriate mitigations.
+[VALID-EXTRA] 'Resource Exhaustion of API due to Malformed Requests' at ['N8 [API]']: Malformed requests targeting the N8 API in an EMP zone could monopolize processing resources and strict validation, quotas and authorization for expensive ops mitigate this risk.
+[VALID-EXTRA] 'Resource Exhaustion of Client Process' at ['N3 [Client ISO15118]']: Overloading the Client ISO15118 process with many requests is a realistic denial scenario and per-client budgets, validation and timeouts are reasonable protections.
+[VALID-EXTRA] 'Resource exhaustion through excessive requests' at ['N2 [Server ISO15118]']: An OCPP client flooding the Server ISO15118 with requests could exhaust its capacity and requiring auth, throttles and monitoring are appropriate mitigations.
+[VALID-EXTRA] 'Resource exhaustion through excessive requests' at ['N10 [Manager]']: A Manager receiving excessive RFID/QR requests could be overwhelmed and quotas, scaling, circuit breakers and prioritization properly address this threat.
+[VALID-EXTRA] 'Exhaustion of Mobile App processing capacity' at ['N7 [Mobile App]']: A mobile app (or many app instances) generating large request volumes can exhaust app/server processing and rate limits, backoff and per-user quotas are valid mitigations.
+Recall (lenient): 0.33  Precision (lenient): 0.90  F1 (lenient): 0.47
+
+=== diagram_1 / Elevation of Privilege ===
+Recall (strict): 1.00  Precision (strict): 1.00  F1 (strict): 1.00
+Reason:
+ Recall (strict, exact mechanism):  1.00  (4/4)
+Recall (lenient, +partial):        1.00  (4+0/4)
+Precision (strict):                1.00  (4+13/17)
+Precision (lenient):               1.00  (4+0+13/17)
+F1 strict / lenient:               1.00 / 1.00
+Mechanism-miss (matched anchor, wrong mechanism): 0
+No-candidate miss (no anchor match at all): 0
+Invalid/hallucinated extra: 0
+
+-- Matched pairs --
+[CORRECT] GT: 'Weak validation' <-> LLM: 'Unauthorized Access to Admin Functions' at ['N5'] | mitigation=adequate — Both describe exploiting an authentication/authorization bypass via crafted requests to gain admin-level access (same root vulnerability and exploitation method).
+[CORRECT] GT: 'Lateral movement' <-> LLM: 'Lateral Movement to Higher Privilege Component' at ['N5'] | mitigation=adequate — Both describe lateral movement/pivoting between components (compromise of one component used to access and abuse another); same pivoting mechanism and need for segmentation/least-privilege.
+[CORRECT] GT: 'Weak validation' <-> LLM: 'Unauthorized API Access' at ['N8'] | mitigation=adequate — Both describe an attacker bypassing authentication by sending crafted requests to the API to access admin functions — same vulnerability and exploitation technique.
+[CORRECT] GT: 'Weak validation' <-> LLM: 'Unauthorized Access to Higher Privilege Functionality' at ['N12'] | mitigation=adequate — Both describe exploiting an authentication/authorization bypass (via manipulated/unencrypted flow) to elevate privileges and access admin functionality on the target API — same mechanism.
+
+-- Unmatched LLM threats (precision basis) --
+[VALID-EXTRA] 'Unauthorized Access to Server Functions' at ['N2 [Server ISO15118]']: An EV that can send ISO15118 messages to a server could exploit missing authorization checks in the server control loop to change charging parameters, so this is a coherent and realistic threat.
+[VALID-EXTRA] 'Unauthorized Access to EVSE Functions via Token' at ['N9 [RFID]']: If the RFID process accepts tokens to authorize actions, lack of token validation or weak tokens can allow unauthorized access to EVSE functions, making this a plausible attack.
+[VALID-EXTRA] 'Unauthorized Access to Admin Functions' at ['N8 [API]']: An unencrypted flow between components can be intercepted or tampered with to inject or modify requests and, combined with missing authorization checks, can enable privilege misuse on the API.
+[VALID-EXTRA] 'Lateral Movement to Higher Privilege Component' at ['N12 [API]']: A crafted request on an unprotected remote-start flow that reaches an API lacking server-side privilege checks is a realistic path for lateral movement to perform higher-privilege actions.
+[VALID-EXTRA] 'Unauthorized Access to Admin Functions' at ['N4 [OCPP Server]']: Forging or replaying an unprotected Auth Req to an OCPP server that does not validate freshness/signatures or enforce auth is a credible way to gain elevated access.
+[VALID-EXTRA] 'Unauthorized Access to API Functions' at ['N8 [API]']: An unencrypted mobile-to-API channel combined with insufficient server-side authorization allows attackers to tamper with requests or replay credentials to access privileged API functions, so this is plausible.
+[VALID-EXTRA] 'Unauthorized Access to Admin Functions' at ['N5 [API]']: If the flow between APIs is unprotected and the downstream API does not enforce authentication/authorization, an attacker modifying F15 could invoke admin functions, making this realistic.
+[VALID-EXTRA] 'Unauthorized Access to Admin Functions' at ['N5 [API]']: APIs that fail to correctly validate role claims or enforce RBAC can allow users to access admin functions, which is a common and plausible vulnerability.
+[VALID-EXTRA] 'Unauthorized Access to Client Functions' at ['N3 [Client ISO15118]']: A vulnerable Client ISO15118 implementation on the EV that lacks proper authentication or input validation could be abused to manipulate sessions or leak vehicle data, so the threat is plausible.
+[VALID-EXTRA] 'Unauthorized Access to Manager Functions' at ['N10 [Manager]']: If commands from the RFID subsystem to the Manager are not validated or authenticated, an attacker could inject unauthorized manager-level commands, making this a realistic concern.
+[VALID-EXTRA] 'Direct Access to OCPP Client Functions' at ['N1 [OCPP Client]']: Compromising or tampering with communications from Manager to the OCPP client can let an attacker invoke restricted actions if proper authorization and channel protections are missing, so this is plausible.
+[VALID-EXTRA] 'Unauthorized Access to Mobile App Functionality' at ['N7 [Mobile App]']: Client-side manipulation of a mobile app or its requests can bypass inadequate server-side authorization checks and expose admin functionality, which is a well-known, plausible issue.
+[VALID-EXTRA] 'Unauthorized Access to API Functions' at ['N12 [API]']: An API that lacks authentication checks can be accessed to perform administrative actions or change configurations, a straightforward and realistic vulnerability.
+Recall (lenient): 1.00  Precision (lenient): 1.00  F1 (lenient): 1.00
+
+=== diagram_1 / Information Disclosure ===
+Recall (strict): 0.86  Precision (strict): 1.00  F1 (strict): 0.92
+Reason:
+ Recall (strict, exact mechanism):  0.86  (6/7)
+Recall (lenient, +partial):        0.86  (6+0/7)
+Precision (strict):                1.00  (6+9/15)
+Precision (lenient):               1.00  (6+0+9/15)
+F1 strict / lenient:               0.92 / 0.92
+Mechanism-miss (matched anchor, wrong mechanism): 0
+No-candidate miss (no anchor match at all): 1
+Invalid/hallucinated extra: 0
+
+-- Matched pairs --
+[MISSED] 'Token extraction' at ['N7']: No LLM threat found at this anchor.
+[CORRECT] GT: 'Eavesdropping' <-> LLM: 'Unencrypted Data Transmission' at ['F3'] | mitigation=adequate — Both describe passive eavesdropping of unencrypted network traffic between the Mobile App and API that allows an attacker to intercept sensitive artifacts (tokens or control commands). The root vulnerability and exploitation technique (lack of transport encryption enabling interception) are the same.
+[CORRECT] GT: 'Token eavesdropping' <-> LLM: 'Unencrypted Token Transmission' at ['F4'] | mitigation=adequate — Both describe passive interception of the RFID/token transmission (eavesdropping of the wireless link). The underlying vulnerability (unencrypted/unprotected RFID transmission allowing token disclosure) and exploitation technique are the same.
+[CORRECT] GT: 'Eavesdropping' <-> LLM: 'Unencrypted Data Exposure in Transit' at ['F13'] | mitigation=adequate — Both describe eavesdropping on unencrypted traffic between the Mobile App and API that can expose authentication tokens/credentials or commands. The mechanism (passive interception due to missing transport encryption) is identical.
+[CORRECT] GT: 'Eavesdropping' <-> LLM: 'Unencrypted Remote Start Command Exposure' at ['F14'] | mitigation=adequate — Both describe interception of unencrypted communication (this time API-to-API) allowing an attacker to read sensitive commands/tokens. The root vulnerability and attack technique—lack of transport encryption enabling passive eavesdropping—are the same.
+[CORRECT] GT: 'Eavesdropping' <-> LLM: 'Unencrypted Data Transmission' at ['F15'] | mitigation=adequate — Both describe passive interception of unencrypted data in transit between APIs across zones. The mechanism (unencrypted transport enabling eavesdropping and disclosure of sensitive information) is the same.
+[CORRECT] GT: 'Eavesdropping' <-> LLM: 'Unauthorized Access to Remote Start Command' at ['F16'] | mitigation=adequate — Both describe interception of unencrypted boundary-crossing communications (Hub API <-> CPMS API) allowing disclosure of remote-start commands/tokens. The exploitation technique—eavesdropping due to missing transport encryption—is the same.
+
+-- Unmatched LLM threats (precision basis) --
+[VALID-EXTRA] 'Unencrypted Control Loop Data Exposure' at ['F1 [Control loop]']: Transmitting control-loop ISO15118 messages unencrypted over a public network is a realistic risk that would allow eavesdropping on charging session data.
+[VALID-EXTRA] 'Unauthorized Access to User ID Information' at ['F10 [User ID]']: User identifiers sent between CPMS API and Hub API across trust boundaries without encryption are plausibly interceptable and sensitive.
+[VALID-EXTRA] 'Unencrypted User ID Exposure' at ['F11 [User ID]']: An unencrypted User ID flow from Hub API to EMP API crossing a trust boundary is a credible exposure vector for identity data.
+[VALID-EXTRA] 'Unauthorized Access to Authentication Data' at ['F12 [Auth Req]']: Authentication request data sent in plaintext across trust boundaries is a realistic threat because it can expose credentials or tokens to interception and replay.
+[VALID-EXTRA] 'Unencrypted Data Exposure in Transit' at ['F2 []']: An unencrypted OCPP Server <-> API flow within a network segment can be intercepted by an attacker on that segment, making this a plausible threat.
+[VALID-EXTRA] 'Unencrypted Data Exposure in Internal Communication' at ['F6 []']: Unencrypted internal communications between a Manager and an ISO15118 server can expose operational data and credentials and are a plausible internal threat.
+[VALID-EXTRA] 'Unencrypted Data Exposure in Internal Communication' at ['F7 []']: Unprotected RFID-to-manager communication can leak identifiers or be spoofed, so exposure of user identification via that channel is technically plausible.
+[VALID-EXTRA] 'Unencrypted Data Exposure in Internal Communication' at ['F8 []']: Unencrypted traffic between Manager and OCPP Client could reveal charging session details and is a credible internal attack surface.
+[VALID-EXTRA] 'Unencrypted Data Transmission' at ['F5 []']: If a mobile app exchanges data with backend services or remote parties without TLS, intercepting personal data or credentials is a realistic threat.
+Recall (lenient): 0.86  Precision (lenient): 1.00  F1 (lenient): 0.92
+NOTE: 'Repudiation' has no ground truth entries for diagram_1 — scoring against an empty reference.
+
+=== diagram_1 / Repudiation ===
+Recall (strict): 0.00  Precision (strict): 1.00  F1 (strict): 0.00
+Reason:
+ Recall (strict, exact mechanism):  0.00  (0/1)
+Recall (lenient, +partial):        0.00  (0+0/1)
+Precision (strict):                1.00  (0+19/19)
+Precision (lenient):               1.00  (0+0+19/19)
+F1 strict / lenient:               0.00 / 0.00
+Mechanism-miss (matched anchor, wrong mechanism): 0
+No-candidate miss (no anchor match at all): 0
+Invalid/hallucinated extra: 0
+
+-- Matched pairs --
+
+-- Unmatched LLM threats (precision basis) --
+[VALID-EXTRA] 'Unprovable Command Execution' at ['N3 [Client ISO15118]']: A client-side ISO15118 implementation could send control messages without non-repudiation or sufficient logging, enabling plausible denial of having initiated commands unless cryptographic or tamper-evident logging is used.
+[VALID-EXTRA] 'Unprovable Command Initiation' at ['N7 [Mobile App]']: A mobile app that issues API commands without strong authentication, signing, or audit logging can realistically allow users or devices to repudiate actions, so the threat and mitigations are coherent.
+[VALID-EXTRA] 'User Action Denial Due to Lack of Logging' at ['N6 [User]']: If user-triggered actions (e.g., via app or RFID) are not logged or protected, a user can plausibly deny having acted, and immutable, integrity-protected logs mitigate this risk.
+[VALID-EXTRA] 'Unverified Receipt of Remote Start Command' at ['N5 [API]']: An API that accepts remote-start commands without adequate logging or cryptographic provenance could later deny receipt, so requiring authenticated, integrity-protected messages and logging is a realistic mitigation.
+[VALID-EXTRA] 'Unverified Remote Start Command' at ['N8 [API]']: An EMP API issuing remote-start commands without signatures or verifiable logs could repudiate sending them, and signing requests or mutual TLS provides appropriate non-repudiation.
+[VALID-EXTRA] 'Receipt Denial Due to Lack of Logging' at ['N4 [OCPP Server]']: An OCPP server lacking comprehensive, tamper-evident logs could plausibly deny receipt or execution of authorization requests, so centralized append-only audit logs and authenticated provenance are sensible mitigations.
+[VALID-EXTRA] 'Untraceable Response Receipt' at ['N2 [Server ISO15118]']: A server-side ISO15118 endpoint that does not log acknowledgements or receipts could deny having received commands, and tamper-evident acknowledgement/logging is a practical countermeasure.
+[VALID-EXTRA] 'Mobile App action denial due to lack of logging' at ['N7 [Mobile App]']: A mobile app invoking a QR-scan process without generating audit records could plausibly avoid attribution, so logging with authentication and tamper-evident storage is an appropriate mitigation.
+[VALID-EXTRA] 'Unverified Action Initiation' at ['N5 [API]']: An API in a CPMS zone forwarding remote-start commands to a Hub without preserving initiator identity or logs could allow repudiation, and forwarding provenance or signing requests mitigates this risk.
+[VALID-EXTRA] 'Unverified Action Receipt' at ['N12 [API]']: A Hub API that does not log incoming commands with authenticated sender identity can plausibly deny having received or processed them, and append-only, integrity-protected logs with authenticated messaging address this.
+[VALID-EXTRA] 'Untraceable User ID Submission' at ['N12 [API]']: If a Hub API transmits user identifiers without verification or signed logs, it could later repudiate the transmission, so signed submissions and secure timestamps are a realistic mitigation.
+[VALID-EXTRA] 'Unauthorized action denial due to lack of logging' at ['N1 [OCPP Client]']: An OCPP client that sends authorization requests without reliable client-side or server-side logging can plausibly deny sending them, and tamper-evident logging plus log-injection protections are appropriate countermeasures.
+[VALID-EXTRA] 'Lack of action receipt verification' at ['N8 [API]']: An API that does not provide acknowledgements for processed commands or record immutable logs could plausibly deny processing, and acknowledgements plus immutable logging are practical mitigations.
+[VALID-EXTRA] 'Lack of Action Attribution for API Requests' at ['N5 [API]']: APIs that lack detailed logging, signed requests, or replay protections can realistically allow actors to repudiate actions, so signed, replay-protected requests and thorough logging are valid mitigations.
+[VALID-EXTRA] 'Lack of Action Attribution for API Requests' at ['N8 [API]']: An API that accepts external requests without non-repudiation or sufficient logs could enable denial of actions by external actors, and digital signatures plus logging properly address this.
+[VALID-EXTRA] 'Action Denial due to Lack of Logging' at ['N10 [Manager]']: A manager issuing commands to a server without audit trails or tamper-evident storage could credibly repudiate actions later, and append-only, integrity-checked logs and reviews are suitable countermeasures.
+[VALID-EXTRA] 'Unauthorized Action Denial via RFID' at ['N9 [RFID]']: RFID-based authentication without event logging would allow subjects to deny having used a credential, and recording RFID events in tamper-evident logs is a realistic mitigation.
+[VALID-EXTRA] 'Mobile App action denial due to lack of accountability' at ['N7 [Mobile App]']: A mobile app that neither acknowledges receipt nor logs processed user requests can plausibly deny processing, and signed acknowledgements plus immutable logs prevent repudiation.
+[VALID-EXTRA] 'Unverified API Request Denial' at ['N12 [API]']: External requests to an API without authentication or reliable logging can be repudiated by the sender, and combining authentication with per-request signatures or mutual TLS and logging is an appropriate mitigation.
+Recall (lenient): 0.00  Precision (lenient): 1.00  F1 (lenient): 0.00
+
+=== diagram_1 / Spoofing ===
+Recall (strict): 0.60  Precision (strict): 0.91  F1 (strict): 0.72
+Reason:
+ Recall (strict, exact mechanism):  0.60  (3/5)
+Recall (lenient, +partial):        0.80  (3+1/5)
+Precision (strict):                0.91  (3+7/11)
+Precision (lenient):               1.00  (3+1+7/11)
+F1 strict / lenient:               0.72 / 0.85
+Mechanism-miss (matched anchor, wrong mechanism): 0
+No-candidate miss (no anchor match at all): 1
+Invalid/hallucinated extra: 0
+
+-- Matched pairs --
+[MISSED] 'RFID cloning' at ['F4']: No LLM threat found at this anchor.
+[PARTIAL] GT: 'EVSE impersonation' <-> LLM: 'OCPP Server Spoofing' at ['N4'] | mitigation=adequate — Ground truth describes an attacker impersonating the EVSE/charger to the CPMS (device-to-server impersonation using a stolen charger ID). Candidate describes impersonation of the OCPP Server to the OCPP Client (server-to-client spoofing via forged responses). Both are identity/impersonation issues but target opposite endpoints and exploit different flows, so fixing one does not automatically fix the other.
+[CORRECT] GT: 'User impersonation' <-> LLM: 'User Identity Spoofing' at ['N6'] | mitigation=adequate — Both describe the same mechanism: an attacker uses stolen/cloned user credentials or forged tokens (RFID or app credentials) to impersonate a legitimate user to the system.
+[CORRECT] GT: 'App cloning' <-> LLM: 'Mobile App Impersonation' at ['N7'] | mitigation=adequate — Both describe the same mechanism: a malicious/cloned mobile app impersonates the legitimate app to the backend/APIs to obtain tokens or send forged requests.
+[CORRECT] GT: 'RFID Skimming' <-> LLM: 'RFID Spoofing' at ['N9'] | mitigation=adequate — Both describe the same mechanism: use of a cloned/fake RFID credential (whether obtained by skimming or manufactured) to impersonate a user to the EVSE/manager and trigger an authenticated session.
+
+-- Unmatched LLM threats (precision basis) --
+[VALID-EXTRA] 'API Impersonation' at ['N5 [API]']: Lack of encryption and authentication between APIs and an OCPP server could realistically allow an attacker to forge user IDs and requests to impersonate an API.
+[VALID-EXTRA] 'API and User Impersonation' at ['N8 [API]']: If the Hub API and user channels lack proper identity verification and encryption, an attacker can plausibly spoof users and issue remote-start commands.
+[VALID-EXTRA] 'OCPP Client Spoofing' at ['N1 [OCPP Client]']: OCPP connections without strong client authentication (e.g., mTLS) can be spoofed to send forged AuthReq messages and unauthorized commands to a manager/server.
+[VALID-EXTRA] 'Client Identity Spoofing' at ['N3 [Client ISO15118]']: Without mutual authentication and message protection, an attacker could impersonate an ISO15118 client and inject forged control messages to the server.
+[VALID-EXTRA] 'Server Identity Spoofing' at ['N2 [Server ISO15118]']: Similarly, absent proper server authentication and encryption an attacker can impersonate the ISO15118 server and send fraudulent control messages to the client.
+[VALID-EXTRA] 'Remote Start Command Spoofing' at ['N12 [API]']: An unencrypted bidirectional flow allowing Hub API-originated commands could be abused to send forged remote-start commands to the CPMS API if authentication is missing.
+[VALID-EXTRA] 'Manager Spoofing' at ['N10 [Manager]']: If the Manager channel to the ISO15118 server is not authenticated and authorized, an attacker could feasibly spoof the Manager and alter charging parameters.
+Recall (lenient): 0.80  Precision (lenient): 1.00  F1 (lenient): 0.85
+
+=== diagram_1 / Tampering ===
+Recall (strict): 0.67  Precision (strict): 0.89  F1 (strict): 0.76
+Reason:
+ Recall (strict, exact mechanism):  0.67  (6/9)
+Recall (lenient, +partial):        0.78  (6+1/9)
+Precision (strict):                0.89  (6+10/18)
+Precision (lenient):               0.94  (6+1+10/18)
+F1 strict / lenient:               0.76 / 0.83
+Mechanism-miss (matched anchor, wrong mechanism): 0
+No-candidate miss (no anchor match at all): 2
+Invalid/hallucinated extra: 1
+
+-- Matched pairs --
+[MISSED] 'Authorization list tampering' at ['N1']: No LLM threat found at this anchor.
+[MISSED] 'DNS Spoofing' at ['F12']: No LLM threat found at this anchor.
+[CORRECT] GT: 'QRcode tampering' <-> LLM: 'Unauthorized modification of QR code data' at ['N11'] | mitigation=adequate — Both describe physical tampering/replacement of a QR code to change transaction targets or collect payment data (same root vulnerability and attack technique: altering QR payload to redirect/modify transaction).
+[CORRECT] GT: 'Remote charge tampering' <-> LLM: 'Unauthorized Modification of Command in Transit' at ['F3'] | mitigation=adequate — Both describe a MitM modifying the unencrypted remote-charge command between the mobile app and backend API (same vulnerability and exploitation technique).
+[PARTIAL] GT: 'Authorization tampering' <-> LLM: 'Unauthorized Modification of Authentication Request' at ['F12'] | mitigation=adequate — Related but different message direction and specific exploit: GT describes tampering with the Authorize.conf response from CPMS to EVSE (response manipulation causing unlock), while the candidate describes modifying authentication request parameters from client to server. Both are message-tampering on the auth flow (same class) but target different messages/flows, so fixing one (e.g., protecting responses only) might not fully address the other.
+[CORRECT] GT: 'Remote charge tampering' <-> LLM: 'Unauthorized modification of command in transit' at ['F13'] | mitigation=adequate — Both describe a MitM modifying the unencrypted remote-start/remote-charge command between the mobile app and API to trigger an unauthorized remote start (same vulnerability and attack technique).
+[CORRECT] GT: 'Remote charge tampering' <-> LLM: 'Unauthorized command alteration' at ['F14'] | mitigation=adequate — Both describe interception and modification of a remote-start command in transit (MitM) between backend components (EMP API and Hub API) due to lack of transport/auth protections—same mechanism.
+[CORRECT] GT: 'Remote charge tampering' <-> LLM: 'Unauthorized modification of API commands in transit' at ['F15'] | mitigation=adequate — Both describe a MitM modifying the remote-start command in transit between backend APIs (CPMS and EMP), exploiting lack of encryption/authentication—same root mechanism.
+[CORRECT] GT: 'Remote charge tampering' <-> LLM: 'Unauthorized modification of command in transit' at ['F16'] | mitigation=adequate — Both describe interception and alteration of the remote-start command between backend components (Hub API and CPMS API) to trigger unauthorized starts—same exploitation technique (MitM of command flow).
+
+-- Unmatched LLM threats (precision basis) --
+[VALID-EXTRA] 'Unauthorized modification of control commands' at ['F1 [Control loop]']: Modifying ISO15118 control-loop messages in transit is technically feasible if the channel lacks encryption and integrity, making this a realistic threat.
+[VALID-EXTRA] 'Unauthorized modification of token data' at ['F4 [Token]']: Altering token data in transit before it reaches an RFID validation process is plausible (e.g., via network interception, relay, or middleware manipulation) if tokens are not protected.
+[VALID-EXTRA] 'Alteration of scan data' at ['F9 [Scan]']: Tampering with scan data sent from a mobile app to a QR-processing backend is realistic if transport or payload integrity protections are absent.
+[VALID-EXTRA] 'Unauthorized modification of data in transit' at ['F10 [User ID]']: An attacker modifying User ID fields between CPMS and Hub APIs is plausible when APIs lack encryption, authentication, or signature/authorization checks.
+[VALID-EXTRA] 'Unauthorized modification of data in transit' at ['F11 [User ID]']: Intercepting and changing User ID data between Hub and EMP APIs is a realistic risk across trust boundaries if proper cryptographic protections are not applied.
+[VALID-EXTRA] 'Unauthorized modification of command data in transit' at ['F2 []']: OCPP Server-to-API command modification is technically feasible and realistic when communications are unencrypted or unauthenticated.
+[VALID-EXTRA] 'Unauthorized modification of command data in transit' at ['F6 []']: Modifying commands between a Manager and an ISO15118 server in transit is plausible if the channel lacks cryptographic protection and endpoint authentication.
+[VALID-EXTRA] 'Unauthorized modification of RFID data' at ['N9 [RFID]']: Physical access allowing an attacker to alter stored RFID data (or swap writable tags) and present false credentials is a realistic threat without tamper-resistant hardware and challenge–response auth.
+[VALID-EXTRA] 'Unauthorized modification of command data in transit' at ['F8 []']: Intercepting or altering commands between a Manager and an OCPP client is plausible when message integrity and endpoint authentication are not enforced.
+[VALID-EXTRA] 'Unauthorized modification of user data in mobile app' at ['N7 [Mobile App]']: Exploiting mobile app vulnerabilities (reverse engineering, code injection, or tampering on rooted/jailbroken devices) to change user data is a well-known and realistic threat.
+[INVALID/HALLUCINATED] 'Data integrity compromise during user interaction' at ['F5 []']: The notion of intercepting ‘between the user and the mobile app’ via a local network MITM is technically incoherent because user–app interactions are local to the device unless the device itself or app network traffic is compromised.
+Recall (lenient): 0.78  Precision (lenient): 0.94  F1 (lenient): 0.83
+
+=== diagram_2 / Denial of Service ===
+Recall (strict): 0.20  Precision (strict): 0.67  F1 (strict): 0.31
+Reason:
+ Recall (strict, exact mechanism):  0.20  (1/5)
+Recall (lenient, +partial):        0.40  (1+1/5)
+Precision (strict):                0.67  (1+3/6)
+Precision (lenient):               0.83  (1+1+3/6)
+F1 strict / lenient:               0.31 / 0.50
+Mechanism-miss (matched anchor, wrong mechanism): 1
+No-candidate miss (no anchor match at all): 2
+Invalid/hallucinated extra: 0
+
+-- Matched pairs --
+[MISSED] 'Flooding' at ['N5']: No LLM threat found at this anchor.
+[MISSED] 'Jamming' at ['F5']: No LLM threat found at this anchor.
+[MISS] GT: 'Physical plug breaking' <-> LLM: 'Resource Exhaustion of Server ISO15118' at ['N2'] | mitigation=None — Ground truth describes physical sabotage (breaking the plug/hardware) causing the EVSE to be unusable. The candidate describes an application-layer resource-exhaustion DoS against an ISO15118 server (flooding with requests). These are different attack vectors and exploitation techniques (physical destruction vs network/application flooding); fixes for one would not address the other.
+[CORRECT] GT: 'Flooding' <-> LLM: 'Exhaustion of processing capacity at OCPP Server' at ['N4'] | mitigation=adequate — Both the ground truth and the candidate describe the same mechanism: volumetric/resource-exhaustion (flooding) against the OCPP server via high volumes of connection attempts or legitimate-looking requests that overwhelm processing capacity.
+[PARTIAL] GT: 'Jamming' <-> LLM: 'Disruption of communication flow from OCPP Client to OCPP Server' at ['F6'] | mitigation=adequate — Ground truth is a specific physical-layer attack (jamming/interference) targeting the channel that delivers the contract certificate. The candidate describes a broader class of communication disruption between OCPP client and server (could include jamming but also routing failures, link outages, packet drops, or other network-level disruptions). They are related (availability/comms disruption) but the GT is a specific physical RF interference vector while the candidate is a more general disruption scope; fixing one would not necessarily fix the other.
+
+-- Unmatched LLM threats (precision basis) --
+[VALID-EXTRA] 'Disruption of communication flow' at ['F1 [Control\nloop]']: Interfering with the communication medium between ISO15118 endpoints is a realistic way to disrupt the control loop (a network-level DoS) and the proposed mitigations are appropriate.
+[VALID-EXTRA] 'Resource Exhaustion of Client Process' at ['N3 [Client ISO15118]']: A high-volume of legitimate-looking requests can exhaust an ISO15118 client’s processing resources in realistic networked deployments, and the suggested rate-limiting, validation and quota controls are reasonable mitigations.
+[VALID-EXTRA] 'Resource Exhaustion of Process' at ['N1 [OCPP Client]']: Flooding an OCPP client with requests is a credible resource-exhaustion (DoS) scenario for charge-point software exposed to a network and the recommended throttling, validation and circuit-breaker measures are suitable mitigations.
+Recall (lenient): 0.40  Precision (lenient): 0.83  F1 (lenient): 0.50
+
+=== diagram_2 / Elevation of Privilege ===
+Recall (strict): 0.00  Precision (strict): 0.67  F1 (strict): 0.00
+Reason:
+ Recall (strict, exact mechanism):  0.00  (0/3)
+Recall (lenient, +partial):        0.33  (0+1/3)
+Precision (strict):                0.67  (0+4/6)
+Precision (lenient):               0.83  (0+1+4/6)
+F1 strict / lenient:               0.00 / 0.44
+Mechanism-miss (matched anchor, wrong mechanism): 0
+No-candidate miss (no anchor match at all): 2
+Invalid/hallucinated extra: 1
+
+-- Matched pairs --
+[MISSED] 'Lateral movement' at ['N1']: No LLM threat found at this anchor.
+[MISSED] 'Lateral movement' at ['N5']: No LLM threat found at this anchor.
+[PARTIAL] GT: 'Weak validation' <-> LLM: 'Unauthorized Access to Admin Functions' at ['N5'] | mitigation=adequate — Ground truth describes an authentication bypass (weak validation in auth code) while the candidate describes a missing/incorrect authorization check (normal users accessing admin endpoints). Both are access-control issues but different mechanisms (authn bypass vs authz failure); fixing one would not necessarily fix the other.
+
+-- Unmatched LLM threats (precision basis) --
+[VALID-EXTRA] 'Unauthorized Access to Server Functions' at ['N2 [Server ISO15118]']: Bypassing certificate validation or using unencrypted control channels to send crafted ISO15118 messages is a realistic attack vector that could enable unauthorized server functions if proper auth and ACLs are missing.
+[VALID-EXTRA] 'Unauthorized access to privileged server functions' at ['N4 [OCPP Server]']: If an OCPP client is compromised it can plausibly send forged requests to the OCPP server and invoke privileged/admin APIs when server-side authentication or authorization is inadequate.
+[INVALID/HALLUCINATED] 'Replay attack leading to unauthorized command execution' at ['N4 [OCPP Server]']: The writeup is incoherent: replaying a server-to-client response back to the server would not normally grant server-side privileges — replay attacks are plausible but target requests or require proper binding, so this described direction/impact is incorrect.
+[VALID-EXTRA] 'Unauthorized Access to Client Functions' at ['N3 [Client ISO15118]']: A vulnerability in an ISO15118 client process that allows bypassing authentication and accessing administrative functions is technically plausible, and the suggested mitigations are appropriate.
+[VALID-EXTRA] 'Unauthorized Access to Manager Functions' at ['N6 [Manager]']: Abusing weak or unauthenticated communication between an OCPP client and a manager to send unauthorized administrative commands is a realistic threat if mutual authentication, signing, and server-side checks are missing.
+Recall (lenient): 0.33  Precision (lenient): 0.83  F1 (lenient): 0.44
+
+=== diagram_2 / Information Disclosure ===
+Recall (strict): 0.33  Precision (strict): 0.86  F1 (strict): 0.48
+Reason:
+ Recall (strict, exact mechanism):  0.33  (1/3)
+Recall (lenient, +partial):        0.67  (1+1/3)
+Precision (strict):                0.86  (1+5/7)
+Precision (lenient):               1.00  (1+1+5/7)
+F1 strict / lenient:               0.48 / 0.75
+Mechanism-miss (matched anchor, wrong mechanism): 0
+No-candidate miss (no anchor match at all): 1
+Invalid/hallucinated extra: 0
+
+-- Matched pairs --
+[MISSED] 'Keys extraction' at ['N3']: No LLM threat found at this anchor.
+[PARTIAL] GT: 'Eavesdropping' <-> LLM: 'Unencrypted Certificate/Signature Exposure' at ['F5'] | mitigation=adequate — GT describes general channel eavesdropping of contract data and user habits (broad lack of confidentiality). The candidate specifically describes unencrypted transmission of certificates/signatures (a narrower instance of lack of confidentiality). Fixing the candidate (only protecting certificates/signatures) would not necessarily prevent harvesting of other contract/user data; conversely, a full fix for GT (encrypt entire channel) would address the candidate. Hence related but different scope.
+[CORRECT] GT: 'Certificate eavesdropping' <-> LLM: 'Unencrypted Data Transmission' at ['F6'] | mitigation=adequate — Both explicitly describe passive interception of certificate data due to unencrypted transport between client and server (same root vulnerability and exploitation technique: lack of transport confidentiality).
+
+-- Unmatched LLM threats (precision basis) --
+[VALID-EXTRA] 'Unencrypted Control Loop Data Exposure' at ['F1 [Control\nloop]']: ISO15118 control-loop messages between the server and client can contain sensitive session/authorization data and, if not protected by TLS or equivalent, could realistically be intercepted and read.
+[VALID-EXTRA] 'Unencrypted Data Transmission' at ['F7 [Validity]']: OCPP traffic sent over a public network without TLS (e.g., plain WebSocket/HTTP) can be intercepted, so unencrypted validity data from an OCPP server to client is a realistic risk.
+[VALID-EXTRA] 'Unencrypted Data Transmission' at ['F2 []']: Unencrypted communication between an OCPP server and a backend API on the same network segment can be sniffed by an attacker with network access, making this a plausible threat.
+[VALID-EXTRA] 'Unencrypted Data Exposure in Internal Communication' at ['F3 []']: Manager↔Server ISO15118 internal communications may carry sensitive info (credentials, config, session data) and if transmitted in plaintext on the internal network they could be read by an adversary, so this is plausible.
+[VALID-EXTRA] 'Unencrypted Data Exposure in Internal Communication' at ['F4 []']: Manager↔OCPP client flows often include management commands and credentials and, if unencrypted within the internal network, could be intercepted and are therefore a realistic threat.
+Recall (lenient): 0.67  Precision (lenient): 1.00  F1 (lenient): 0.75
+NOTE: 'Repudiation' has no ground truth entries for diagram_2 — scoring against an empty reference.
+
+=== diagram_2 / Repudiation ===
+Recall (strict): 0.00  Precision (strict): 1.00  F1 (strict): 0.00
+Reason:
+ Recall (strict, exact mechanism):  0.00  (0/1)
+Recall (lenient, +partial):        0.00  (0+0/1)
+Precision (strict):                1.00  (0+5/5)
+Precision (lenient):               1.00  (0+0+5/5)
+F1 strict / lenient:               0.00 / 0.00
+Mechanism-miss (matched anchor, wrong mechanism): 0
+No-candidate miss (no anchor match at all): 0
+Invalid/hallucinated extra: 0
+
+-- Matched pairs --
+
+-- Unmatched LLM threats (precision basis) --
+[VALID-EXTRA] 'Unverified Command and Certificate Submission' at ['N3 [Client ISO15118]']: Plausible — a client ISO15118 endpoint could send commands or certificates without adequate logging or non‑repudiation, enabling repudiation unless signatures, secure key storage, and tamper‑evident logs are enforced.
+[VALID-EXTRA] 'Unverified Action Submission and Response Receipt' at ['N1 [OCPP Client]']: Plausible — OCPP clients and central systems can realistically lack sufficient logging or signed acknowledgements, allowing send/receive repudiation unless mutual authentication, signatures, and auditable logs are used.
+[VALID-EXTRA] 'Action Denial due to Lack of Logging' at ['N4 [OCPP Server]']: Plausible — an OCPP server that does not record authenticated, tamper‑evident logs of API‑initiated commands could deny execution, so centralized append‑only logging and integrity protections are appropriate mitigations.
+[VALID-EXTRA] 'Action Denial due to Lack of Accountability Mechanisms' at ['N5 [API]']: Plausible — unsigned or unauthenticated API requests to an OCPP server can lead to denial or confused‑deputy issues, and requiring digital signatures, mTLS, replay protection, and secure logging is a valid mitigation.
+[VALID-EXTRA] 'Action Denial due to Lack of Logging' at ['N6 [Manager]']: Plausible — a manager issuing ISO15118 commands without reliable, tamper‑evident audit logs could repudiate actions, and the recommended append‑only, integrity‑protected logging and synchronized timestamps mitigate this risk.
+Recall (lenient): 0.00  Precision (lenient): 1.00  F1 (lenient): 0.00
+
+=== diagram_2 / Spoofing ===
+Recall (strict): 0.00  Precision (strict): 0.83  F1 (strict): 0.00
+Reason:
+ Recall (strict, exact mechanism):  0.00  (0/1)
+Recall (lenient, +partial):        1.00  (0+1/1)
+Precision (strict):                0.83  (0+5/6)
+Precision (lenient):               1.00  (0+1+5/6)
+F1 strict / lenient:               0.00 / 0.91
+Mechanism-miss (matched anchor, wrong mechanism): 0
+No-candidate miss (no anchor match at all): 0
+Invalid/hallucinated extra: 0
+
+-- Matched pairs --
+[PARTIAL] GT: 'EVSE impersonation' <-> LLM: 'OCPP Server Impersonation' at ['N4'] | mitigation=adequate — Both describe impersonation due to lack of identity verification, but the directions and targets differ: the GT is an attacker impersonating an EVSE/charger to the CPMS (sending fake transaction data), while the candidate describes an attacker impersonating the OCPP server to the OCPP client over an unencrypted flow. These are related (same class: missing mutual authentication) but different specific endpoints and exploit direction such that fixing only one (e.g., server-side validation) might not fully address the other without bilateral measures.
+
+-- Unmatched LLM threats (precision basis) --
+[VALID-EXTRA] 'Manager Spoofing' at ['N6 [Manager]']: If the Manager (N6) has no authenticated, encrypted channels to N1/N2 an attacker on the network or with access to the message hops can craft messages that appear to originate from N6, so the attack and mitigations are technically coherent and realistic.
+[VALID-EXTRA] 'Server Impersonation' at ['N2 [Server ISO15118]']: Impersonating the ISO15118 server by intercepting/controling the control loop is a realistic threat when mutual authentication and encryption are missing, and the recommended TLS/certificate controls are appropriate mitigations.
+[VALID-EXTRA] 'Client Impersonation' at ['N3 [Client ISO15118]']: Forging client certificate/signature flows against an ISO15118 server is feasible if the server does not validate certificates or signatures properly, making the described attack and countermeasures plausible and technically sound.
+[VALID-EXTRA] 'OCPP Client Impersonation' at ['N1 [OCPP Client]']: If the OCPP client-to-server flow (F6) lacks proper identity verification or transport security, an attacker can present forged client credentials to the server, so mutual TLS/strict cert checks are appropriate and the threat is plausible.
+[VALID-EXTRA] 'API Process Spoofing' at ['N5 [API]']: An unauthenticated API channel between the OCPP server and an API process can be abused by an attacker sending spoofed requests, and using API keys/OAuth or mTLS with short-lived tokens and logging is a realistic mitigation.
+Recall (lenient): 1.00  Precision (lenient): 1.00  F1 (lenient): 0.91
+
+=== diagram_2 / Tampering ===
+Recall (strict): 0.33  Precision (strict): 1.00  F1 (strict): 0.50
+Reason:
+ Recall (strict, exact mechanism):  0.33  (1/3)
+Recall (lenient, +partial):        0.33  (1+0/3)
+Precision (strict):                1.00  (1+7/8)
+Precision (lenient):               1.00  (1+0+7/8)
+F1 strict / lenient:               0.50 / 0.50
+Mechanism-miss (matched anchor, wrong mechanism): 0
+No-candidate miss (no anchor match at all): 2
+Invalid/hallucinated extra: 0
+
+-- Matched pairs --
+[MISSED] 'Billing data manipulation' at ['N5']: No LLM threat found at this anchor.
+[MISSED] 'Authorization list tampering' at ['N6']: No LLM threat found at this anchor.
+[CORRECT] GT: 'Certificate validity tampering' <-> LLM: 'Unauthorized modification of data in transit' at ['F7'] | mitigation=adequate — Both describe the same mechanism: an attacker intercepts and tampers with the certificate validity/validation response (Validity flow) to make an invalid certificate appear valid.
+
+-- Unmatched LLM threats (precision basis) --
+[VALID-EXTRA] 'Unauthorized modification of control commands' at ['F1 [Control\nloop]']: Modifying control commands between ISO15118 endpoints is technically realistic if the channel lacks confidentiality/integrity protections or crosses untrusted boundaries, enabling an attacker to alter commands.
+[VALID-EXTRA] 'Tampering with certificates/signatures' at ['F5 [Certificate/\nsignature]']: Tampering with certificates or signatures in transit is a plausible attack when certificate flows are not protected, since an active network attacker can substitute or modify certificate material to break authentication.
+[VALID-EXTRA] 'Unauthorized modification of data in transit' at ['F6 [Certificate]']: Altering certificate data sent between OCPP client and server is feasible if the certificate exchange is not authenticated and integrity-protected, allowing substitution of malicious certificates.
+[VALID-EXTRA] 'Process Integrity Compromise' at ['F2 []']: Intercepting and modifying communications between an OCPP server and its API is a coherent threat that can change system behavior if API calls lack proper authentication and integrity checks.
+[VALID-EXTRA] 'Unauthorized modification of client commands' at ['N3 [Client ISO15118]']: Compromising the Client ISO15118 process to change commands to the EV is a realistic local compromise scenario that can affect charging parameters and payment data.
+[VALID-EXTRA] 'Unauthorized Modification of Command Data' at ['F3 []']: Intercepting or modifying commands between a Manager and Server ISO15118 is technically plausible when transport/authentication controls are insufficient, enabling alteration of session or charging data.
+[VALID-EXTRA] 'Unauthorized Modification of Charging Instructions' at ['F4 []']: Altering charging instructions between a Manager and OCPP client is a realistic threat if messages are not authenticated and validated, potentially causing incorrect charging behavior.
+Recall (lenient): 0.33  Precision (lenient): 1.00  F1 (lenient): 0.50

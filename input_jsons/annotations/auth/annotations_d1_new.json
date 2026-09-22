@@ -1,0 +1,142 @@
+{
+  "nodes": {
+    "N1": {
+      "type": "Process",
+      "role": "OCPP Client is a software component that handles the Open Charge Point Protocol communications.",
+      "interaction_mode": "active",
+      "confidence": "known"
+    },
+    "N2": {
+      "type": "Process",
+      "role": "Server ISO15118 processes communications using the ISO 15118 standard for electric vehicle charging.",
+      "interaction_mode": "active",
+      "confidence": "known"
+    },
+    "N3": {
+      "type": "Process",
+      "role": "Client ISO15118 executes communications based on the ISO 15118 standard for electric vehicle charging.",
+      "interaction_mode": "active",
+      "confidence": "known"
+    },
+    "N4": {
+      "type": "Process",
+      "role": "OCPP Server is a process responsible for managing communications via the Open Charge Point Protocol.",
+      "interaction_mode": "active",
+      "confidence": "known"
+    },
+    "N5": {
+      "type": "Process",
+      "role": "API serves as an interface for external processes to interact with a system, often exposing functionality.",
+      "interaction_mode": "active",
+      "confidence": "known"
+    },
+    "N6": {
+      "type": "Actor",
+      "role": "User represents an individual who uses the electric vehicle charging system.",
+      "interaction_mode": "active",
+      "confidence": "known"
+    },
+    "N7": {
+      "type": "Process",
+      "role": "Mobile App is a software application designed for users to interact with the EV charging system from their mobile devices.",
+      "interaction_mode": "active",
+      "confidence": "known"
+    },
+    "N8": {
+      "type": "Process",
+      "role": "API is another interface allowing a different part of the system to access specific functionalities.",
+      "interaction_mode": "active",
+      "confidence": "known"
+    },
+    "N9": {
+      "type": "Process",
+      "role": "RFID is a system used for identifying and tracking objects or individuals via radio-frequency identification.",
+      "interaction_mode": "active",
+      "confidence": "known"
+    },
+    "N10": {
+      "type": "Process",
+      "role": "Manager is an individual or software component overseeing operations related to the EV charging process.",
+      "interaction_mode": "active",
+      "confidence": "known"
+    },
+    "N11": {
+      "type": "Process",
+      "role": "QR code is a machine-readable code used to link to information related to the charging system.",
+      "interaction_mode": "passive",
+      "confidence": "known"
+    },
+    "N12": {
+      "type": "Process",
+      "role": "API is a system interface that facilitates access and communication with other parts of the charging system.",
+      "interaction_mode": "active",
+      "confidence": "known"
+    }
+  },
+  "flows": {
+    "F1": {
+      "flow_kind": "data_transfer",
+      "description": "The Server ISO15118 and Client ISO15118 communicate as part of a control loop."
+    },
+    "F2": {
+      "flow_kind": "data_transfer",
+      "description": "The OCPP Server transfers information to the API within the CPMS and CPO boundaries."
+    },
+    "F3": {
+      "flow_kind": "action",
+      "description": "The Mobile App initiates a remote start command to the API."
+    },
+    "F4": {
+      "flow_kind": "data_transfer",
+      "description": "The User provides a token to the RFID system for processing."
+    },
+    "F5": {
+      "flow_kind": "data_transfer",
+      "description": "The Mobile App communicates with the User without crossing any trust boundaries."
+    },
+    "F6": {
+      "flow_kind": "data_transfer",
+      "description": "The Manager interacts with the Server ISO15118 within the same trust boundary."
+    },
+    "F7": {
+      "flow_kind": "data_transfer",
+      "description": "The RFID system sends data to the Manager, staying within the trust boundary."
+    },
+    "F8": {
+      "flow_kind": "data_transfer",
+      "description": "The Manager communicates with the OCPP Client without crossing any trust boundaries."
+    },
+    "F9": {
+      "flow_kind": "action",
+      "description": "The Mobile App scans the QR code, facilitating some interaction with the EV charging system."
+    },
+    "F10": {
+      "flow_kind": "data_transfer",
+      "description": "The API transfers user ID information to another API within the Hub boundary."
+    },
+    "F11": {
+      "flow_kind": "data_transfer",
+      "description": "The API retrieves user ID information from another API without direct action."
+    },
+    "F12": {
+      "flow_kind": "action",
+      "description": "The OCPP Client sends an authentication request to the OCPP Server."
+    },
+    "F13": {
+      "flow_kind": "action",
+      "description": "The Mobile App sends a remote start command to the API in the EMP boundary."
+    },
+    "F14": {
+      "flow_kind": "data_transfer",
+      "description": "The API transfers remote start data to another API within the Hub boundary."
+    },
+    "F15": {
+      "flow_kind": "data_transfer",
+      "description": "The API sends remote start commands to the CPMS and CPO via the API."
+    },
+    "F16": {
+      "flow_kind": "data_transfer",
+      "description": "The API transfers remote start information to the CPMS and CPO through another API."
+    }
+  }
+}

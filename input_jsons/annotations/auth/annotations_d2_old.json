@@ -1,0 +1,64 @@
+{
+  "nodes": {
+    "N1": {
+      "role": "OCPP Client is a software component that communicates with charging station management systems using the Open Charge Point Protocol (OCPP).",
+      "interaction_mode": "active",
+      "confidence": "known"
+    },
+    "N2": {
+      "role": "Server ISO15118 is a server component that implements the ISO 15118 standard for vehicle-to-grid communication, enabling smart charging features.",
+      "interaction_mode": "active",
+      "confidence": "known"
+    },
+    "N3": {
+      "role": "Client ISO15118 is a software component running on the electric vehicle that communicates with the charging station using the ISO 15118 protocol.",
+      "interaction_mode": "active",
+      "confidence": "known"
+    },
+    "N4": {
+      "role": "OCPP Server is a server component that manages communication and operations with electric vehicle charging stations using the Open Charge Point Protocol (OCPP).",
+      "interaction_mode": "active",
+      "confidence": "known"
+    },
+    "N5": {
+      "role": "API refers to an Application Programming Interface that facilitates interactions between software applications in the context of the charging station management system.",
+      "interaction_mode": "active",
+      "confidence": "known"
+    },
+    "N6": {
+      "role": "Manager is a software component that oversees and coordinates the operations of various elements within the electric vehicle charging infrastructure.",
+      "interaction_mode": "active",
+      "confidence": "known"
+    }
+  },
+  "flows": {
+    "F1": {
+      "flow_kind": "data_transfer",
+      "description": "ISO15118 Server (N2) receives control loop data from Client ISO15118 (N3) which involves information exchanged to manage the charging process."
+    },
+    "F2": {
+      "flow_kind": "data_transfer",
+      "description": "OCPP Server (N4) exchanges data with API (N5) to support internal operations without crossing trust boundaries."
+    },
+    "F3": {
+      "flow_kind": "data_transfer",
+      "description": "Manager (N6) sends internal command data to Server ISO15118 (N2) to coordinate operations within trust boundaries."
+    },
+    "F4": {
+      "flow_kind": "data_transfer",
+      "description": "Manager (N6) communicates internal command data to OCPP Client (N1) to facilitate operations within trust boundaries."
+    },
+    "F5": {
+      "flow_kind": "data_transfer",
+      "description": "Client ISO15118 (N3) provides a certificate/signature to Server ISO15118 (N2) for authentication and validation of the connection."
+    },
+    "F6": {
+      "flow_kind": "data_transfer",
+      "description": "OCPP Client (N1) sends a certificate to OCPP Server (N4) as part of the authentication process when establishing communication."
+    },
+    "F7": {
+      "flow_kind": "data_transfer",
+      "description": "OCPP Server (N4) returns a validity response to OCPP Client (N1) after processing the received certificate."
+    }
+  }
+}

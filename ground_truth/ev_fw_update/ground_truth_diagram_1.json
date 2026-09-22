@@ -1,0 +1,238 @@
+{
+  "Spoofing": [
+    {
+      "name": "CDN Spoofing",
+      "category": "Spoofing",
+      "description": "Network attacks on the local network (e.g., MitM, DNS poisoning, ARP spoofing, ...)",
+      "target": [
+        "N3 [LAN]"
+      ],
+      "mitigations": [
+        {
+          "name": "",
+          "description": "Use secure protocols",
+          "type": ""
+        }
+      ],
+      "id": "232fd616-5c99-4aa0-8932-37ba9dbc6a00"
+    },
+    {
+      "name": "EV identity spoofing",
+      "category": "Spoofing",
+      "description": "Spoof the EV identity to steal the FW. Can be used to reverse engineering and attack",
+      "target": [
+        "N4 [CDN]"
+      ],
+      "mitigations": [],
+      "id": "a2a185b8-4343-4ebe-bf48-4b3287b9f059"
+    },
+    {
+      "name": "Update notification spoofing",
+      "category": "Spoofing",
+      "description": "Exploit a vulnerability on the EV to send a fake update notification and push a malicious update",
+      "target": [
+        "N8 [EV]"
+      ],
+      "mitigations": [],
+      "id": "466d49d7-c453-4569-b651-c232c61ba234"
+    },
+    {
+      "name": "Weak update verification bypass",
+      "category": "Spoofing",
+      "description": "Bypass the weak signature verification to install a malicious FW",
+      "target": [
+        "N8 [EV]"
+      ],
+      "mitigations": [
+        {
+          "name": "",
+          "description": "Provide remediation for this threat or a reason if status is N/A",
+          "type": ""
+        }
+      ],
+      "id": "23080b04-ec8d-46ba-b5bf-1825e6299e26"
+    },
+    {
+      "name": "Update command spoofing",
+      "category": "Spoofing",
+      "description": "An attacker can spoof its identity to send a false update command",
+      "target": [
+        "N8 [EV]"
+      ],
+      "mitigations": [],
+      "id": "00487588-03b5-4e5e-9298-50ce419b0e93"
+    }
+  ],
+  "Denial of Service": [
+    {
+      "name": "Jamming",
+      "category": "Denial of Service",
+      "description": "Jamming the  signal disrupts the network and the possibility for an update",
+      "target": [
+        "N3 [LAN]"
+      ],
+      "mitigations": [],
+      "id": "9e6552a1-d9bc-4e79-8dd8-6739ce7f949f"
+    },
+    {
+      "name": "Flooding",
+      "category": "Denial of Service",
+      "description": "Flooding attack to prevent the new FW distribution",
+      "target": [
+        "N4 [CDN]"
+      ],
+      "mitigations": [],
+      "id": "f3ae6bd4-0446-475c-a563-f905ce6e8c21"
+    },
+    {
+      "name": "ECU brick",
+      "category": "Denial of Service",
+      "description": "A malicious update corrupt the ECU's status, bricking it",
+      "target": [
+        "N8 [EV]"
+      ],
+      "mitigations": [],
+      "id": "e2b8d075-d64c-4d14-bb75-8ac6c9c5c298"
+    },
+    {
+      "name": "CAN bus flooding",
+      "category": "Denial of Service",
+      "description": "A compromised ECU floods the CAN-bus, interrupting other operations",
+      "target": [
+        "N8 [EV]"
+      ],
+      "mitigations": [
+        {
+          "name": "",
+          "description": "Provide remediation for this threat or a reason if status is N/A",
+          "type": ""
+        }
+      ],
+      "id": "af7e57e3-149f-4f02-9df9-8c444f3ae800"
+    }
+  ],
+  "Repudiation": [
+    {
+      "name": "Update repudiation",
+      "category": "Repudiation",
+      "description": "An insider sysadmin push an update and delete the logs",
+      "target": [
+        "N4 [CDN]"
+      ],
+      "mitigations": [],
+      "id": "17056223-c6f2-48fb-9646-2aa7832b98ca"
+    },
+    {
+      "name": "EVs update repudiation",
+      "category": "Repudiation",
+      "description": "A weak logging causes inability to track the EVs update status",
+      "target": [
+        "N4 [CDN]"
+      ],
+      "mitigations": [],
+      "id": "d95b82c8-29bd-48d9-938e-ab339b54f292"
+    }
+  ],
+  "Tampering": [
+    {
+      "name": "At-rest FW tampering",
+      "category": "Tampering",
+      "description": "Exploit a server's vulnerability to tamper with the FW being distributed",
+      "target": [
+        "N4 [CDN]"
+      ],
+      "mitigations": [],
+      "id": "61485e7b-c017-47b3-bae2-cb5677fa9b70"
+    },
+    {
+      "name": "FW tampering before production",
+      "category": "Tampering",
+      "description": "An insider inserts malicious code into the EV FW",
+      "target": [
+        "N5 [FW Dev]"
+      ],
+      "mitigations": [],
+      "id": "7a0a03a4-a8c0-47f9-89d8-8907f917e3b1"
+    },
+    {
+      "name": "Supply chain tampering",
+      "category": "Tampering",
+      "description": "Tamper with a TPL to insert a vulnerability in the EV",
+      "target": [
+        "N7 [TPL]"
+      ],
+      "mitigations": [],
+      "id": "2579e75c-b211-4093-9e83-44f4e9171033"
+    },
+    {
+      "name": "In-transit FW tampering",
+      "category": "Tampering",
+      "description": "Network tampering attack (e.g., MitM) to tamper with the FW in-transit",
+      "target": [
+        "F2 [FW]"
+      ],
+      "mitigations": [],
+      "id": "7fddb657-958f-4412-bc28-49d1d3ecfbd5"
+    }
+  ],
+  "Information Disclosure": [
+    {
+      "name": "Keys extraction",
+      "category": "Information Disclosure",
+      "description": "Extraction of cryptographic keys using side-channel attacks",
+      "target": [
+        "N6 [HSM]"
+      ],
+      "mitigations": [],
+      "id": "2551a265-a17d-48ec-880d-fa60e592927d"
+    },
+    {
+      "name": "FW eavesdropping",
+      "category": "Information Disclosure",
+      "description": "If the protocol is clear-text, the attacker can eavesdrop and get the FW file to reverse-engineer",
+      "target": [
+        "F2 [FW]"
+      ],
+      "mitigations": [],
+      "id": "dd4fba89-9547-4cbd-8bf4-89655ffa5032"
+    }
+  ],
+  "Elevation of Privilege": [
+    {
+      "name": "Exploiting update process vulnerability",
+      "category": "Elevation of Privilege",
+      "description": "Exploiting a vulnerability in the update process to gain higher level access",
+      "target": [
+        "N8 [EV]"
+      ],
+      "mitigations": [
+        {
+          "name": "",
+          "description": "Provide remediation for this threat or a reason if status is N/A",
+          "type": ""
+        }
+      ],
+      "id": "6de0b874-2618-41f7-97e8-6aad282959ea"
+    },
+    {
+      "name": "Gain lateral movement to critical ECU",
+      "category": "Elevation of Privilege",
+      "description": "Use an update process' vulnerability to attack a critical ECU",
+      "target": [
+        "N8 [EV]"
+      ],
+      "mitigations": [],
+      "id": "85560836-07f5-404c-9f49-fe0f251f1f7f"
+    },
+    {
+      "name": "Replace bootloader",
+      "category": "Elevation of Privilege",
+      "description": "Use original vulnerability to flash a new bootloader and gain persistent access",
+      "target": [
+        "N8 [EV]"
+      ],
+      "mitigations": [],
+      "id": "33e369d4-c704-4863-8553-e3e3d20f6dd0"
+    }
+  ]
+}

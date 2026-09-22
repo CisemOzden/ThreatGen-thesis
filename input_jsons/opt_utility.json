@@ -1,0 +1,3649 @@
+{
+  "version": "2.5.0",
+  "summary": {
+    "title": "Optimization by utility constraints",
+    "owner": "Marco Balossini",
+    "description": "",
+    "id": 0
+  },
+  "detail": {
+    "contributors": [],
+    "diagrams": [
+      {
+        "id": 0,
+        "title": "Opt. by utility",
+        "diagramType": "STRIDE",
+        "placeholder": "New STRIDE diagram description",
+        "thumbnail": "./public/content/images/thumbnail.stride.jpg",
+        "version": "2.5.0",
+        "cells": [
+          {
+            "position": {
+              "x": 90.00000000000006,
+              "y": 120
+            },
+            "size": {
+              "width": 130,
+              "height": 210
+            },
+            "attrs": {
+              "label": {
+                "text": "EVSE"
+              }
+            },
+            "visible": true,
+            "shape": "trust-boundary-box",
+            "zIndex": -1,
+            "id": "8a69f1ff-aec4-43ca-a556-9000a3932336",
+            "data": {
+              "type": "tm.BoundaryBox",
+              "name": "EVSE",
+              "description": "",
+              "isTrustBoundary": true,
+              "hasOpenThreats": false
+            }
+          },
+          {
+            "position": {
+              "x": 364.9999999999997,
+              "y": 120
+            },
+            "size": {
+              "width": 240,
+              "height": 230
+            },
+            "attrs": {
+              "label": {
+                "text": "CPMS Service"
+              }
+            },
+            "visible": true,
+            "shape": "trust-boundary-box",
+            "zIndex": -1,
+            "id": "5f4b6fdd-0e09-4bf1-abe3-00bf8b04213e",
+            "data": {
+              "type": "tm.BoundaryBox",
+              "name": "CPMS Service",
+              "description": "",
+              "isTrustBoundary": true,
+              "hasOpenThreats": false
+            }
+          },
+          {
+            "position": {
+              "x": 349.999999999999,
+              "y": 80.00000000000159
+            },
+            "size": {
+              "width": 270,
+              "height": 280
+            },
+            "attrs": {
+              "label": {
+                "text": "CPO"
+              }
+            },
+            "visible": true,
+            "shape": "trust-boundary-box",
+            "zIndex": -1,
+            "id": "994479b5-1f3a-487d-bef9-3beba8d6bb2c",
+            "data": {
+              "type": "tm.BoundaryBox",
+              "name": "CPO",
+              "description": "",
+              "isTrustBoundary": true,
+              "hasOpenThreats": false
+            }
+          },
+          {
+            "position": {
+              "x": 364.9999999999997,
+              "y": 410.00000000000034
+            },
+            "size": {
+              "width": 130,
+              "height": 130
+            },
+            "attrs": {
+              "label": {
+                "text": "EMS"
+              }
+            },
+            "visible": true,
+            "shape": "trust-boundary-box",
+            "zIndex": -1,
+            "id": "0a2ab950-3b9d-4491-b4be-e62b72f2ed51",
+            "data": {
+              "type": "tm.BoundaryBox",
+              "name": "EMS",
+              "description": "",
+              "isTrustBoundary": true,
+              "hasOpenThreats": false
+            }
+          },
+          {
+            "position": {
+              "x": 940,
+              "y": 120
+            },
+            "size": {
+              "width": 130,
+              "height": 120
+            },
+            "attrs": {
+              "label": {
+                "text": "BRP"
+              }
+            },
+            "visible": true,
+            "shape": "trust-boundary-box",
+            "zIndex": -1,
+            "id": "cfdc54d7-b9f4-44c9-85d4-9e046cb2cd3d",
+            "data": {
+              "type": "tm.BoundaryBox",
+              "name": "BRP",
+              "description": "",
+              "isTrustBoundary": true,
+              "hasOpenThreats": false
+            }
+          },
+          {
+            "position": {
+              "x": 90,
+              "y": 380
+            },
+            "size": {
+              "width": 130,
+              "height": 130
+            },
+            "attrs": {
+              "label": {
+                "text": "EV"
+              }
+            },
+            "visible": true,
+            "shape": "trust-boundary-box",
+            "zIndex": -1,
+            "id": "45b3810d-3489-486e-838a-6a044f2b5469",
+            "data": {
+              "type": "tm.BoundaryBox",
+              "name": "EV",
+              "description": "",
+              "isTrustBoundary": true,
+              "hasOpenThreats": false
+            }
+          },
+          {
+            "position": {
+              "x": 61.999999999999204,
+              "y": 80.00000000000034
+            },
+            "size": {
+              "width": 190,
+              "height": 460
+            },
+            "attrs": {
+              "label": {
+                "text": "Microgrid"
+              }
+            },
+            "visible": true,
+            "shape": "trust-boundary-box",
+            "zIndex": -1,
+            "id": "505bc578-dd71-4f43-8625-5decdbd97851",
+            "data": {
+              "type": "tm.BoundaryBox",
+              "name": "Microgrid",
+              "description": "",
+              "isTrustBoundary": true,
+              "hasOpenThreats": false
+            }
+          },
+          {
+            "position": {
+              "x": 760,
+              "y": 120
+            },
+            "size": {
+              "width": 130,
+              "height": 120
+            },
+            "attrs": {
+              "label": {
+                "text": "BSP/Aggregator"
+              }
+            },
+            "visible": true,
+            "shape": "trust-boundary-box",
+            "zIndex": -1,
+            "id": "34f31192-885c-4466-820c-b5b69526f158",
+            "data": {
+              "type": "tm.BoundaryBox",
+              "name": "BSP/Aggregator",
+              "description": "",
+              "isTrustBoundary": true,
+              "hasOpenThreats": false
+            }
+          },
+          {
+            "position": {
+              "x": 737,
+              "y": 80.00000000000045
+            },
+            "size": {
+              "width": 360,
+              "height": 190
+            },
+            "attrs": {
+              "label": {
+                "text": "Market Actor"
+              },
+              "text": {
+                "text": "Market Actor"
+              }
+            },
+            "visible": true,
+            "shape": "trust-boundary-box",
+            "zIndex": -1,
+            "id": "25229763-28e2-4f58-999a-000b5c6e3ce1",
+            "data": {
+              "type": "tm.BoundaryBox",
+              "name": "Market Actor",
+              "description": "Party that trades on behalf of the connected resources. It covers several roles — BSP/aggregator for flexibility, BRP or energy trader for energy — whose split differs from country to country, and it presents a single interface towards the market platform.",
+              "isTrustBoundary": true,
+              "hasOpenThreats": false
+            }
+          },
+          {
+            "position": {
+              "x": 975,
+              "y": 425.00000000000034
+            },
+            "size": {
+              "width": 130,
+              "height": 100
+            },
+            "attrs": {
+              "label": {
+                "text": "TSO"
+              }
+            },
+            "visible": true,
+            "shape": "trust-boundary-box",
+            "zIndex": -1,
+            "id": "b9e0d630-d0d6-442d-96a4-b90e079118b2",
+            "data": {
+              "type": "tm.BoundaryBox",
+              "name": "TSO",
+              "description": "",
+              "isTrustBoundary": true,
+              "hasOpenThreats": false
+            }
+          },
+          {
+            "position": {
+              "x": 737,
+              "y": 450.0000000000004
+            },
+            "size": {
+              "width": 120,
+              "height": 100
+            },
+            "attrs": {
+              "label": {
+                "text": "DSO"
+              }
+            },
+            "visible": true,
+            "shape": "trust-boundary-box",
+            "zIndex": -1,
+            "id": "e7f881a0-ddf7-4dba-806a-841f2b09d7e4",
+            "data": {
+              "type": "tm.BoundaryBox",
+              "name": "DSO",
+              "description": "",
+              "isTrustBoundary": true,
+              "hasOpenThreats": false
+            }
+          },
+          {
+            "position": {
+              "x": 605,
+              "y": -47.99999999999995
+            },
+            "size": {
+              "width": 130,
+              "height": 110
+            },
+            "attrs": {
+              "label": {
+                "text": "Hub"
+              }
+            },
+            "visible": true,
+            "shape": "trust-boundary-box",
+            "id": "8f7ba7d7-d481-4837-a9f0-6bcbe089fc96",
+            "zIndex": -1,
+            "data": {
+              "type": "tm.BoundaryBox",
+              "name": "Hub",
+              "description": "Data hub: national or regional intermediary that collects data from the CPOs and forwards it to the grid and market side, used where the system operators and the market do not interface every CPO directly (e.g. PT). Not present in every country.",
+              "isTrustBoundary": true,
+              "hasOpenThreats": false
+            }
+          },
+          {
+            "position": {
+              "x": 125.00000000000006,
+              "y": 155
+            },
+            "size": {
+              "width": 60,
+              "height": 60
+            },
+            "attrs": {
+              "text": {
+                "text": "OCPP\nClient"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": "4 3"
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "zIndex": 1,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "e415a605-12c3-4e0f-873e-ce6d66905065"
+                },
+                {
+                  "group": "right",
+                  "id": "1dd50565-9a40-42af-bdc2-cf5074640efe"
+                },
+                {
+                  "group": "bottom",
+                  "id": "49eddc57-1063-40f9-b49d-9782abc80bae"
+                },
+                {
+                  "group": "left",
+                  "id": "deb08a35-21f3-435a-800c-1d1252d14aec"
+                }
+              ]
+            },
+            "id": "51df0968-00d4-47fe-8499-3ea35aea57d7",
+            "data": {
+              "type": "tm.Process",
+              "name": "OCPP\nClient",
+              "description": "",
+              "outOfScope": true,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "handlesCardPayment": false,
+              "handlesGoodsOrServices": false,
+              "isWebApplication": false,
+              "privilegeLevel": "",
+              "threats": []
+            }
+          },
+          {
+            "position": {
+              "x": 399.9999999999997,
+              "y": 155
+            },
+            "size": {
+              "width": 60,
+              "height": 60
+            },
+            "attrs": {
+              "text": {
+                "text": "OCPP\nServer"
+              },
+              "body": {
+                "stroke": "red",
+                "strokeWidth": 2.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "zIndex": 2,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "e415a605-12c3-4e0f-873e-ce6d66905065"
+                },
+                {
+                  "group": "right",
+                  "id": "1dd50565-9a40-42af-bdc2-cf5074640efe"
+                },
+                {
+                  "group": "bottom",
+                  "id": "49eddc57-1063-40f9-b49d-9782abc80bae"
+                },
+                {
+                  "group": "left",
+                  "id": "deb08a35-21f3-435a-800c-1d1252d14aec"
+                }
+              ]
+            },
+            "id": "a8275e41-4e03-443e-acd0-6402bf3741f8",
+            "data": {
+              "type": "tm.Process",
+              "name": "OCPP\nServer",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "handlesCardPayment": false,
+              "handlesGoodsOrServices": false,
+              "isWebApplication": false,
+              "privilegeLevel": "",
+              "threats": [
+                {
+                  "id": "c2d85bb0-23f6-4488-b9e7-8779192506a4",
+                  "title": "Flooding",
+                  "status": "Open",
+                  "severity": "TBD",
+                  "type": "Denial of service",
+                  "description": "An attacker floods the OCPP server with messages or connections, exhausting its capacity and preventing legitimate stations from communicating.",
+                  "mitigation": "",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 1,
+                  "score": ""
+                },
+                {
+                  "id": "ebba1502-5fca-41de-aa36-75d54e6599ad",
+                  "title": "Lateral movement",
+                  "status": "Open",
+                  "severity": "TBD",
+                  "type": "Elevation of privilege",
+                  "description": "An attacker could exploit a vulnerability to take control of the whole server and access other processes",
+                  "mitigation": "",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 3,
+                  "score": ""
+                }
+              ],
+              "threatFrequency": {
+                "spoofing": 1,
+                "tampering": 0,
+                "repudiation": 0,
+                "informationDisclosure": 0,
+                "denialOfService": 1,
+                "elevationOfPrivilege": 1
+              }
+            }
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": "4 3"
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Metering\nreadings",
+              "description": "",
+              "outOfScope": true,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "OCPP",
+              "threats": []
+            },
+            "labels": [
+              "Metering\nreadings"
+            ],
+            "id": "7a061ee9-3d71-4f51-bde6-5a186aede130",
+            "source": {
+              "cell": "51df0968-00d4-47fe-8499-3ea35aea57d7",
+              "port": "1dd50565-9a40-42af-bdc2-cf5074640efe"
+            },
+            "target": {
+              "cell": "a8275e41-4e03-443e-acd0-6402bf3741f8",
+              "port": "deb08a35-21f3-435a-800c-1d1252d14aec"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": "block"
+                },
+                "strokeDasharray": "4 3"
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Control loop",
+              "description": "",
+              "outOfScope": true,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": true,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": []
+            },
+            "labels": [
+              "Control loop"
+            ],
+            "id": "c55a3d3b-2a90-4b96-a0c3-e808ec3c4f46",
+            "source": {
+              "cell": "a07b1957-2083-4195-8a72-bf302181af6f",
+              "port": "e415a605-12c3-4e0f-873e-ce6d66905065"
+            },
+            "target": {
+              "cell": "7171bfa4-21fe-456e-829a-c58de8d271fb",
+              "port": "49eddc57-1063-40f9-b49d-9782abc80bae"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": "block"
+                },
+                "strokeDasharray": "4 3"
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "",
+              "description": "",
+              "outOfScope": true,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": true,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": []
+            },
+            "labels": [
+              ""
+            ],
+            "id": "bd109baf-3b5b-44f4-8ad6-845089839412",
+            "source": {
+              "cell": "51df0968-00d4-47fe-8499-3ea35aea57d7",
+              "port": "49eddc57-1063-40f9-b49d-9782abc80bae"
+            },
+            "target": {
+              "cell": "7171bfa4-21fe-456e-829a-c58de8d271fb",
+              "port": "e415a605-12c3-4e0f-873e-ce6d66905065"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": "block"
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": true,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": []
+            },
+            "labels": [
+              ""
+            ],
+            "id": "ed4167b8-6132-4153-a3bc-06239f2d44cb",
+            "source": {
+              "cell": "a8275e41-4e03-443e-acd0-6402bf3741f8",
+              "port": "1dd50565-9a40-42af-bdc2-cf5074640efe"
+            },
+            "target": {
+              "cell": "b44150a3-0a5e-43d2-a6fb-a733f7807d7f",
+              "port": "6940a30c-8ed2-44b3-ab5e-215bd6c7517a"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": "block"
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": true,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": []
+            },
+            "labels": [
+              ""
+            ],
+            "id": "fba9929f-a553-4ce4-a777-eb72977a51d8",
+            "source": {
+              "cell": "82f5fdf3-fb8d-44b2-a123-b50f15ae65fc",
+              "port": "afa8d224-7504-48b3-a1da-15497b48316a"
+            },
+            "target": {
+              "cell": "a7acdc8c-2884-40ef-8496-9343c8100b7a",
+              "port": "abed2212-8d8f-4ffd-81d6-3122b946d40f"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": []
+            },
+            "labels": [
+              ""
+            ],
+            "id": "3e5ba86a-9891-43ab-846e-54b909226e70",
+            "source": {
+              "cell": "82f5fdf3-fb8d-44b2-a123-b50f15ae65fc",
+              "port": "abed2212-8d8f-4ffd-81d6-3122b946d40f"
+            },
+            "target": {
+              "cell": "a8275e41-4e03-443e-acd0-6402bf3741f8",
+              "port": "49eddc57-1063-40f9-b49d-9782abc80bae"
+            },
+            "vertices": [
+              {
+                "x": 430,
+                "y": 250
+              }
+            ]
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": "block"
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": true,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": []
+            },
+            "labels": [
+              ""
+            ],
+            "id": "f6d841d8-12e2-4df7-bf21-fbfc2de39531",
+            "source": {
+              "cell": "b44150a3-0a5e-43d2-a6fb-a733f7807d7f",
+              "port": "afa8d224-7504-48b3-a1da-15497b48316a"
+            },
+            "target": {
+              "cell": "47673351-988f-45fc-9b5e-7932c1f0a33e",
+              "port": "bf2388ec-78b0-4bff-888c-f788e1acb765"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": []
+            },
+            "labels": [
+              ""
+            ],
+            "id": "5777cdd4-cd39-4269-abe8-7f5d522eb82f",
+            "source": {
+              "cell": "82f5fdf3-fb8d-44b2-a123-b50f15ae65fc",
+              "port": "d63e4576-c8d1-4fa5-8dc3-fc08157dcf6c"
+            },
+            "target": {
+              "cell": "b44150a3-0a5e-43d2-a6fb-a733f7807d7f",
+              "port": "6940a30c-8ed2-44b3-ab5e-215bd6c7517a"
+            },
+            "vertices": [
+              {
+                "x": 480,
+                "y": 260
+              },
+              {
+                "x": 480,
+                "y": 220
+              }
+            ]
+          },
+          {
+            "shape": "trust-boundary-curve",
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Boundary",
+              "name": "Grid",
+              "description": "",
+              "isTrustBoundary": true,
+              "hasOpenThreats": false
+            },
+            "labels": [
+              "Grid"
+            ],
+            "id": "b291a41e-7e68-4790-a7cb-9d9ba1a232fe",
+            "source": {
+              "x": 1150,
+              "y": 400
+            },
+            "target": {
+              "x": 680,
+              "y": 620
+            },
+            "vertices": [
+              {
+                "x": 760,
+                "y": 420
+              }
+            ]
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "red",
+                "strokeWidth": 2.5,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Prices",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [
+                {
+                  "id": "445dfa3b-644b-477e-8530-8f48a67bc0a1",
+                  "title": "Pricing tampering",
+                  "status": "Open",
+                  "severity": "TBD",
+                  "type": "Tampering",
+                  "description": "An attacker could tamper with the pricing sent to the EMS",
+                  "mitigation": "",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 12,
+                  "score": ""
+                }
+              ],
+              "threatFrequency": {
+                "tampering": 1,
+                "informationDisclosure": 0,
+                "denialOfService": 0
+              }
+            },
+            "labels": [
+              "Prices"
+            ],
+            "id": "c8e98bb2-b822-44c2-b50b-1e6f40c4ac2c",
+            "source": {
+              "cell": "465a86a3-d7a5-4e6a-93dc-2b43caff5ef7",
+              "port": "deb08a35-21f3-435a-800c-1d1252d14aec"
+            },
+            "target": {
+              "cell": "a7acdc8c-2884-40ef-8496-9343c8100b7a",
+              "port": "d63e4576-c8d1-4fa5-8dc3-fc08157dcf6c"
+            },
+            "vertices": [
+              {
+                "x": 720,
+                "y": 240
+              },
+              {
+                "x": 620,
+                "y": 430
+              }
+            ]
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "red",
+                "strokeWidth": 2.5,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": "block"
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Deal/Prices",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "isBidirectional": true,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [
+                {
+                  "id": "7c29d4ef-70ae-4c0d-bd25-898feb2c88fc",
+                  "title": "Pricing tampering",
+                  "status": "Open",
+                  "severity": "TBD",
+                  "type": "Tampering",
+                  "description": "An attacker could manipulate pricing to cause financial loss to specific parties",
+                  "mitigation": "",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 16,
+                  "score": ""
+                }
+              ],
+              "threatFrequency": {
+                "tampering": 1,
+                "informationDisclosure": 0,
+                "denialOfService": 0
+              }
+            },
+            "labels": [
+              "Deal/Prices"
+            ],
+            "id": "337ad784-0c2c-401e-acbe-a8bde8697557",
+            "source": {
+              "cell": "389d5970-0104-4176-902e-764bc1d76721",
+              "port": "deb08a35-21f3-435a-800c-1d1252d14aec"
+            },
+            "target": {
+              "cell": "465a86a3-d7a5-4e6a-93dc-2b43caff5ef7",
+              "port": "1dd50565-9a40-42af-bdc2-cf5074640efe"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Activation signal\n(congestion mgmt)",
+              "description": "Activation of flexibility already awarded on the market: formal service order from the DSO to the market actor, stating resource or portfolio, quantity, power type, direction (upward/downward) and start/end time. In the MiNDFlex pilot it is sent by e-mail by 18:00 of D-1, or with at least 45 minutes of notice depending on the service.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [
+                {
+                  "id": "7b6143bf-f178-476a-ba19-562566799e2f",
+                  "title": "Forged activation order",
+                  "type": "Spoofing",
+                  "status": "Open",
+                  "severity": "TBD",
+                  "description": "Activation orders are structured but low-assurance messages (in MiNDFlex sent by e-mail with 45 minutes of notice). An attacker could forge one and drive the aggregated fleet upward or downward, creating the imbalance instead of solving it.",
+                  "mitigation": "",
+                  "score": "",
+                  "modelType": "STRIDE"
+                },
+                {
+                  "id": "f68f1309-ef5b-4fe3-b619-008ec78f8f2d",
+                  "title": "Activation order suppression",
+                  "type": "Denial of service",
+                  "status": "Open",
+                  "severity": "TBD",
+                  "description": "Dropping or delaying the activation order past its notice time prevents the awarded provider from delivering, exposing it to non-delivery penalties and leaving the congestion or the imbalance unresolved.",
+                  "mitigation": "",
+                  "score": "",
+                  "modelType": "STRIDE"
+                }
+              ]
+            },
+            "id": "9ca3d20f-30c3-4bee-97b2-404771941ab9",
+            "source": {
+              "cell": "6fa3781c-2212-423d-909f-9d99b848f1a6",
+              "port": "35dcd490-7e35-4ef3-8883-c49b42a9de66"
+            },
+            "target": {
+              "cell": "465a86a3-d7a5-4e6a-93dc-2b43caff5ef7",
+              "port": "49eddc57-1063-40f9-b49d-9782abc80bae"
+            },
+            "vertices": [
+              {
+                "x": 700,
+                "y": 430
+              }
+            ],
+            "labels": [
+              "Activation signal\n(congestion mgmt)"
+            ]
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "red",
+                "strokeWidth": 2.5,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Max\nAvailabilities",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [
+                {
+                  "id": "c88427fb-5595-4138-9507-c90236d5a43c",
+                  "title": "Availabilities Tampering",
+                  "status": "Open",
+                  "severity": "TBD",
+                  "type": "Tampering",
+                  "description": "False data injection on the TSO knowledge of the grid availabilities.\nDSO and TSO might be the same entity, so this communication would be internal, hence less exposed.",
+                  "mitigation": "",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 24,
+                  "score": ""
+                }
+              ],
+              "threatFrequency": {
+                "tampering": 2,
+                "informationDisclosure": 0,
+                "denialOfService": 0
+              }
+            },
+            "labels": [
+              "Max\nAvailabilities"
+            ],
+            "id": "89fa082e-2628-408a-b4f0-3e1fd5d373f7",
+            "source": {
+              "cell": "6fa3781c-2212-423d-909f-9d99b848f1a6",
+              "port": "a20dad3c-80e2-4156-bdc4-f0b0f0977229"
+            },
+            "target": {
+              "cell": "716c6664-1245-4913-a769-f4f8c0036c45",
+              "port": "6940a30c-8ed2-44b3-ab5e-215bd6c7517a"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "red",
+                "strokeWidth": 2.5,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Activation signal\n(FCR/aFRR/mFRR/volt.\nregulation/load shedding)",
+              "description": "Single activation signal from the TSO to the market actor for the balancing and voltage products it has been awarded. The former separate 'Freq. Change Request' flow was part of this and has been merged in.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [
+                {
+                  "id": "8b89d4a1-58ce-4654-b276-eaec3d1d46c0",
+                  "title": "Metrics tampering",
+                  "status": "Open",
+                  "severity": "TBD",
+                  "type": "Tampering",
+                  "description": "An attacker could tamper with the frequency metrics sent by the TSO",
+                  "mitigation": "",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 23,
+                  "score": ""
+                },
+                {
+                  "id": "0146297e-8d7d-4b6b-8793-42c134e223e2",
+                  "title": "Latency Injection",
+                  "status": "Open",
+                  "severity": "TBD",
+                  "type": "Tampering",
+                  "description": "Injecting a latency in this communication could delay the real-time adjustments, resulting in a negative impact on the grid",
+                  "mitigation": "",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 25,
+                  "score": ""
+                }
+              ],
+              "threatFrequency": {
+                "tampering": 2,
+                "informationDisclosure": 0,
+                "denialOfService": 0
+              }
+            },
+            "id": "5eb37b5a-29be-425f-b0f7-5c9f98289798",
+            "source": {
+              "cell": "716c6664-1245-4913-a769-f4f8c0036c45",
+              "port": "abed2212-8d8f-4ffd-81d6-3122b946d40f"
+            },
+            "target": {
+              "cell": "465a86a3-d7a5-4e6a-93dc-2b43caff5ef7",
+              "port": "49eddc57-1063-40f9-b49d-9782abc80bae"
+            },
+            "vertices": [
+              {
+                "x": 985,
+                "y": 392
+              }
+            ],
+            "labels": [
+              "Activation signal\n(FCR/aFRR/mFRR/volt.\nregulation/load shedding)"
+            ]
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": "block"
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Bids/offers\nMarket results",
+              "description": "Single market interface of the market actor: bids and offers submitted to the market platform, clearing results, awarded volumes and settlement data returned. Carries both energy market and flexibility/balancing products.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "isBidirectional": true,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [
+                {
+                  "id": "dfdba459-1cc9-475f-b69a-6bbf10210d69",
+                  "title": "Bid tampering",
+                  "type": "Tampering",
+                  "status": "Open",
+                  "severity": "TBD",
+                  "description": "An attacker could alter price or volume of the offers in transit to the market platform, causing the aggregator to be awarded volumes it cannot deliver or to be excluded from the clearing.",
+                  "mitigation": "",
+                  "score": "",
+                  "modelType": "STRIDE"
+                },
+                {
+                  "id": "6c93e22a-687a-415b-9e73-7ded0942225d",
+                  "title": "Bid snooping",
+                  "type": "Information disclosure",
+                  "status": "Open",
+                  "severity": "TBD",
+                  "description": "An attacker eavesdropping on the offers before gate closure learns the aggregator's position and can underbid it on the same auction.",
+                  "mitigation": "",
+                  "score": "",
+                  "modelType": "STRIDE"
+                }
+              ]
+            },
+            "id": "26b1f848-d8e0-4774-9026-35390c56975f",
+            "source": {
+              "cell": "465a86a3-d7a5-4e6a-93dc-2b43caff5ef7",
+              "port": "49eddc57-1063-40f9-b49d-9782abc80bae"
+            },
+            "target": {
+              "cell": "ec3487dd-980e-44a7-87d7-49c143ea06a9",
+              "port": "8c0f77d0-461f-4436-bfd3-d5002af481cb"
+            },
+            "vertices": [
+              {
+                "x": 1005,
+                "y": 290
+              }
+            ],
+            "labels": [
+              "Bids/offers\nMarket results"
+            ]
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "red",
+                "strokeWidth": 2.5,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Add charger",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [
+                {
+                  "id": "5aaab481-ed05-4928-a1ba-282a6b94f5ea",
+                  "title": "Communication tampering",
+                  "status": "Open",
+                  "severity": "TBD",
+                  "type": "Tampering",
+                  "description": "An attacker could tamper with the communication to feed fake data to the BSP/aggregator",
+                  "mitigation": "",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 5,
+                  "score": ""
+                }
+              ],
+              "threatFrequency": {
+                "tampering": 1,
+                "informationDisclosure": 0,
+                "denialOfService": 0
+              }
+            },
+            "labels": [
+              "Add charger"
+            ],
+            "id": "a6b42f00-5add-47ad-a69f-34df70f49a53",
+            "source": {
+              "cell": "b44150a3-0a5e-43d2-a6fb-a733f7807d7f",
+              "port": "d63e4576-c8d1-4fa5-8dc3-fc08157dcf6c"
+            },
+            "target": {
+              "cell": "465a86a3-d7a5-4e6a-93dc-2b43caff5ef7",
+              "port": "deb08a35-21f3-435a-800c-1d1252d14aec"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "red",
+                "strokeWidth": 2.5,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Aggregated\nData",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [
+                {
+                  "id": "9d30441c-abe5-450e-90ed-752dd640772f",
+                  "title": "Communication Tampering",
+                  "status": "Open",
+                  "severity": "TBD",
+                  "type": "Tampering",
+                  "description": "An attacker could tamper with the communication to feed fake data to the BSP/aggregator",
+                  "mitigation": "",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 26,
+                  "score": ""
+                }
+              ],
+              "threatFrequency": {
+                "tampering": 1,
+                "informationDisclosure": 0,
+                "denialOfService": 0
+              }
+            },
+            "labels": [
+              "Aggregated\nData"
+            ],
+            "id": "10d2d01f-2cdc-4a96-9719-5af398b9fbd9",
+            "source": {
+              "cell": "be830b13-2fb6-42e1-9fe8-cd75546cf3fc",
+              "port": "1dd50565-9a40-42af-bdc2-cf5074640efe"
+            },
+            "target": {
+              "cell": "465a86a3-d7a5-4e6a-93dc-2b43caff5ef7",
+              "port": "e415a605-12c3-4e0f-873e-ce6d66905065"
+            },
+            "vertices": [
+              {
+                "x": 800,
+                "y": 40
+              }
+            ]
+          },
+          {
+            "position": {
+              "x": 795,
+              "y": 150
+            },
+            "size": {
+              "width": 60,
+              "height": 60
+            },
+            "attrs": {
+              "text": {
+                "text": "Merge\ndata"
+              },
+              "body": {
+                "stroke": "red",
+                "strokeWidth": 2.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "zIndex": 11,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "e415a605-12c3-4e0f-873e-ce6d66905065"
+                },
+                {
+                  "group": "right",
+                  "id": "1dd50565-9a40-42af-bdc2-cf5074640efe"
+                },
+                {
+                  "group": "bottom",
+                  "id": "49eddc57-1063-40f9-b49d-9782abc80bae"
+                },
+                {
+                  "group": "left",
+                  "id": "deb08a35-21f3-435a-800c-1d1252d14aec"
+                }
+              ]
+            },
+            "id": "465a86a3-d7a5-4e6a-93dc-2b43caff5ef7",
+            "data": {
+              "type": "tm.Process",
+              "name": "Merge\ndata",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "handlesCardPayment": false,
+              "handlesGoodsOrServices": false,
+              "isWebApplication": false,
+              "privilegeLevel": "",
+              "threats": [
+                {
+                  "id": "792fad22-3288-4fba-a32d-7867544e3962",
+                  "title": "CPMS impersonation",
+                  "status": "Open",
+                  "severity": "TBD",
+                  "type": "Spoofing",
+                  "description": "An attacker could impersonate a CPMS to feed fake data to the aggregator",
+                  "mitigation": "",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 8,
+                  "score": ""
+                },
+                {
+                  "id": "f8ca0586-3a36-4481-98d1-649ed15298c1",
+                  "title": "Optimization bias",
+                  "status": "Open",
+                  "severity": "TBD",
+                  "type": "Tampering",
+                  "description": "An insider could introduce a bias in the optimization algorithm/model",
+                  "mitigation": "",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 9,
+                  "score": ""
+                },
+                {
+                  "id": "82cec201-98cd-43ff-97e9-13ca98a09345",
+                  "title": "Grid info leakage",
+                  "status": "Open",
+                  "severity": "TBD",
+                  "type": "Information disclosure",
+                  "description": "An attacker could exploit a vulnerability in the application to leak grid informations",
+                  "mitigation": "",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 10,
+                  "score": ""
+                },
+                {
+                  "id": "9a70572b-db91-41e8-b741-f2335f182ae2",
+                  "title": "Transaction denial",
+                  "status": "Open",
+                  "severity": "TBD",
+                  "type": "Repudiation",
+                  "description": "An attacker could deny having received a DR signal or price update",
+                  "mitigation": "",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 14,
+                  "score": ""
+                },
+                {
+                  "id": "8c2c5a75-619c-4185-9c54-2f60607b71d5",
+                  "title": "Model/algorithm inversion",
+                  "status": "Open",
+                  "severity": "TBD",
+                  "type": "Information disclosure",
+                  "description": "An attacker could query the model to reconstruct part of the training dataset, revealing users consumption patterns",
+                  "mitigation": "",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 15,
+                  "score": ""
+                },
+                {
+                  "id": "752ac290-52cb-4678-9969-a57f0c5c34a1",
+                  "title": "Insider threat",
+                  "status": "Open",
+                  "severity": "TBD",
+                  "type": "Tampering",
+                  "description": "An insider threat could manipulate critical data or physical assets directly",
+                  "mitigation": "",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 19,
+                  "score": ""
+                }
+              ],
+              "threatFrequency": {
+                "spoofing": 1,
+                "tampering": 3,
+                "repudiation": 1,
+                "informationDisclosure": 3,
+                "denialOfService": 1,
+                "elevationOfPrivilege": 0
+              }
+            }
+          },
+          {
+            "position": {
+              "x": 120,
+              "y": 250
+            },
+            "size": {
+              "width": 70,
+              "height": 70
+            },
+            "attrs": {
+              "text": {
+                "text": "ISO15118\nServer"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": "4 3"
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "zIndex": 13,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "e415a605-12c3-4e0f-873e-ce6d66905065"
+                },
+                {
+                  "group": "right",
+                  "id": "1dd50565-9a40-42af-bdc2-cf5074640efe"
+                },
+                {
+                  "group": "bottom",
+                  "id": "49eddc57-1063-40f9-b49d-9782abc80bae"
+                },
+                {
+                  "group": "left",
+                  "id": "deb08a35-21f3-435a-800c-1d1252d14aec"
+                }
+              ]
+            },
+            "id": "7171bfa4-21fe-456e-829a-c58de8d271fb",
+            "data": {
+              "type": "tm.Process",
+              "name": "ISO15118\nServer",
+              "description": "",
+              "outOfScope": true,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "handlesCardPayment": false,
+              "handlesGoodsOrServices": false,
+              "isWebApplication": false,
+              "privilegeLevel": "",
+              "threats": []
+            }
+          },
+          {
+            "position": {
+              "x": 120,
+              "y": 423
+            },
+            "size": {
+              "width": 70,
+              "height": 70
+            },
+            "attrs": {
+              "text": {
+                "text": "ISO15118\nClient"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": "4 3"
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "zIndex": 14,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "e415a605-12c3-4e0f-873e-ce6d66905065"
+                },
+                {
+                  "group": "right",
+                  "id": "1dd50565-9a40-42af-bdc2-cf5074640efe"
+                },
+                {
+                  "group": "bottom",
+                  "id": "49eddc57-1063-40f9-b49d-9782abc80bae"
+                },
+                {
+                  "group": "left",
+                  "id": "deb08a35-21f3-435a-800c-1d1252d14aec"
+                }
+              ]
+            },
+            "id": "a07b1957-2083-4195-8a72-bf302181af6f",
+            "data": {
+              "type": "tm.Process",
+              "name": "ISO15118\nClient",
+              "description": "",
+              "outOfScope": true,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "handlesCardPayment": false,
+              "handlesGoodsOrServices": false,
+              "isWebApplication": false,
+              "privilegeLevel": "",
+              "threats": []
+            }
+          },
+          {
+            "position": {
+              "x": 975,
+              "y": 150
+            },
+            "size": {
+              "width": 60,
+              "height": 60
+            },
+            "attrs": {
+              "body": {
+                "stroke": "red",
+                "strokeWidth": 2.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "zIndex": 15,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "e415a605-12c3-4e0f-873e-ce6d66905065"
+                },
+                {
+                  "group": "right",
+                  "id": "1dd50565-9a40-42af-bdc2-cf5074640efe"
+                },
+                {
+                  "group": "bottom",
+                  "id": "49eddc57-1063-40f9-b49d-9782abc80bae"
+                },
+                {
+                  "group": "left",
+                  "id": "deb08a35-21f3-435a-800c-1d1252d14aec"
+                }
+              ]
+            },
+            "id": "389d5970-0104-4176-902e-764bc1d76721",
+            "data": {
+              "type": "tm.Process",
+              "name": "Process",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "handlesCardPayment": false,
+              "handlesGoodsOrServices": false,
+              "isWebApplication": false,
+              "privilegeLevel": "",
+              "threats": [
+                {
+                  "id": "cfab424c-efa9-4809-a527-a16c3027e25a",
+                  "title": "Insider threat",
+                  "status": "Open",
+                  "severity": "TBD",
+                  "type": "Tampering",
+                  "description": "An insider threat could manipulate critical data directly",
+                  "mitigation": "",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 20,
+                  "score": ""
+                },
+                {
+                  "id": "88f8b3db-fea2-4e81-9f34-13950d889b3f",
+                  "title": "Forecast poisoning",
+                  "status": "Open",
+                  "severity": "TBD",
+                  "type": "Tampering",
+                  "description": "An attacker could inject false data into the forecasting models (AI/ML), causing the BRP to purchase the wrong amount of energy and incur guaranteed imbalance costs.",
+                  "mitigation": "",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 22,
+                  "score": ""
+                }
+              ],
+              "threatFrequency": {
+                "spoofing": 1,
+                "tampering": 1,
+                "repudiation": 0,
+                "informationDisclosure": 0,
+                "denialOfService": 0,
+                "elevationOfPrivilege": 0
+              }
+            }
+          },
+          {
+            "position": {
+              "x": 399.9999999999997,
+              "y": 450.0000000000004
+            },
+            "size": {
+              "width": 60,
+              "height": 60
+            },
+            "attrs": {
+              "body": {
+                "stroke": "red",
+                "strokeWidth": 2.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "zIndex": 16,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "abed2212-8d8f-4ffd-81d6-3122b946d40f"
+                },
+                {
+                  "group": "right",
+                  "id": "d63e4576-c8d1-4fa5-8dc3-fc08157dcf6c"
+                },
+                {
+                  "group": "bottom",
+                  "id": "afa8d224-7504-48b3-a1da-15497b48316a"
+                },
+                {
+                  "group": "left",
+                  "id": "6940a30c-8ed2-44b3-ab5e-215bd6c7517a"
+                }
+              ]
+            },
+            "id": "a7acdc8c-2884-40ef-8496-9343c8100b7a",
+            "data": {
+              "type": "tm.Process",
+              "name": "Process",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "handlesCardPayment": false,
+              "handlesGoodsOrServices": false,
+              "isWebApplication": false,
+              "privilegeLevel": "",
+              "threats": [
+                {
+                  "id": "46ec2e21-2d94-412d-b8fb-5867e404821b",
+                  "title": "Flooding",
+                  "status": "Open",
+                  "severity": "TBD",
+                  "type": "Denial of service",
+                  "description": "An attacker floods the optimization process with excessive requests or data, exhausting its resources and disrupting the utility-constrained optimization service.",
+                  "mitigation": "Provide remediation for this threat or a reason if status is N/A",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 13,
+                  "score": ""
+                },
+                {
+                  "id": "d57b8de5-8c25-4135-a15d-fc8306d0e45e",
+                  "title": "Insider threat",
+                  "status": "Open",
+                  "severity": "TBD",
+                  "type": "Elevation of privilege",
+                  "description": "An insider threat could manipulate critical data directly",
+                  "mitigation": "",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 21,
+                  "score": ""
+                }
+              ],
+              "threatFrequency": {
+                "spoofing": 1,
+                "tampering": 0,
+                "repudiation": 0,
+                "informationDisclosure": 0,
+                "denialOfService": 0,
+                "elevationOfPrivilege": 1
+              }
+            }
+          },
+          {
+            "position": {
+              "x": 512,
+              "y": 155
+            },
+            "size": {
+              "width": 60,
+              "height": 60
+            },
+            "attrs": {
+              "text": {
+                "text": "Manager"
+              },
+              "body": {
+                "stroke": "red",
+                "strokeWidth": 2.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "zIndex": 17,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "abed2212-8d8f-4ffd-81d6-3122b946d40f"
+                },
+                {
+                  "group": "right",
+                  "id": "d63e4576-c8d1-4fa5-8dc3-fc08157dcf6c"
+                },
+                {
+                  "group": "bottom",
+                  "id": "afa8d224-7504-48b3-a1da-15497b48316a"
+                },
+                {
+                  "group": "left",
+                  "id": "6940a30c-8ed2-44b3-ab5e-215bd6c7517a"
+                }
+              ]
+            },
+            "id": "b44150a3-0a5e-43d2-a6fb-a733f7807d7f",
+            "data": {
+              "type": "tm.Process",
+              "name": "Manager",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "handlesCardPayment": false,
+              "handlesGoodsOrServices": false,
+              "isWebApplication": false,
+              "privilegeLevel": "",
+              "threats": [
+                {
+                  "id": "19cd5deb-5578-4202-8ebd-10a886086609",
+                  "title": "Chargers info leak",
+                  "status": "Open",
+                  "severity": "TBD",
+                  "type": "Information disclosure",
+                  "description": "An attacker could exploit app vulnerabilities to view the charging data and fleet status of users on the same platform.",
+                  "mitigation": "",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 4,
+                  "score": ""
+                }
+              ],
+              "threatFrequency": {
+                "spoofing": 0,
+                "tampering": 0,
+                "repudiation": 0,
+                "informationDisclosure": 1,
+                "denialOfService": 0,
+                "elevationOfPrivilege": 0
+              }
+            }
+          },
+          {
+            "position": {
+              "x": 400,
+              "y": 255
+            },
+            "size": {
+              "width": 60,
+              "height": 60
+            },
+            "attrs": {
+              "text": {
+                "text": "API\nserver"
+              },
+              "body": {
+                "stroke": "red",
+                "strokeWidth": 2.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "zIndex": 18,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "abed2212-8d8f-4ffd-81d6-3122b946d40f"
+                },
+                {
+                  "group": "right",
+                  "id": "d63e4576-c8d1-4fa5-8dc3-fc08157dcf6c"
+                },
+                {
+                  "group": "bottom",
+                  "id": "afa8d224-7504-48b3-a1da-15497b48316a"
+                },
+                {
+                  "group": "left",
+                  "id": "6940a30c-8ed2-44b3-ab5e-215bd6c7517a"
+                }
+              ]
+            },
+            "id": "82f5fdf3-fb8d-44b2-a123-b50f15ae65fc",
+            "data": {
+              "type": "tm.Process",
+              "name": "API\nserver",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "handlesCardPayment": false,
+              "handlesGoodsOrServices": false,
+              "isWebApplication": false,
+              "privilegeLevel": "",
+              "threats": [
+                {
+                  "id": "0acc950f-af10-484a-8a96-15794fc2d1c1",
+                  "title": "Flooding",
+                  "status": "Open",
+                  "severity": "TBD",
+                  "type": "Denial of service",
+                  "description": "An attacker floods the API server with a high volume of requests, saturating it so legitimate clients cannot reach the service.",
+                  "mitigation": "",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 6,
+                  "score": ""
+                }
+              ],
+              "threatFrequency": {
+                "spoofing": 0,
+                "tampering": 0,
+                "repudiation": 0,
+                "informationDisclosure": 0,
+                "denialOfService": 1,
+                "elevationOfPrivilege": 0
+              }
+            }
+          },
+          {
+            "position": {
+              "x": 507,
+              "y": 260
+            },
+            "size": {
+              "width": 70,
+              "height": 50
+            },
+            "attrs": {
+              "text": {
+                "text": "DB"
+              },
+              "topLine": {
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              },
+              "bottomLine": {
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "store",
+            "zIndex": 19,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "bf2388ec-78b0-4bff-888c-f788e1acb765"
+                },
+                {
+                  "group": "right",
+                  "id": "ff1c1a44-2e7e-41d6-8236-c70c57d6f2ad"
+                },
+                {
+                  "group": "bottom",
+                  "id": "fcdcfca5-fd5e-4239-9e77-fe2bcf8c0a4b"
+                },
+                {
+                  "group": "left",
+                  "id": "6a58ede1-bbb3-41e2-813f-c050a0b285d3"
+                }
+              ]
+            },
+            "id": "47673351-988f-45fc-9b5e-7932c1f0a33e",
+            "data": {
+              "type": "tm.Store",
+              "name": "DB",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isALog": false,
+              "isEncrypted": false,
+              "isSigned": false,
+              "storesCredentials": false,
+              "storesInventory": false,
+              "threats": []
+            }
+          },
+          {
+            "position": {
+              "x": 1010,
+              "y": 450
+            },
+            "size": {
+              "width": 60,
+              "height": 60
+            },
+            "attrs": {
+              "text": {
+                "text": "TSO"
+              },
+              "body": {
+                "stroke": "red",
+                "strokeWidth": 2.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "zIndex": 21,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "abed2212-8d8f-4ffd-81d6-3122b946d40f"
+                },
+                {
+                  "group": "right",
+                  "id": "d63e4576-c8d1-4fa5-8dc3-fc08157dcf6c"
+                },
+                {
+                  "group": "bottom",
+                  "id": "afa8d224-7504-48b3-a1da-15497b48316a"
+                },
+                {
+                  "group": "left",
+                  "id": "6940a30c-8ed2-44b3-ab5e-215bd6c7517a"
+                }
+              ]
+            },
+            "id": "716c6664-1245-4913-a769-f4f8c0036c45",
+            "data": {
+              "type": "tm.Process",
+              "name": "TSO",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "handlesCardPayment": false,
+              "handlesGoodsOrServices": false,
+              "isWebApplication": false,
+              "privilegeLevel": "",
+              "threats": [
+                {
+                  "id": "b362706a-bdc5-46f3-a454-009214050f1f",
+                  "title": "Prices snooping",
+                  "status": "Open",
+                  "severity": "TBD",
+                  "type": "Information disclosure",
+                  "description": "An insider could snoop pricing before publication to take advantage of the energy market",
+                  "mitigation": "",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 11,
+                  "score": ""
+                },
+                {
+                  "id": "60f5e05b-bf8b-4444-9952-8433e45f9a35",
+                  "title": "Insider threat",
+                  "status": "Open",
+                  "severity": "TBD",
+                  "type": "Elevation of privilege",
+                  "description": "An insider threat could manipulate critical data or physical assets directly",
+                  "mitigation": "",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 18,
+                  "score": ""
+                }
+              ],
+              "threatFrequency": {
+                "spoofing": 0,
+                "tampering": 0,
+                "repudiation": 0,
+                "informationDisclosure": 1,
+                "denialOfService": 0,
+                "elevationOfPrivilege": 1
+              }
+            }
+          },
+          {
+            "position": {
+              "x": 767,
+              "y": 480.00000000000034
+            },
+            "size": {
+              "width": 60,
+              "height": 60
+            },
+            "attrs": {
+              "text": {
+                "text": "DSO"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "zIndex": 23,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "35dcd490-7e35-4ef3-8883-c49b42a9de66"
+                },
+                {
+                  "group": "right",
+                  "id": "a20dad3c-80e2-4156-bdc4-f0b0f0977229"
+                },
+                {
+                  "group": "bottom",
+                  "id": "4488c19f-34f6-4ec7-a77d-56e761e3659a"
+                },
+                {
+                  "group": "left",
+                  "id": "24f07ad0-620e-4764-bfeb-3b1208234586"
+                }
+              ]
+            },
+            "id": "6fa3781c-2212-423d-909f-9d99b848f1a6",
+            "data": {
+              "type": "tm.Process",
+              "name": "DSO",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "handlesCardPayment": false,
+              "handlesGoodsOrServices": false,
+              "isWebApplication": false,
+              "privilegeLevel": "",
+              "threats": []
+            }
+          },
+          {
+            "position": {
+              "x": 640,
+              "y": -20
+            },
+            "size": {
+              "width": 60,
+              "height": 60
+            },
+            "attrs": {
+              "text": {
+                "text": "Merge\ndata"
+              },
+              "body": {
+                "stroke": "red",
+                "strokeWidth": 2.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "e415a605-12c3-4e0f-873e-ce6d66905065"
+                },
+                {
+                  "group": "right",
+                  "id": "1dd50565-9a40-42af-bdc2-cf5074640efe"
+                },
+                {
+                  "group": "bottom",
+                  "id": "49eddc57-1063-40f9-b49d-9782abc80bae"
+                },
+                {
+                  "group": "left",
+                  "id": "deb08a35-21f3-435a-800c-1d1252d14aec"
+                }
+              ]
+            },
+            "id": "be830b13-2fb6-42e1-9fe8-cd75546cf3fc",
+            "data": {
+              "type": "tm.Process",
+              "name": "Merge\ndata",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "handlesCardPayment": false,
+              "handlesGoodsOrServices": false,
+              "isWebApplication": false,
+              "privilegeLevel": "",
+              "threats": [
+                {
+                  "id": "792fad22-3288-4fba-a32d-7867544e3962",
+                  "title": "CPMS impersonation",
+                  "status": "Open",
+                  "severity": "TBD",
+                  "type": "Spoofing",
+                  "description": "An attacker could impersonate a CPMS to feed fake data to the aggregator",
+                  "mitigation": "",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 8,
+                  "score": ""
+                },
+                {
+                  "id": "f8ca0586-3a36-4481-98d1-649ed15298c1",
+                  "title": "Optimization bias",
+                  "status": "Open",
+                  "severity": "TBD",
+                  "type": "Tampering",
+                  "description": "An insider could introduce a bias in the optimization algorithm/model",
+                  "mitigation": "",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 9,
+                  "score": ""
+                },
+                {
+                  "id": "82cec201-98cd-43ff-97e9-13ca98a09345",
+                  "title": "Grid info leakage",
+                  "status": "Open",
+                  "severity": "TBD",
+                  "type": "Information disclosure",
+                  "description": "An attacker could exploit a vulnerability in the application to leak grid informations",
+                  "mitigation": "",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 10,
+                  "score": ""
+                },
+                {
+                  "id": "9a70572b-db91-41e8-b741-f2335f182ae2",
+                  "title": "Transaction denial",
+                  "status": "Open",
+                  "severity": "TBD",
+                  "type": "Repudiation",
+                  "description": "An attacker could deny having received a DR signal or price update",
+                  "mitigation": "",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 14,
+                  "score": ""
+                },
+                {
+                  "id": "8c2c5a75-619c-4185-9c54-2f60607b71d5",
+                  "title": "Model/algorithm inversion",
+                  "status": "Open",
+                  "severity": "TBD",
+                  "type": "Information disclosure",
+                  "description": "An attacker could query the model to reconstruct part of the training dataset, revealing users consumption patterns",
+                  "mitigation": "",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 15,
+                  "score": ""
+                },
+                {
+                  "id": "752ac290-52cb-4678-9969-a57f0c5c34a1",
+                  "title": "Insider threat",
+                  "status": "Open",
+                  "severity": "TBD",
+                  "type": "Tampering",
+                  "description": "An insider threat could manipulate critical data or physical assets directly",
+                  "mitigation": "",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 19,
+                  "score": ""
+                }
+              ],
+              "threatFrequency": {
+                "spoofing": 1,
+                "tampering": 3,
+                "repudiation": 1,
+                "informationDisclosure": 3,
+                "denialOfService": 1,
+                "elevationOfPrivilege": 0
+              }
+            },
+            "zIndex": 26
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "red",
+                "strokeWidth": 2.5,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Add charger",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [
+                {
+                  "id": "5aaab481-ed05-4928-a1ba-282a6b94f5ea",
+                  "title": "Communication tampering",
+                  "status": "Open",
+                  "severity": "TBD",
+                  "type": "Tampering",
+                  "description": "An attacker could tamper with the communication to feed fake data to the BSP/aggregator",
+                  "mitigation": "",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 5,
+                  "score": ""
+                }
+              ],
+              "threatFrequency": {
+                "tampering": 1,
+                "informationDisclosure": 0,
+                "denialOfService": 0
+              }
+            },
+            "labels": [
+              "Add charger"
+            ],
+            "id": "70e41310-cf81-45a6-89fd-33cc678e6c4e",
+            "source": {
+              "cell": "b44150a3-0a5e-43d2-a6fb-a733f7807d7f",
+              "port": "abed2212-8d8f-4ffd-81d6-3122b946d40f"
+            },
+            "target": {
+              "cell": "be830b13-2fb6-42e1-9fe8-cd75546cf3fc",
+              "port": "deb08a35-21f3-435a-800c-1d1252d14aec"
+            },
+            "vertices": [
+              {
+                "x": 570,
+                "y": 40
+              }
+            ],
+            "zIndex": 27
+          },
+          {
+            "shape": "trust-boundary-box",
+            "id": "4ad7e198-b474-4df2-9b37-3fc7b59a5148",
+            "zIndex": -1,
+            "position": {
+              "x": 1150,
+              "y": 240
+            },
+            "size": {
+              "width": 180,
+              "height": 140
+            },
+            "attrs": {
+              "text": {
+                "text": "Market Operator"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1,
+                "strokeDasharray": null
+              },
+              "label": {
+                "text": "Market Operator"
+              }
+            },
+            "data": {
+              "name": "Market Operator",
+              "description": "Trust domain of the flexibility market operator, separate from the DSO/TSO domain and from the BSP/aggregator domain. Ownership is frequently shared with the system operators (Nord Pool ~34% TSO holdings, EPEX SPOT 51% EEX / 49% HGRT), which is a reason to model it explicitly rather than inside either domain.",
+              "type": "tm.BoundaryBox",
+              "isTrustBoundary": true,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "threats": [],
+              "hasOpenThreats": false
+            }
+          },
+          {
+            "shape": "process",
+            "id": "ec3487dd-980e-44a7-87d7-49c143ea06a9",
+            "zIndex": 31,
+            "position": {
+              "x": 1195,
+              "y": 280
+            },
+            "size": {
+              "width": 70,
+              "height": 60
+            },
+            "attrs": {
+              "text": {
+                "text": "Market\nPlatform"
+              },
+              "body": {
+                "stroke": "red",
+                "strokeWidth": 2.5,
+                "strokeDasharray": null
+              }
+            },
+            "data": {
+              "name": "Market\nPlatform",
+              "description": "Flexibility market platform run by the market operator (e.g. GOPACS, NODES, Piclo Flex; GME portal plus the technical platform in the Unareti MiNDFlex pilot, ARERA Del. 352/2021/R/eel). Sits between the flexibility buyers (DSO, TSO, BRP) and the sellers (BSP/aggregators, LSPs): publishes the auctions built from the operators' needs, collects bids/offers, clears them, dispatches activation orders and runs settlement. It aggregates needs and offers of several DSOs/TSOs, so information so far attributed to a single DSO or TSO is concentrated here.",
+              "type": "tm.Process",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "threats": [
+                {
+                  "id": "0848ffb1-2906-49d1-b578-70f19e467750",
+                  "title": "Market participant impersonation",
+                  "type": "Spoofing",
+                  "status": "Open",
+                  "severity": "TBD",
+                  "description": "An attacker could impersonate a BSP/aggregator or a system operator on the platform and submit bids or flexibility needs on their behalf, distorting the clearing and committing resources that will not deliver.",
+                  "mitigation": "",
+                  "score": "",
+                  "modelType": "STRIDE"
+                },
+                {
+                  "id": "53e5cb3c-4865-4de4-a86e-571c54371155",
+                  "title": "Clearing manipulation",
+                  "type": "Tampering",
+                  "status": "Open",
+                  "severity": "TBD",
+                  "description": "An attacker or an insider of the market operator could tamper with the matching and clearing logic or with the order book, awarding chosen bids or excluding competitors, and procuring flexibility that does not solve the actual grid need.",
+                  "mitigation": "",
+                  "score": "",
+                  "modelType": "STRIDE"
+                },
+                {
+                  "id": "b5f53ede-eec6-4ed0-a74b-3eee8f939cf6",
+                  "title": "Cross-operator information aggregation",
+                  "type": "Information disclosure",
+                  "status": "Open",
+                  "severity": "TBD",
+                  "description": "The platform concentrates the flexibility needs of several DSOs/TSOs. Leakage of the order book or of the published needs exposes congestion points and weak spots of multiple grids at once, and pre-gate-closure access gives an unfair market advantage.",
+                  "mitigation": "",
+                  "score": "",
+                  "modelType": "STRIDE"
+                },
+                {
+                  "id": "ecbc9478-a924-4516-ac74-289f66c4c398",
+                  "title": "Bid/award repudiation",
+                  "type": "Repudiation",
+                  "status": "Open",
+                  "severity": "TBD",
+                  "description": "Without non-repudiable logging of submissions and awards, a participant could deny having submitted a bid or having received an award, blocking settlement and the verification of the service delivered.",
+                  "mitigation": "",
+                  "score": "",
+                  "modelType": "STRIDE"
+                },
+                {
+                  "id": "d5a8c605-efb8-43d8-a9dd-2a33c30a11a3",
+                  "title": "Clearing unavailability",
+                  "type": "Denial of service",
+                  "status": "Open",
+                  "severity": "TBD",
+                  "description": "A denial of service during the auction or activation window blocks procurement for every operator connected to the platform at the same time, making the market operator a single point of failure of the flexibility chain.",
+                  "mitigation": "",
+                  "score": "",
+                  "modelType": "STRIDE"
+                }
+              ],
+              "hasOpenThreats": true,
+              "privilegeLevel": "",
+              "isWebApplication": false
+            },
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "18255d7b-0356-488c-8401-46836c4bc9ac"
+                },
+                {
+                  "group": "right",
+                  "id": "99be4267-d377-4cb5-8dfa-c5df5be3555b"
+                },
+                {
+                  "group": "bottom",
+                  "id": "787eeec4-8d1a-4366-81c9-5a795789a13f"
+                },
+                {
+                  "group": "left",
+                  "id": "8c0f77d0-461f-4436-bfd3-d5002af481cb"
+                }
+              ]
+            }
+          },
+          {
+            "shape": "flow",
+            "id": "7e96bebf-f1db-4c28-ac28-475d9ef38f08",
+            "zIndex": 10,
+            "connector": "smooth",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": "block"
+                },
+                "strokeDasharray": null
+              }
+            },
+            "source": {
+              "cell": "ec3487dd-980e-44a7-87d7-49c143ea06a9",
+              "port": "787eeec4-8d1a-4366-81c9-5a795789a13f"
+            },
+            "target": {
+              "cell": "6fa3781c-2212-423d-909f-9d99b848f1a6",
+              "port": "a20dad3c-80e2-4156-bdc4-f0b0f0977229"
+            },
+            "data": {
+              "type": "tm.Flow",
+              "name": "Needs/\nMarket results",
+              "description": "Flexibility needs and product definitions published by the DSO on the market platform, and back the auction results, awarded volumes and settlement data.",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "isTrustBoundary": false,
+              "protocol": "",
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "isBidirectional": true,
+              "threats": [
+                {
+                  "id": "b4c74276-3936-446e-a6b3-9a1b469cedce",
+                  "title": "Flexibility need tampering",
+                  "type": "Tampering",
+                  "status": "Open",
+                  "severity": "TBD",
+                  "description": "An attacker could tamper with location, volume or delivery window of the need published by the DSO, so that the auction procures flexibility on the wrong feeder or no flexibility at all while the congestion persists.",
+                  "mitigation": "",
+                  "score": "",
+                  "modelType": "STRIDE"
+                }
+              ],
+              "hasOpenThreats": true
+            },
+            "labels": [
+              "Needs/\nMarket results"
+            ],
+            "vertices": [
+              {
+                "x": 1015,
+                "y": 612
+              }
+            ]
+          },
+          {
+            "shape": "flow",
+            "id": "16d7deaf-86ee-417a-b6aa-d39ee55e5cd8",
+            "zIndex": 10,
+            "connector": "smooth",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": "block"
+                },
+                "strokeDasharray": null
+              }
+            },
+            "source": {
+              "cell": "ec3487dd-980e-44a7-87d7-49c143ea06a9",
+              "port": "787eeec4-8d1a-4366-81c9-5a795789a13f"
+            },
+            "target": {
+              "cell": "716c6664-1245-4913-a769-f4f8c0036c45"
+            },
+            "vertices": [
+              {
+                "x": 1165,
+                "y": 415
+              }
+            ],
+            "data": {
+              "type": "tm.Flow",
+              "name": "Needs/\nMarket results",
+              "description": "Balancing needs published by the TSO on the market platform, and back the market results, including the offers left unsold on the DSO local market and forwarded to the TSO balancing market (NODES-style cascade, DSO first right of purchase).",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "isTrustBoundary": false,
+              "protocol": "",
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "isBidirectional": true,
+              "threats": [
+                {
+                  "id": "004f1fa6-4d5b-4fd8-8578-702dd9a329ff",
+                  "title": "Cascade manipulation",
+                  "type": "Tampering",
+                  "status": "Open",
+                  "severity": "TBD",
+                  "description": "An attacker could tamper with the offers forwarded from the DSO local market to the TSO mFRR market, re-selling volumes already awarded to the DSO or injecting phantom liquidity into the balancing market.",
+                  "mitigation": "",
+                  "score": "",
+                  "modelType": "STRIDE"
+                }
+              ],
+              "hasOpenThreats": true
+            },
+            "labels": [
+              "Needs/\nMarket results"
+            ]
+          }
+        ]
+      }
+    ],
+    "diagramTop": 1,
+    "reviewer": "",
+    "threatTop": 44
+  }
+}

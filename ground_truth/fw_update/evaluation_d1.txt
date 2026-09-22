@@ -1,0 +1,152 @@
+Loaded 64 threats for diagram_1 from output/fw_update/final_all_d1.json
+
+=== diagram_1 / Denial of Service ===
+Recall: 0.25  Precision: 1.00  F1: 0.40
+Reason:
+ Recall: 0.25 (1 correct + 0 partial*0.5, out of 4 ground truth threats)
+Precision: 1.00 (1 correct + 0 partial*0.5 + 6 valid-extra, out of 7 produced)
+F1: 0.40
+Missed: 3, Invalid/hallucinated extra: 0
+
+-- Matched pairs (recall basis) --
+[MISSED] 'Jamming' at ['F7']: No LLM threat found at this anchor.
+[MISSED] 'Jamming' at ['F12']: No LLM threat found at this anchor.
+[MISSED] 'Jamming' at ['F14']: No LLM threat found at this anchor.
+[CORRECT] GT: 'Flooding' <-> LLM: 'Resource Exhaustion via Flooding on CDN' at ['N5'] | name_match=yes, mitigation=reasonable, score=2.5/3.0 — Both describe a flooding/resource-exhaustion attack preventing firmware distribution, and the proposed rate limiting, traffic filtering, and request distribution are practical mitigations that directly address such floods.
+
+-- Unmatched LLM threats (precision basis) --
+[VALID-EXTRA] 'Resource Exhaustion via Flooding of Processing Resources' at ['N1 [FW Dev]']: Plausible — a FW Dev process that accepts requests (network or IPC) can be overwhelmed by a high volume of legitimate or malformed requests, causing denial-of-service.
+[VALID-EXTRA] 'Resource Exhaustion via Flooding on Private API' at ['N6 [Private API]']: Plausible — private APIs exposed to clients or services are realistic targets for volumetric request floods that can exhaust processing resources if not rate-limited or authenticated.
+[VALID-EXTRA] 'Resource Exhaustion via Flooding on Update Process' at ['N9 [Update Process]']: Plausible — an Update Process that consumes commands or updates can be overloaded by many requests or malformed inputs, leading to service degradation or failure.
+[VALID-EXTRA] 'Flooding of Notification Messages' at ['F9 [Notify]']: Plausible — flooding or spoofing notification messages from a CDN to the Supply-chain Manager can overwhelm its processing if notifications lack authentication and rate controls.
+[VALID-EXTRA] 'Cache resource exhaustion' at ['N7 [Cache]']: Plausible — caches can be driven to capacity by excessive storage requests or cache pollution, evicting legitimate entries and degrading service.
+[VALID-EXTRA] 'External Process Resource Exhaustion' at ['N2 [TPL]']: Plausible — if the TPL process is reachable from external sources or processes external inputs, a high volume of requests can exhaust its resources and cause denial-of-service.
+
+=== diagram_1 / Elevation of Privilege ===
+Recall: 0.62  Precision: 0.96  F1: 0.76
+Reason:
+ Recall: 0.62 (2 correct + 1 partial*0.5, out of 4 ground truth threats)
+Precision: 0.96 (2 correct + 1 partial*0.5 + 9 valid-extra, out of 12 produced)
+F1: 0.76
+Missed: 1, Invalid/hallucinated extra: 0
+
+-- Matched pairs (recall basis) --
+[MISSED] 'Replace bootloader' at ['N9']: No LLM threat found at this anchor.
+[CORRECT] GT: 'Vulnerability exploitation' <-> LLM: 'Unauthorized Access to Privileged API Functionality' at ['N6'] | name_match=yes, mitigation=reasonable, score=2.5/3.0 — The candidate describes the same privileged-API exploitation (impersonation to trigger updates), and robust authentication/authorization would plausibly prevent that attack.
+[CORRECT] GT: 'Exploiting update process vulnerability' <-> LLM: 'Web Portal Access to Update Process' at ['N9'] | name_match=yes, mitigation=reasonable, score=2.5/3.0 — The candidate describes exploiting the update process via the web/SSH interface to gain elevated actions, and strict validation/authentication of portal requests would reasonably mitigate that vector.
+[PARTIAL] GT: 'Gain lateral movement to other devices in the network' <-> LLM: 'Unauthorized Access to Update Process' at ['N9'] | name_match=partial, mitigation=reasonable, score=2.0/3.0 — The candidate focuses on unauthorized update commands from an OCPP client (related but not explicitly lateral movement), and requiring authentication plus integrity checks directly addresses the unauthorized-update technique.
+
+-- Unmatched LLM threats (precision basis) --
+[VALID-EXTRA] 'Unauthorized Access to Development Process' at ['N1 [FW Dev]']: If requests from N2 to N1 are not authenticated or authorized, an attacker who can spoof or inject on that flow could invoke development functions on N1, so this is a realistic threat.
+[VALID-EXTRA] 'Unauthorized Access to Admin Functions' at ['N5 [CDN]']: A flawed upload endpoint or insufficient role checks between N1 and the CDN (N5) could allow privilege escalation to admin functions on the CDN, which is technically plausible.
+[VALID-EXTRA] 'Unauthorized Access to Privileged API Functionality' at ['N5 [CDN]']: Trusting traffic from a private API (N6) without per-request authentication or authorization could let an attacker craft requests to N5 that bypass checks and reach admin functionality.
+[VALID-EXTRA] 'Unauthorized Access to CPMS Functions' at ['N3 [OCPP Client]']: If the OCPP client (N3) accepts unauthenticated download-firmware requests from the public network or fails to enforce authorization, an attacker could abuse that flow to invoke CPMS-intended functions.
+[VALID-EXTRA] 'Unauthorized Command Execution from Update Process' at ['N3 [OCPP Client]']: An update command flow to an OCPP client that lacks proper authentication/authorization could allow unauthorized parties to trigger privileged update operations, which is a credible risk.
+[VALID-EXTRA] 'Unauthorized Access to EVSE Management Functions' at ['N12 [Web portal/ SSH]']: If the web portal/SSH interface (N12) processes update commands without verifying sender privileges or integrity, an attacker could perform administrative actions, so this scenario is plausible.
+[VALID-EXTRA] 'Unauthorized Access to Update Process' at ['N8 [Update process]']: An update process (N8) that does not enforce role-based checks could be misused by unprivileged users to push malicious updates or change EVSE configurations, which is realistic.
+[VALID-EXTRA] 'Direct Access to Cache Data' at ['N7 [Cache]']: A cache (N7) lacking proper access controls can expose sensitive data to unauthorized readers, making direct cache data access a plausible threat.
+[VALID-EXTRA] 'Unauthorized Access to Admin Functions' at ['N5 [CDN]']: If the CDN process (N5) does not enforce proper authorization, ordinary users could reach admin-level functions and alter configurations, which is a credible vulnerability.
+
+=== diagram_1 / Information Disclosure ===
+Recall: 0.67  Precision: 1.00  F1: 0.80
+Reason:
+ Recall: 0.67 (2 correct + 0 partial*0.5, out of 3 ground truth threats)
+Precision: 1.00 (2 correct + 0 partial*0.5 + 12 valid-extra, out of 14 produced)
+F1: 0.80
+Missed: 1, Invalid/hallucinated extra: 0
+
+-- Matched pairs (recall basis) --
+[MISSED] 'Keys extraction' at ['N4']: No LLM threat found at this anchor.
+[CORRECT] GT: 'FW eavesdropping' <-> LLM: 'Unencrypted Data Transmission' at ['F7'] | name_match=yes, mitigation=reasonable, score=2.5/3.0 — The candidate describes the same eavesdropping/unencrypted data interception of firmware in transit, and recommending TLS is a plausible mitigation that would prevent such interception.
+[CORRECT] GT: 'Eavesdropping' <-> LLM: 'Unencrypted Data Transmission' at ['F11'] | name_match=yes, mitigation=reasonable, score=2.5/3.0 — The candidate describes the same clear-text eavesdropping of firmware downloads, and using TLS to encrypt the transfer directly addresses that interception risk.
+
+-- Unmatched LLM threats (precision basis) --
+[VALID-EXTRA] 'Unencrypted Data Transmission' at ['F1 [Inclusion]']: Transmitting sensitive data from an external third-party (TPL) process into an internal firmware development process without encryption is a realistic, coherent risk across a trust boundary and is mitigable by encrypting the channel.
+[VALID-EXTRA] 'Unencrypted Data Transmission' at ['F2 [Upload]']: Uploading firmware from the FW Dev node to a CDN without encryption is a plausible scenario that could expose firmware in transit and is remediable by using encrypted transport.
+[VALID-EXTRA] 'Unencrypted Data Transmission' at ['F9 [Notify]']: A Notify flow from a CDN to a supply-chain manager crossing zone boundaries could realistically carry sensitive metadata and be intercepted if not encrypted, so this is a plausible threat.
+[VALID-EXTRA] 'Unencrypted Command Exposure' at ['F10 [Update command]']: An unencrypted update command from a supply-chain manager to a private API across a boundary is a technically coherent interception risk and is plausibly exploitable without transport-layer protection.
+[VALID-EXTRA] 'Unencrypted Data Transmission' at ['F12 [Update cmd]']: Sending update commands from an Update process to an OCPP client without encryption is a realistic attack vector that could expose update instructions and is appropriately mitigated by TLS or equivalent.
+[VALID-EXTRA] 'Unencrypted Data Transmission' at ['F14 [Update cmd]']: Transmitting update commands from the Update process to a Web portal/SSH interface without encryption is a credible exposure risk (especially if HTTP/other insecure channels are used) and is mitigable by encrypting the interactions.
+[VALID-EXTRA] 'Unencrypted Data Exposure in Internal Communication' at ['F3 [Store/\nFetch]']: Internal API-to-cache communication sent in plaintext is a plausible issue—caches often hold sensitive data and can be read if transit is not protected—so encrypting that traffic is sensible mitigation.
+[VALID-EXTRA] 'Unencrypted Data Exposure during Updates' at ['F4 [Update EVSEs]']: A Private API sending update commands to an Update process without encryption is a coherent threat that could expose command contents and should be addressed with encrypted channels.
+[VALID-EXTRA] 'Unsecured Access to Update Process' at ['F8 []']: An IT manager interacting with the Update process over an unencrypted channel (e.g., legacy management interface) is a realistic human-in-the-loop exposure risk and is preventable by enforcing encrypted admin access.
+[VALID-EXTRA] 'Unencrypted Update Command Exposure' at ['F5 [Update\nCmd]']: An unencrypted update command from an OCPP client to an Update Process is a technically plausible interception risk given network attackers and is mitigated by secure transport for commands.
+[VALID-EXTRA] 'Unencrypted Key Transmission Exposure' at ['F6 [Keys]']: While HSMs normally protect keys, misconfiguration or improper design that causes keys to be sent in clear from an HSM to an update process is a realistic and high-impact threat that should be prevented by encrypted, authenticated channels or keeping keys inside the HSM.
+[VALID-EXTRA] 'Unencrypted Web Portal Interaction Exposure' at ['F13 []']: An unencrypted interaction between a Web portal/SSH interface and an Update Process is a sensible and realistic interception risk (particularly if non-SSH/HTTP is used or misconfigured) and is mitigated by using encrypted protocols.
+
+=== diagram_1 / Repudiation ===
+Recall: 1.00  Precision: 1.00  F1: 1.00
+Reason:
+ Recall: 1.00 (1 correct + 0 partial*0.5, out of 1 ground truth threats)
+Precision: 1.00 (1 correct + 0 partial*0.5 + 7 valid-extra, out of 8 produced)
+F1: 1.00
+Missed: 0, Invalid/hallucinated extra: 0
+
+-- Matched pairs (recall basis) --
+[CORRECT] GT: 'Update repudiation' <-> LLM: 'Unattributable Command Execution in CDN' at ['N5'] | name_match=yes, mitigation=reasonable, score=2.5/3.0 — Both threats describe repudiation/unattributable actions caused by missing logs, and implementing comprehensive logging and audit trails for CDN-executed commands directly addresses that mechanism.
+
+-- Unmatched LLM threats (precision basis) --
+[VALID-EXTRA] 'Unverified Action Initiation by External Entity' at ['N2 [TPL]']: A privileged TPL process could perform actions without adequate logging or audit trails, creating a realistic non-repudiation and accountability gap.
+[VALID-EXTRA] 'Unverifiable Command Handling in Private API' at ['N6 [Private API]']: A Private API that does not log requests or provide confirmations can realistically allow commands to go untracked and be denied later.
+[VALID-EXTRA] 'Unverified Actions by Supply-chain Manager' at ['N11 [Supply-chain Manager]']: A supply-chain manager component without proper logging/auditing can plausibly deny having received notifications or initiated transactions, causing accountability issues.
+[VALID-EXTRA] 'Unverified Command Handling by OCPP Client' at ['N3 [OCPP Client]']: An OCPP client lacking sufficient logging can realistically be unable to prove which commands it sent or executed, leading to traceability problems.
+[VALID-EXTRA] 'Lack of Accountability for Web Portal Actions' at ['N12 [Web portal/ SSH]']: A web portal or SSH interface without comprehensive auditing can perform or accept actions that cannot later be attributed, making denial plausible.
+[VALID-EXTRA] 'Unverified Upload Action' at ['N1 [FW Dev]']: A firmware developer uploading to a CDN without upload logs or signatures can plausibly deny the upload or be unable to prove integrity and origin.
+[VALID-EXTRA] 'Unverifiable IT Manager Action' at ['N10 [IT Manager]']: An IT manager performing updates without logging could realistically deny initiating those updates, creating an accountability and non-repudiation gap.
+
+=== diagram_1 / Spoofing ===
+Recall: 0.50  Precision: 0.80  F1: 0.62
+Reason:
+ Recall: 0.50 (3 correct + 4 partial*0.5, out of 10 ground truth threats)
+Precision: 0.80 (3 correct + 4 partial*0.5 + 3 valid-extra, out of 10 produced)
+F1: 0.62
+Missed: 3, Invalid/hallucinated extra: 0
+
+-- Matched pairs (recall basis) --
+[MISSED] 'CPMS identity spoofing' at ['N5']: No LLM threat found at this anchor.
+[MISSED] 'Weak update verification bypass' at ['N9']: No LLM threat found at this anchor.
+[MISSED] 'Update command spoofing' at ['N9']: No LLM threat found at this anchor.
+[PARTIAL] GT: 'Insider signing malicious FW' <-> LLM: 'Firmware Developer Impersonation' at ['N1'] | name_match=partial, mitigation=reasonable, score=2.0/3.0 — Both describe an attacker getting malicious firmware accepted by the system, but the ground truth describes an insider signing whereas the candidate describes external impersonation/exploitation of the upload flow, and MFA plus encrypting the upload credibly mitigate the candidate's described attack.
+[CORRECT] GT: 'CSMS spoofing' <-> LLM: 'Update Command Spoofing' at ['N3'] | name_match=yes, mitigation=reasonable, score=2.5/3.0 — Both describe spoofing an authorized source to deliver malicious update commands/notifications, and requiring authentication tokens plus channel encryption directly address the lack of identity verification and confidentiality in that flow.
+[PARTIAL] GT: 'Update notification spoofing' <-> LLM: 'Firmware Download Spoofing' at ['N6'] | name_match=partial, mitigation=reasonable, score=2.0/3.0 — Both threats involve spoofed update delivery to push malicious firmware but differ in the specific impersonated component (EV vs Private API), and mutual TLS/TLS would reasonably provide the identity verification and integrity protection needed to stop the described firmware download spoofing.
+[PARTIAL] GT: 'EVSE spoofing' <-> LLM: 'Update Process Impersonation' at ['N8'] | name_match=no, mitigation=reasonable, score=1.5/3.0 — The ground truth concerns spoofing an EVSE to steal firmware for reverse engineering, while the candidate concerns impersonating the Update process to push unauthorized commands, and encryption plus robust identity verification are appropriate mitigations for the candidate's impersonation attack.
+[CORRECT] GT: 'Identity spoofing' <-> LLM: 'IT Manager Impersonation' at ['N10'] | name_match=yes, mitigation=reasonable, score=2.5/3.0 — Both describe impersonation of a manager/privileged user to issue malicious commands (e.g., via social engineering), and requiring MFA and protecting update-related communications with encryption are reasonable mitigations against that risk.
+[PARTIAL] GT: 'Identity spoofing' <-> LLM: 'Supply-chain Manager Impersonation' at ['N11'] | name_match=partial, mitigation=reasonable, score=2.0/3.0 — Both describe impersonation of a privileged employee to perform unauthorized updates though the candidate emphasizes forged commands over an unencrypted flow rather than social engineering, and strong authentication plus encrypting the channel appropriately mitigate the candidate's described technique.
+[CORRECT] GT: 'CSMS spoofing' <-> LLM: 'Web Portal Spoofing' at ['N12'] | name_match=yes, mitigation=reasonable, score=2.5/3.0 — Both describe spoofing an authoritative interface to send unauthorized update/management commands, and enforcing strong identity verification and encrypting portal-to-process communications reasonably address the described spoofing attack.
+
+-- Unmatched LLM threats (precision basis) --
+[VALID-EXTRA] 'External Process Spoofing' at ['N2 [TPL]']: If the Inclusion flow (F1) lacks authentication and encryption, an attacker able to send messages on that channel could realistically impersonate the TPL process (N2) and deliver malicious data to the FW Dev (N1).
+[VALID-EXTRA] 'API Impersonation' at ['N6 [Private API]']: If the Download flow (F7) between the Private API and the CDN is not authenticated or encrypted, an attacker can forge requests that appear to come from the API and thereby impersonate it to the CDN. 
+[VALID-EXTRA] 'Supply-chain Manager Impersonation' at ['N11 [Supply-chain Manager]']: When the Notify flow lacks identity verification and confidentiality, an attacker can plausibly spoof the Supply-chain Manager and send false notifications to the CDN to alter distribution or trigger unintended actions.
+
+=== diagram_1 / Tampering ===
+Recall: 0.36  Precision: 1.00  F1: 0.53
+Reason:
+ Recall: 0.36 (4 correct + 0 partial*0.5, out of 11 ground truth threats)
+Precision: 1.00 (4 correct + 0 partial*0.5 + 9 valid-extra, out of 13 produced)
+F1: 0.53
+Missed: 7, Invalid/hallucinated extra: 0
+
+-- Matched pairs (recall basis) --
+[MISSED] 'FW tampering before production' at ['N1']: No LLM threat found at this anchor.
+[MISSED] 'Malicious code inclusion' at ['N1']: No LLM threat found at this anchor.
+[MISSED] 'Supply chain tampering' at ['N2']: No LLM threat found at this anchor.
+[MISSED] 'At-rest FW tampering' at ['N5']: No LLM threat found at this anchor.
+[MISSED] 'CDN spoofing' at ['N6']: No LLM threat found at this anchor.
+[MISSED] 'Board brick' at ['N9']: No LLM threat found at this anchor.
+[MISSED] 'Update command tampering' at ['F10']: No LLM threat found at this anchor.
+[CORRECT] GT: 'In-transit FW tampering' <-> LLM: 'Unauthorized modification of data in transit' at ['F7'] | name_match=yes, mitigation=reasonable, score=2.5/3.0 — Both describe in-transit tampering/MitM of firmware/data and the suggested encryption plus signatures directly address interception and integrity of the downloaded firmware.
+[CORRECT] GT: 'In-transit update tampering' <-> LLM: 'Unauthorized modification of firmware during download' at ['F11'] | name_match=yes, mitigation=reasonable, score=2.5/3.0 — Both describe tampering with updates in transit (firmware download) and integrity checks/digital signatures are an appropriate mitigation for detecting modification of the firmware.
+[CORRECT] GT: 'FW URL tampering' <-> LLM: 'Unauthorized command alteration for updates' at ['F12'] | name_match=yes, mitigation=reasonable, score=2.5/3.0 — Tampering with the update command (which can include the firmware URL) is the same attack class and integrity checks on update commands would detect unauthorized URL/command modifications.
+[CORRECT] GT: 'FW URL tampering' <-> LLM: 'Unauthorized command alteration for updates via web portal' at ['F14'] | name_match=yes, mitigation=reasonable, score=2.5/3.0 — This is the same FW-URL/update-command tampering threat (just via a web portal path) and validating command integrity with signatures/checksums plausibly prevents undetected modifications.
+
+-- Unmatched LLM threats (precision basis) --
+[VALID-EXTRA] 'Unauthorized Modification of Data in Transit' at ['F1 [Inclusion]']: An attacker on an unencrypted public network can perform a man-in-the-middle and alter data between TPL and FW Dev, so encrypting and verifying integrity is a valid mitigation.
+[VALID-EXTRA] 'Unauthorized Modification of Uploaded Firmware' at ['F2 [Upload]']: Firmware uploads crossing trust boundaries are a well-known target for tampering in transit and require transport encryption and signature-based integrity checks.
+[VALID-EXTRA] 'Unauthorized modification of notification data' at ['F9 [Notify]']: Notification messages from a CDN to a supply-chain manager can be intercepted and modified if not protected, so integrity verification is a realistic mitigation.
+[VALID-EXTRA] 'Unauthorized modification of cached data' at ['N7 [Cache]']: An attacker with internal access could alter cached data used by internal APIs, and integrity checks or protections on the cache are reasonable controls.
+[VALID-EXTRA] 'Unauthorized update of EVSEs' at ['F4 [Update EVSEs]']: Update commands from a private API to an update process can be intercepted or tampered with on the network, so auditing and integrity verification are appropriate mitigations.
+[VALID-EXTRA] 'Unauthorized command execution by IT Manager' at ['F8 []']: Impersonation of an IT Manager to send unauthorized update commands is a realistic threat if strong authentication and RBAC are not enforced.
+[VALID-EXTRA] 'Unauthorized Modification of Update Command' at ['F5 [Update\nCmd]']: Update commands from an OCPP client to an update process can be modified in transit on an unprotected network, so integrity/authenticity checks are necessary.
+[VALID-EXTRA] 'Unauthorized Modification of Keys' at ['F6 [Keys]']: If key material or key transport from an HSM to an update process is not properly protected, an attacker on the network could attempt to alter or replace keys, making integrity protection necessary.
+[VALID-EXTRA] 'Unauthorized Modification of Web Portal Commands' at ['F13 []']: Commands issued from a web portal (or improperly configured SSH endpoints) to the update process can be intercepted or modified if channels are not secured, so integrity verification is a plausible mitigation.

@@ -1,0 +1,350 @@
+{
+  "Tampering": [
+    {
+      "name": "FW tampering before production",
+      "category": "Tampering",
+      "description": "An insider inserts malicious code into the EVSE's FW",
+      "target": [
+        "N1 [FW Dev]"
+      ],
+      "mitigations": [],
+      "id": "09b0bd2a-5a72-4834-9776-f6afe62d43c5"
+    },
+    {
+      "name": "Malicious code inclusion",
+      "category": "Tampering",
+      "description": "",
+      "target": [
+        "N1 [FW Dev]"
+      ],
+      "mitigations": [],
+      "id": "eeaca51c-ef87-4d2e-9a21-bbf1928c93c1"
+    },
+    {
+      "name": "Supply chain tampering",
+      "category": "Tampering",
+      "description": "Tamper with a TPL to insert a vulnerability/backdoor in the EVSE",
+      "target": [
+        "N2 [TPL]"
+      ],
+      "mitigations": [],
+      "id": "e69e33ee-2481-4ac8-9b21-1428c4223cd9"
+    },
+    {
+      "name": "At-rest FW tampering",
+      "category": "Tampering",
+      "description": "Exploit a server's vulnerability to tamper with the FW being distributed",
+      "target": [
+        "N5 [CDN]"
+      ],
+      "mitigations": [],
+      "id": "e587fa05-11ba-43cd-97fe-dd3bdf0d7eb2"
+    },
+    {
+      "name": "CDN spoofing",
+      "category": "Tampering",
+      "description": "Network attacks on the local network (e.g., MitM, DNS poisoning, ARP spoofing, ...)",
+      "target": [
+        "N6 [Private API]"
+      ],
+      "mitigations": [],
+      "id": "c7ea78e7-3205-4246-857a-6a47370f00a2"
+    },
+    {
+      "name": "Board brick",
+      "category": "Tampering",
+      "description": "A malicious update corrupt the board's status, bricking it",
+      "target": [
+        "N9 [Update Process]"
+      ],
+      "mitigations": [],
+      "id": "0ace97f4-75cf-457a-9e27-0d78ee45e610"
+    },
+    {
+      "name": "In-transit FW tampering",
+      "category": "Tampering",
+      "description": "Network tampering attack (e.g., MitM) to tamper with the FW in-transit",
+      "target": [
+        "F7 [Download]"
+      ],
+      "mitigations": [],
+      "id": "1de32ffc-9f8d-4efc-9524-868767a2ba04"
+    },
+    {
+      "name": "Update command tampering",
+      "category": "Tampering",
+      "description": "The attacker could tamper with the update command and drop or modify it",
+      "target": [
+        "F10 [Update command]"
+      ],
+      "mitigations": [],
+      "id": "88ab36ac-46b1-428a-9c0c-3af692faf245"
+    },
+    {
+      "name": "In-transit update tampering",
+      "category": "Tampering",
+      "description": "An attack could tamper with the update command (e.g. MitM, replay, ...)",
+      "target": [
+        "F11 [Download Firmware]"
+      ],
+      "mitigations": [],
+      "id": "08a22b6f-16a6-4f29-841e-b15a0dae8a64"
+    },
+    {
+      "name": "FW URL tampering",
+      "category": "Tampering",
+      "description": "An attacker could tamper with the update request to modify the URL from which the EVSE will download the FW file",
+      "target": [
+        "F12 [Update cmd]"
+      ],
+      "mitigations": [],
+      "id": "b404fc61-2cf7-4a54-acec-f1983012fcca"
+    },
+    {
+      "name": "FW URL tampering",
+      "category": "Tampering",
+      "description": "An attacker could tamper with the update request to modify the URL from which the EVSE will download the FW file",
+      "target": [
+        "F14 [Update cmd]"
+      ],
+      "mitigations": [],
+      "id": "b404fc61-2cf7-4a54-acec-f1983012fcca"
+    }
+  ],
+  "Spoofing": [
+    {
+      "name": "Insider signing malicious FW",
+      "category": "Spoofing",
+      "description": "Leads to valid malicious FW",
+      "target": [
+        "N1 [FW Dev]"
+      ],
+      "mitigations": [],
+      "id": "f47054de-e8a4-44c9-a01d-271fe7379363"
+    },
+    {
+      "name": "CSMS spoofing",
+      "category": "Spoofing",
+      "description": "An attacker could spoof the CSMS and send a malicious update notification",
+      "target": [
+        "N3 [OCPP Client]"
+      ],
+      "mitigations": [],
+      "id": "620e8bf9-3818-4514-bbef-a02b4737b09a"
+    },
+    {
+      "name": "CPMS identity spoofing",
+      "category": "Spoofing",
+      "description": "Spoof the CPMS identity to steal the FW. Can be used to reverse engineering and attack",
+      "target": [
+        "N5 [CDN]"
+      ],
+      "mitigations": [],
+      "id": "084424e4-1bc5-46bd-a902-cb1d5b537c19"
+    },
+    {
+      "name": "Update notification spoofing",
+      "category": "Spoofing",
+      "description": "Exploit a vulnerability on the EV to send a fake update notification and push a malicious update",
+      "target": [
+        "N6 [Private API]"
+      ],
+      "mitigations": [],
+      "id": "391137b0-41ae-4fd7-a85a-817d01956bc6"
+    },
+    {
+      "name": "EVSE spoofing",
+      "category": "Spoofing",
+      "description": "The attacker can spoof an EVSE's identity to steal the FW and use it for reverse engineering/discovering vulnerabilities",
+      "target": [
+        "N8 [Update process]"
+      ],
+      "mitigations": [],
+      "id": "c8b66342-74b7-4417-9352-c62c08839c59"
+    },
+    {
+      "name": "Weak update verification bypass",
+      "category": "Spoofing",
+      "description": "Bypass a weak signature verification to install a malicious FW",
+      "target": [
+        "N9 [Update Process]"
+      ],
+      "mitigations": [],
+      "id": "f938a13a-9ffd-42bf-a382-8a2fdeff7943"
+    },
+    {
+      "name": "Update command spoofing",
+      "category": "Spoofing",
+      "description": "An attacker can spoof its identity to send a false update command",
+      "target": [
+        "N9 [Update Process]"
+      ],
+      "mitigations": [],
+      "id": "b9c51508-4d7c-478a-b9b8-c4a7346570e8"
+    },
+    {
+      "name": "Identity spoofing",
+      "category": "Spoofing",
+      "description": "An attacker could identify as the manager via some social engineering attack (e.g., phishing)",
+      "target": [
+        "N10 [IT Manager]"
+      ],
+      "mitigations": [],
+      "id": "33fba6ba-e8a0-4477-a1ef-c46e6e9ae55e"
+    },
+    {
+      "name": "Identity spoofing",
+      "category": "Spoofing",
+      "description": "An attacker could identify as an employee with evse update rights through a social engineering attack (e.g., phishing)",
+      "target": [
+        "N11 [Supply-chain Manager]"
+      ],
+      "mitigations": [
+        {
+          "name": "",
+          "description": "Provide remediation for this threat or a reason if status is N/A",
+          "type": ""
+        }
+      ],
+      "id": "3cdb4f73-1d87-4cda-8bf0-52cae5eab554"
+    },
+    {
+      "name": "CSMS spoofing",
+      "category": "Spoofing",
+      "description": "An attacker could spoof the CSMS and send a malicious update notification",
+      "target": [
+        "N12 [Web portal/ SSH]"
+      ],
+      "mitigations": [],
+      "id": "620e8bf9-3818-4514-bbef-a02b4737b09a"
+    }
+  ],
+  "Information Disclosure": [
+    {
+      "name": "Keys extraction",
+      "category": "Information Disclosure",
+      "description": "Extraction of cryptographic keys using side-channel attacks",
+      "target": [
+        "N4 [HSM]"
+      ],
+      "mitigations": [],
+      "id": "d5d314db-f799-4968-a3c9-91df6a65ce03"
+    },
+    {
+      "name": "FW eavesdropping",
+      "category": "Information Disclosure",
+      "description": "If the protocol is clear-text, the attacker can eavesdrop and get the FW file to reverse-engineer",
+      "target": [
+        "F7 [Download]"
+      ],
+      "mitigations": [],
+      "id": "1a434d71-efcb-4695-96bc-d9674d5faddb"
+    },
+    {
+      "name": "Eavesdropping",
+      "category": "Information Disclosure",
+      "description": "If the protocol is clear-text, the attacker can eavesdrop and get the FW file to reverse-engineer",
+      "target": [
+        "F11 [Download Firmware]"
+      ],
+      "mitigations": [],
+      "id": "b4fdbc0b-6991-492e-aec5-dd7c6550344a"
+    }
+  ],
+  "Repudiation": [
+    {
+      "name": "Update repudiation",
+      "category": "Repudiation",
+      "description": "An insider sysadmin push an update and delete the logs",
+      "target": [
+        "N5 [CDN]"
+      ],
+      "mitigations": [],
+      "id": "4a8af890-bea7-4ceb-9d26-67fc3ab17ffa"
+    }
+  ],
+  "Denial of Service": [
+    {
+      "name": "Flooding",
+      "category": "Denial of Service",
+      "description": "Flooding attack to prevent the new FW distribution",
+      "target": [
+        "N5 [CDN]"
+      ],
+      "mitigations": [],
+      "id": "4d3a5d44-915f-4b17-8fff-c5c1fb92846e"
+    },
+    {
+      "name": "Jamming",
+      "category": "Denial of Service",
+      "description": "Jamming the  signal disrupts the network and the possibility for an update",
+      "target": [
+        "F7 [Download]"
+      ],
+      "mitigations": [],
+      "id": "d00ce135-ff48-43e8-b029-ef753b2f0534"
+    },
+    {
+      "name": "Jamming",
+      "category": "Denial of Service",
+      "description": "An attacker could jam the communication to block the FW update",
+      "target": [
+        "F12 [Update cmd]"
+      ],
+      "mitigations": [],
+      "id": "a54d7fef-bdfc-43be-9e35-b6758be9b4d5"
+    },
+    {
+      "name": "Jamming",
+      "category": "Denial of Service",
+      "description": "An attacker could jam the communication to block the FW update",
+      "target": [
+        "F14 [Update cmd]"
+      ],
+      "mitigations": [],
+      "id": "a54d7fef-bdfc-43be-9e35-b6758be9b4d5"
+    }
+  ],
+  "Elevation of Privilege": [
+    {
+      "name": "Vulnerability exploitation",
+      "category": "Elevation of Privilege",
+      "description": "An attacker could exploit a vulnerability on the APIs to trigger an update or to get access to the cached FW update file",
+      "target": [
+        "N6 [Private API]"
+      ],
+      "mitigations": [],
+      "id": "015333ac-ea70-4ab0-a647-afa641b24211"
+    },
+    {
+      "name": "Exploiting update process vulnerability",
+      "category": "Elevation of Privilege",
+      "description": "Exploiting a vulnerability in the update process to gain higher level access",
+      "target": [
+        "N9 [Update Process]"
+      ],
+      "mitigations": [],
+      "id": "b3d59c77-6e8e-422a-b395-5defc36655d2"
+    },
+    {
+      "name": "Gain lateral movement to other devices in the network",
+      "category": "Elevation of Privilege",
+      "description": "Use an update process' vulnerability to attack other devices on the same network",
+      "target": [
+        "N9 [Update Process]"
+      ],
+      "mitigations": [],
+      "id": "c72b0b60-a5b5-4852-b955-dea1c1883459"
+    },
+    {
+      "name": "Replace bootloader",
+      "category": "Elevation of Privilege",
+      "description": "Use original vulnerability to flash a new bootloader and gain persistent access",
+      "target": [
+        "N9 [Update Process]"
+      ],
+      "mitigations": [],
+      "id": "42b72d7e-209e-4d3e-99bf-ce6888fec77c"
+    }
+  ]
+}

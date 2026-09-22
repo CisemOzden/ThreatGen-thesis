@@ -1,0 +1,113 @@
+Loaded 93 threats for diagram_1 from output/auth/final_all_d1.json
+Loaded 33 threats for diagram_2 from output/auth/final_all_d2.json
+Skipping diagram_1 for testing purposes.
+
+=== diagram_2 / Denial of Service ===
+Recall: 0.62  Precision: 0.92  F1: 0.74
+Reason:
+ Recall: 0.62 (2 correct + 1 partial*0.5, out of 4 ground truth threats)
+Precision: 0.92 (2 correct + 1 partial*0.5 + 3 valid-extra, out of 6 produced)
+F1: 0.74
+Missed: 1, Invalid/hallucinated extra: 0
+
+-- Matched pairs (recall basis) --
+[MISSED] 'Jamming' at ['F6']: No LLM threat found at this anchor.
+[PARTIAL] GT: 'Physical plug breaking' <-> LLM: 'Resource Exhaustion via High Volume Requests' at ['N2'] | name_match=no, mitigation=reasonable, score=1.5/3.0 — The candidate describes a remote resource-exhaustion DoS, which is unrelated to a physical plug-breaking attack; its suggestions (access controls, spike detection, and request limits) are plausible mitigations for high-volume request exhaustion.
+[CORRECT] GT: 'Flooding' <-> LLM: 'Resource Exhaustion of OCPP Server via Malformed Requests' at ['N4'] | name_match=yes, mitigation=reasonable, score=2.5/3.0 — The candidate is a flooding/DoS variant (malformed-request-induced resource exhaustion) which matches the general 'Flooding' category, and input validation plus resource monitoring are practical mitigations for that specific mechanism.
+[CORRECT] GT: 'Flooding' <-> LLM: 'Resource Exhaustion of API' at ['N5'] | name_match=yes, mitigation=reasonable, score=2.5/3.0 — The candidate describes classic request-flooding DoS corresponding to 'Flooding', and rate limiting with traffic monitoring directly and plausibly mitigates high-volume request exhaustion.
+
+-- Unmatched LLM threats (precision basis) --
+[VALID-EXTRA] 'Resource Exhaustion of OCPP Client via High Volume Requests' at ['N1 [OCPP Client]']: Plausible — OCPP clients (charging stations) can be overwhelmed by high-volume request floods from multiple sources causing denial-of-service, and rate limiting/traffic filtering are appropriate mitigations.
+[VALID-EXTRA] 'Exhaustion of Certificate/Signature Processing' at ['F5 [Certificate/\nsignature]']: Plausible — certificate/signature processing (verification, chain validation, crypto ops) is resource-intensive and can be abused with many or malformed requests to exhaust server resources, so rate limiting and validation are sensible mitigations.
+[VALID-EXTRA] 'Resource Exhaustion via Malicious Requests' at ['N3 [Client ISO15118]']: Plausible — an ISO15118 client exposed on the network can be targeted with high volumes of malformed or complex messages that consume processing capacity and disrupt legitimate communications, and rate limiting plus input validation mitigate this risk.
+
+=== diagram_2 / Elevation of Privilege ===
+Recall: 0.17  Precision: 0.92  F1: 0.28
+Reason:
+ Recall: 0.17 (0 correct + 1 partial*0.5, out of 3 ground truth threats)
+Precision: 0.92 (0 correct + 1 partial*0.5 + 5 valid-extra, out of 6 produced)
+F1: 0.28
+Missed: 2, Invalid/hallucinated extra: 0
+
+-- Matched pairs (recall basis) --
+[MISSED] 'Lateral movement' at ['N1']: No LLM threat found at this anchor.
+[MISSED] 'Lateral movement' at ['N5']: No LLM threat found at this anchor.
+[PARTIAL] GT: 'Weak validation' <-> LLM: 'Unauthorized Access to Admin Functions' at ['N5'] | name_match=partial, mitigation=reasonable, score=2.0/3.0 — The candidate describes missing authorization checks (authorization bypass to access admin functions), which is related to but distinct from the GT's authentication bypass; enforcing RBAC and logging directly addresses the described lack of authorization checks and is a reasonable mitigation.
+
+-- Unmatched LLM threats (precision basis) --
+[VALID-EXTRA] 'Unauthorized Access to Server Functions' at ['N2 [Server ISO15118]']: Plausible — if the Control loop (F1) lacks proper role-based authorization checks, a client on N3 could craft commands that N2 accepts and thereby invoke admin-level functions.
+[VALID-EXTRA] 'Certificate Forgery Leading to Privileged Access' at ['N2 [Server ISO15118]']: Plausible — if certificate/signature validation on F5 is weak or misconfigured, a forged or improperly validated certificate from N3 could allow impersonation of a privileged user to N2.
+[VALID-EXTRA] 'Unauthorized Access to Admin Functions' at ['N4 [OCPP Server]']: Plausible — OCPP clients (N1) can send requests that invoke administrative operations on an OCPP server (N4), so missing authorization checks would let crafted requests access admin-only functions.
+[VALID-EXTRA] 'Unauthorized Access to Manager Functions' at ['N6 [Manager]']: Plausible — if the link between N1 and N6 lacks proper authentication/authorization, an attacker could inject commands to elevate privileges and reach manager-level functions on N6.
+[VALID-EXTRA] 'Direct Manipulation of Server Functions' at ['N2 [Server ISO15118]']: Plausible — a compromised OCPP client on the same device or network could send crafted messages to the ISO15118 server (N2) and exploit insufficient authorization checks to trigger privileged functions.
+
+=== diagram_2 / Information Disclosure ===
+Recall: 0.67  Precision: 1.00  F1: 0.80
+Reason:
+ Recall: 0.67 (2 correct + 0 partial*0.5, out of 3 ground truth threats)
+Precision: 1.00 (2 correct + 0 partial*0.5 + 4 valid-extra, out of 6 produced)
+F1: 0.80
+Missed: 1, Invalid/hallucinated extra: 0
+
+-- Matched pairs (recall basis) --
+[MISSED] 'Keys extraction' at ['N3']: No LLM threat found at this anchor.
+[CORRECT] GT: 'Eavesdropping' <-> LLM: 'Unencrypted Certificate/Signature Exposure' at ['F5'] | name_match=yes, mitigation=reasonable, score=2.5/3.0 — Both describe interception/eavesdropping of unencrypted channel data so they match in attack type, and using encryption for data-in-transit is a plausible, mechanistic mitigation for that interception.
+[CORRECT] GT: 'Certificate eavesdropping' <-> LLM: 'Unencrypted Certificate Exposure' at ['F6'] | name_match=yes, mitigation=reasonable, score=2.5/3.0 — Both describe eavesdropping to obtain certificates over the channel, and applying TLS/encryption on the OCPP link directly addresses and prevents that certificate exposure.
+
+-- Unmatched LLM threats (precision basis) --
+[VALID-EXTRA] 'Unencrypted Control Loop Data Exposure' at ['F1 [Control\nloop]']: An ISO15118 control-loop between Server (N2) and Client (N3) could be intercepted if not using TLS or equivalent, so unencrypted control data exposure is a coherent and realistic threat.
+[VALID-EXTRA] 'Unencrypted Validity Response Exposure' at ['F7 [Validity]']: OCPP validity responses sent across a trust boundary without TLS or other encryption can be read by an attacker on the path, making this a plausible interception threat.
+[VALID-EXTRA] 'Unauthorized Access to Sensitive Control Data' at ['F3 []']: Sensitive exchanges between a Manager (N6) and ISO15118 Server (N2) on an internal network could be intercepted if not encrypted, so this is a technically plausible risk.
+[VALID-EXTRA] 'Unauthorized Access to User Interaction Data' at ['F4 []']: User interaction data between a Manager (N6) and OCPP Client (N1) transmitted without encryption can be captured by insiders or network attackers, making this a realistic threat.
+
+=== diagram_2 / Repudiation ===
+Recall: 0.50  Precision: 0.90  F1: 0.64
+Reason:
+ Recall: 0.50 (0 correct + 1 partial*0.5, out of 1 ground truth threats)
+Precision: 0.90 (0 correct + 1 partial*0.5 + 4 valid-extra, out of 5 produced)
+F1: 0.64
+Missed: 0, Invalid/hallucinated extra: 0
+
+-- Matched pairs (recall basis) --
+[PARTIAL] GT: 'Billing data manipulation' <-> LLM: 'Message Forgery and Denial' at ['N5'] | name_match=no, mitigation=reasonable, score=1.5/3.0 — The candidate concerns external message forgery and non-repudiation which is unrelated to an insider manipulating billing records, and its mitigations (authentication/digital signatures and logging) plausibly address the described message-forgery/denial attack.
+
+-- Unmatched LLM threats (precision basis) --
+[VALID-EXTRA] 'Unverified Command and Certificate Submission' at ['N3 [Client ISO15118]']: A client-side ISO15118 implementation that lacks robust logging and message-level authentication (e.g., signatures or mutually authenticated TLS with auditable logs) can realistically enable non-repudiation gaps where a client could claim it did not send a command or certificate.
+[VALID-EXTRA] 'Unverified Action Submission and Acknowledgment' at ['N1 [OCPP Client]']: OCPP relies on message exchange, acknowledgements, and logging for accountability, so an OCPP client that submits commands/certificates without proper logging or receipt/ack mechanisms could plausibly allow denial of submissions or responses.
+[VALID-EXTRA] 'Action Denial due to Lack of Logging' at ['N4 [OCPP Server]']: If an OCPP server does not record source identifiers and timestamps for API-originating commands, it is realistic that origin attribution and non‑repudiation would be compromised, allowing senders to deny actions.
+[VALID-EXTRA] 'Denial of action taken by the manager' at ['N6 [Manager]']: A management/administrator component that can interact with the ISO15118 server without authenticated, auditable logs would plausibly enable denial of performed administrative actions and is a valid non‑repudiation concern.
+
+=== diagram_2 / Spoofing ===
+Recall: 0.50  Precision: 0.90  F1: 0.64
+Reason:
+ Recall: 0.50 (0 correct + 1 partial*0.5, out of 1 ground truth threats)
+Precision: 0.90 (0 correct + 1 partial*0.5 + 4 valid-extra, out of 5 produced)
+F1: 0.64
+Missed: 0, Invalid/hallucinated extra: 0
+
+-- Matched pairs (recall basis) --
+[PARTIAL] GT: 'EVSE impersonation' <-> LLM: 'OCPP Server Impersonation' at ['N4'] | name_match=partial, mitigation=reasonable, score=2.0/3.0 — Both describe impersonation attacks but target opposite endpoints (charger/EVSE impersonating the CPMS vs OCPP server impersonating the client), so they are related but not the same; validating certificates (hostname, expiry, key misuse) is a reasonable mitigation for preventing server impersonation as described.
+
+-- Unmatched LLM threats (precision basis) --
+[VALID-EXTRA] 'Manager Spoofing' at ['N6 [Manager]']: Plausible — if internal communications lack encryption and authentication, an attacker on the internal network can spoof the Manager and send forged requests to N2 and N1 that those components may accept.
+[VALID-EXTRA] 'Client Identity Spoofing' at ['N3 [Client ISO15118]']: Plausible — an attacker who can inject traffic on the unencrypted control loop (F1) could impersonate the ISO15118 client and issue control commands if mutual authentication is not enforced.
+[VALID-EXTRA] 'Server Identity Spoofing' at ['N2 [Server ISO15118]']: Plausible — if the certificate/signature flow (F5) is unprotected or the client does not properly validate server credentials, an attacker can present a forged server certificate or signature to the client.
+[VALID-EXTRA] 'OCPP Client Impersonation' at ['N1 [OCPP Client]']: Plausible — over a public network without proper TLS and client/server identity checks, an attacker could impersonate the OCPP client by sending forged certificates or messages to the OCPP server.
+
+=== diagram_2 / Tampering ===
+Recall: 0.33  Precision: 0.80  F1: 0.47
+Reason:
+ Recall: 0.33 (0 correct + 2 partial*0.5, out of 3 ground truth threats)
+Precision: 0.80 (0 correct + 2 partial*0.5 + 3 valid-extra, out of 5 produced)
+F1: 0.47
+Missed: 1, Invalid/hallucinated extra: 0
+
+-- Matched pairs (recall basis) --
+[MISSED] 'Authorization list tampering' at ['N6']: No LLM threat found at this anchor.
+[PARTIAL] GT: 'Jamming' <-> LLM: 'Unauthorized alteration of certificates/signatures in transit' at ['F5'] | name_match=no, mitigation=reasonable, score=1.5/3.0 — The candidate describes interception/modification of certificates (a MITM/tampering attack) which is unrelated to the ground truth 'Jamming' (radio interference), and the proposed mitigations (digital signatures and TLS) are appropriate and would reasonably prevent the described tampering.
+[PARTIAL] GT: 'Certificate validity tampering' <-> LLM: 'Data Integrity Compromise in Transit' at ['F7'] | name_match=yes, mitigation=none, score=2.0/3.0 — The candidate describes the same certificate/validity-response tampering as the ground truth, but recommending plain cryptographic hash functions without keyed integrity (HMAC) or signatures is insufficient to prevent an active tampering attacker, so the mitigation does not adequately address the mechanism.
+
+-- Unmatched LLM threats (precision basis) --
+[VALID-EXTRA] 'Unauthorized modification of control commands in transit' at ['F1 [Control\nloop]']: An attacker capable of performing a man-in-the-middle on the ISO15118 control loop could modify commands to alter EV charging behavior, and using encryption and MACs is an appropriate mitigation.
+[VALID-EXTRA] 'Data Integrity Compromise in Transit' at ['F6 [Certificate]']: If certificate transfer between OCPP client and server is unprotected or improperly validated, an attacker could tamper with certificates in transit to enable impersonation, so integrity checks and secure transport are necessary.
+[VALID-EXTRA] 'Unauthorized Modification of Client Configuration' at ['N3 [Client ISO15118]']: Physical access to a client ISO15118 node would allow configuration changes (such as redirecting endpoints) to point to a malicious server, and strong physical access controls plus signed configuration files mitigate this risk.

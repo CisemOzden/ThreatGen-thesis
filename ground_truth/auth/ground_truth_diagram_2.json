@@ -1,0 +1,162 @@
+{
+  "Elevation of Privilege": [
+    {
+      "name": "Lateral movement",
+      "category": "Elevation of Privilege",
+      "description": "An attacker who compromises the OCPP client on the EVSE leverages its trusted connections to pivot into other EVSE subsystems or toward the CSMS, expanding control beyond the initially breached component.",
+      "target": [
+        "N1 [OCPP Client]"
+      ],
+      "mitigations": [],
+      "id": "9dc1519c-c78a-4c93-b675-dd8ebd91fc67"
+    },
+    {
+      "name": "Weak validation",
+      "category": "Elevation of Privilege",
+      "description": "An attacker could exploit a vulnerability in the authentication code to bypass the authentication",
+      "target": [
+        "N5 [API]"
+      ],
+      "mitigations": [],
+      "id": "3ac5b60d-41ac-4a17-8573-c517034079e9"
+    },
+    {
+      "name": "Lateral movement",
+      "category": "Elevation of Privilege",
+      "description": "After gaining an initial foothold on the API, an attacker abuses its network position and trust relationships to pivot into adjacent backend services (databases, OCPP server, internal APIs), escalating access beyond the compromised component.",
+      "target": [
+        "N5 [API]"
+      ],
+      "mitigations": [],
+      "id": "8060e6e4-5033-4a31-aa15-65609ac8039e"
+    }
+  ],
+  "Denial of Service": [
+    {
+      "name": "Physical plug breaking",
+      "category": "Denial of Service",
+      "description": "An attacker could break the plug to render the EVSE unusable",
+      "target": [
+        "N2 [Server ISO15118]"
+      ],
+      "mitigations": [],
+      "id": "1bb0ce96-e2c4-474b-91b6-c2835d4f7e64"
+    },
+    {
+      "name": "Flooding",
+      "category": "Denial of Service",
+      "description": "An attacker floods the OCPP server with connection attempts or messages, exhausting its resources so it can no longer serve legitimate charging stations.",
+      "target": [
+        "N4 [OCPP Server]"
+      ],
+      "mitigations": [],
+      "id": "a920d434-207d-4ac5-bc4c-d3fcb715787f"
+    },
+    {
+      "name": "Flooding",
+      "category": "Denial of Service",
+      "description": "An attacker floods the API with a high volume of requests, exhausting its resources and making it unavailable to legitimate clients.",
+      "target": [
+        "N5 [API]"
+      ],
+      "mitigations": [],
+      "id": "d5d07289-d95c-49dc-a9bc-b39f78d3bc03"
+    },
+    {
+      "name": "Jamming",
+      "category": "Denial of Service",
+      "description": "An attacker jams or disrupts the link carrying the certificate/signature exchange, preventing Plug-and-Charge authentication from completing and denying the charging service.",
+      "target": [
+        "F5 [Certificate/ signature]"
+      ],
+      "mitigations": [],
+      "id": "8efd3132-d214-45ec-b9fa-394887a1fe8c"
+    },
+    {
+      "name": "Jamming",
+      "category": "Denial of Service",
+      "description": "An attacker jams the communication channel used to deliver the contract certificate, blocking the Plug-and-Charge authorization flow and denying service.",
+      "target": [
+        "F6 [Certificate]"
+      ],
+      "mitigations": [],
+      "id": "c26f7fc7-6585-4d81-bc6a-a63d98446e75"
+    }
+  ],
+  "Information Disclosure": [
+    {
+      "name": "Keys extraction",
+      "category": "Information Disclosure",
+      "description": "An attacker with physical access to the EV could extract the certificate and keys stored in it",
+      "target": [
+        "N3 [Client ISO15118]"
+      ],
+      "mitigations": [],
+      "id": "fc542831-b302-4110-891c-4628f30c14b1"
+    },
+    {
+      "name": "Eavesdropping",
+      "category": "Information Disclosure",
+      "description": "An attacker on the channel could harvest the contract data or the user habits",
+      "target": [
+        "F5 [Certificate/ signature]"
+      ],
+      "mitigations": [],
+      "id": "47cc734d-9055-47f7-ab4b-1324875a28b5"
+    },
+    {
+      "name": "Certificate eavesdropping",
+      "category": "Information Disclosure",
+      "description": "An attacker could eavesdrop the communication to get the EV's certificate",
+      "target": [
+        "F6 [Certificate]"
+      ],
+      "mitigations": [],
+      "id": "c8cf80dc-6cb0-4c13-b4d7-9838fb3d204c"
+    }
+  ],
+  "Spoofing": [
+    {
+      "name": "EVSE impersonation",
+      "category": "Spoofing",
+      "description": "An attacker could use a stolen ID to connect to the CPMS, pretending to be a real charger to send fake transaction data.",
+      "target": [
+        "N4 [OCPP Server]"
+      ],
+      "mitigations": [],
+      "id": "f5fe0429-74ab-4c9b-ab50-257b50289f11"
+    }
+  ],
+  "Tampering": [
+    {
+      "name": "Billing data manipulation",
+      "category": "Tampering",
+      "description": "An insider at the CPO modifies database records to overcharge customers or hide revenue.",
+      "target": [
+        "N5 [API]"
+      ],
+      "mitigations": [],
+      "id": "8e31edc4-d676-4be6-a95f-3eb88f6b1d36"
+    },
+    {
+      "name": "Authorization list tampering",
+      "category": "Tampering",
+      "description": "An attacker could gain physical or logical access to the EVSE and modify the internal Local Authorization List database to insert their own token, enabling free offline charging.",
+      "target": [
+        "N6 [Manager]"
+      ],
+      "mitigations": [],
+      "id": "79c371a9-d180-4c63-95f5-91e484034b54"
+    },
+    {
+      "name": "Certificate validity tampering",
+      "category": "Tampering",
+      "description": "An attacker could intercept and tamper with the certificate validation response from the CPMS",
+      "target": [
+        "F7 [Validity]"
+      ],
+      "mitigations": [],
+      "id": "6f5d37a2-054a-432a-ae8e-2cc1a7ae2ea8"
+    }
+  ]
+}

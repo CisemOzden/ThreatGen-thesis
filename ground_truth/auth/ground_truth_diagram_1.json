@@ -1,0 +1,322 @@
+{
+  "Tampering": [
+    {
+      "name": "Authorization list tampering",
+      "category": "Tampering",
+      "description": "An attacker could gain physical or logical access to the EVSE and modify the internal Local Authorization List database to insert their own token, enabling free offline charging.",
+      "target": [
+        "N1 [OCPP Client]"
+      ],
+      "mitigations": [],
+      "id": "6a02330b-ebd2-4396-8a26-6031aac1672f"
+    },
+    {
+      "name": "QRcode tampering",
+      "category": "Tampering",
+      "description": "An attacker could tamper with the QR code to collect CC data.\nCould be possible to start the charge at another EVCS.",
+      "target": [
+        "N11 [QR code]"
+      ],
+      "mitigations": [],
+      "id": "28bd7393-e247-46ad-89a9-16ba0d7af91b"
+    },
+    {
+      "name": "Remote charge tampering",
+      "category": "Tampering",
+      "description": "An attacker could use a MitM attack to tamper with the Remote charge command",
+      "target": [
+        "F3 [Remote start]"
+      ],
+      "mitigations": [],
+      "id": "54c1118c-6576-4508-a739-2005abdb741d"
+    },
+    {
+      "name": "Authorization tampering",
+      "category": "Tampering",
+      "description": "An attacker could intercept and tamper with the Authorize.conf response from the CPMS, forcing the EVSE to unlock",
+      "target": [
+        "F12 [Auth Req]"
+      ],
+      "mitigations": [],
+      "id": "c8cf80dc-6cb0-4c13-b4d7-9838fb3d204c"
+    },
+    {
+      "name": "DNS Spoofing",
+      "category": "Tampering",
+      "description": "By exploiting unencrypted communication in older OCPP versions, an attacker with Wi-Fi access could perform DNS poisoning to intercept and redirect sensitive charging data or authorization requests to a malicious domain.",
+      "target": [
+        "F12 [Auth Req]"
+      ],
+      "mitigations": [],
+      "id": "44772a4f-cbb3-41a7-ad74-bca7e651d86d"
+    },
+    {
+      "name": "Remote charge tampering",
+      "category": "Tampering",
+      "description": "An attacker could use a MitM attack to tamper with the Remote charge command",
+      "target": [
+        "F13 [Remote start]"
+      ],
+      "mitigations": [],
+      "id": "54c1118c-6576-4508-a739-2005abdb741d"
+    },
+    {
+      "name": "Remote charge tampering",
+      "category": "Tampering",
+      "description": "An attacker could use a MitM attack to tamper with the Remote charge command",
+      "target": [
+        "F14 [Remote start]"
+      ],
+      "mitigations": [],
+      "id": "54c1118c-6576-4508-a739-2005abdb741d"
+    },
+    {
+      "name": "Remote charge tampering",
+      "category": "Tampering",
+      "description": "An attacker could use a MitM attack to tamper with the Remote charge command",
+      "target": [
+        "F15 [Remote start]"
+      ],
+      "mitigations": [],
+      "id": "54c1118c-6576-4508-a739-2005abdb741d"
+    },
+    {
+      "name": "Remote charge tampering",
+      "category": "Tampering",
+      "description": "An attacker could use a MitM attack to tamper with the Remote charge command",
+      "target": [
+        "F16 [Remote start]"
+      ],
+      "mitigations": [],
+      "id": "54c1118c-6576-4508-a739-2005abdb741d"
+    }
+  ],
+  "Spoofing": [
+    {
+      "name": "EVSE impersonation",
+      "category": "Spoofing",
+      "description": "An attacker could use a stolen ID to connect to the CPMS, pretending to be a real charger to send fake transaction data.",
+      "target": [
+        "N4 [OCPP Server]"
+      ],
+      "mitigations": [],
+      "id": "f5fe0429-74ab-4c9b-ab50-257b50289f11"
+    },
+    {
+      "name": "User impersonation",
+      "category": "Spoofing",
+      "description": "An attacker could steal the user card and impersonate the user itself",
+      "target": [
+        "N6 [User]"
+      ],
+      "mitigations": [],
+      "id": "8ef79bc6-29c3-4822-8ae0-af016ba80512"
+    },
+    {
+      "name": "App cloning",
+      "category": "Spoofing",
+      "description": "An attacker could clone and redistribute a malicious version of the app. This could allow access to the authentication token or the possibility to set an arbitrary charger ID",
+      "target": [
+        "N7 [Mobile App]"
+      ],
+      "mitigations": [],
+      "id": "c5ee1edd-a23a-444c-ac3b-df022f89d4fb"
+    },
+    {
+      "name": "RFID Skimming",
+      "category": "Spoofing",
+      "description": "An attacker could use a high-gain reader to skim the victim\u2019s RFID credentials from a distance and then present a cloned token to the EVSE, triggering a valid Auth Req to the CPMS that bills the energy consumption to the victim's account.",
+      "target": [
+        "N9 [RFID]"
+      ],
+      "mitigations": [],
+      "id": "1c869275-cf5b-4e88-aa6c-433ce659e948"
+    },
+    {
+      "name": "RFID cloning",
+      "category": "Spoofing",
+      "description": "An attacker could clone an RFID card and spoof the user identity",
+      "target": [
+        "F4 [Token]"
+      ],
+      "mitigations": [],
+      "id": "c9b807ab-f984-457e-aa0b-74d1c06d03f5"
+    }
+  ],
+  "Elevation of Privilege": [
+    {
+      "name": "Weak validation",
+      "category": "Elevation of Privilege",
+      "description": "An attacker could exploit a vulnerability in the authentication code to bypass the authentication",
+      "target": [
+        "N5 [API]"
+      ],
+      "mitigations": [],
+      "id": "3ac5b60d-41ac-4a17-8573-c517034079e9"
+    },
+    {
+      "name": "Lateral movement",
+      "category": "Elevation of Privilege",
+      "description": "After gaining an initial foothold on the API, an attacker abuses its network position and trust relationships to pivot into adjacent backend services (databases, OCPP server, internal APIs), escalating access beyond the compromised component.",
+      "target": [
+        "N5 [API]"
+      ],
+      "mitigations": [],
+      "id": "8060e6e4-5033-4a31-aa15-65609ac8039e"
+    },
+    {
+      "name": "Weak validation",
+      "category": "Elevation of Privilege",
+      "description": "An attacker could exploit a vulnerability in the authentication code to bypass the authentication",
+      "target": [
+        "N8 [API]"
+      ],
+      "mitigations": [],
+      "id": "e6354e44-4e97-41a6-8f52-3465768e6324"
+    },
+    {
+      "name": "Weak validation",
+      "category": "Elevation of Privilege",
+      "description": "An attacker could exploit a vulnerability in the authentication code to bypass the authentication",
+      "target": [
+        "N12 [API]"
+      ],
+      "mitigations": [],
+      "id": "e6354e44-4e97-41a6-8f52-3465768e6324"
+    }
+  ],
+  "Information Disclosure": [
+    {
+      "name": "Token extraction",
+      "category": "Information Disclosure",
+      "description": "An attacker with access to the phone could extract the authentication token from the application",
+      "target": [
+        "N7 [Mobile App]"
+      ],
+      "mitigations": [],
+      "id": "67c9294a-c0fd-4a59-b202-ef7a27e7a76d"
+    },
+    {
+      "name": "Eavesdropping",
+      "category": "Information Disclosure",
+      "description": "An attacker could eavesdrop the authentication process and steal the token",
+      "target": [
+        "F3 [Remote start]"
+      ],
+      "mitigations": [],
+      "id": "8144ef2f-fb5a-4fda-b390-a2dd6e097cd6"
+    },
+    {
+      "name": "Token eavesdropping",
+      "category": "Information Disclosure",
+      "description": "Very low probability. Attacker must be really close (less than 1m) to eavesdrop a RFID signal",
+      "target": [
+        "F4 [Token]"
+      ],
+      "mitigations": [],
+      "id": "0e5ce0cb-d0c1-4fb3-a40f-e97fdbdcc8ef"
+    },
+    {
+      "name": "Eavesdropping",
+      "category": "Information Disclosure",
+      "description": "An attacker could eavesdrop the authentication process and steal the token",
+      "target": [
+        "F13 [Remote start]"
+      ],
+      "mitigations": [],
+      "id": "8144ef2f-fb5a-4fda-b390-a2dd6e097cd6"
+    },
+    {
+      "name": "Eavesdropping",
+      "category": "Information Disclosure",
+      "description": "An attacker could eavesdrop the authentication process and steal the token",
+      "target": [
+        "F14 [Remote start]"
+      ],
+      "mitigations": [],
+      "id": "8144ef2f-fb5a-4fda-b390-a2dd6e097cd6"
+    },
+    {
+      "name": "Eavesdropping",
+      "category": "Information Disclosure",
+      "description": "An attacker could eavesdrop the authentication process and steal the token",
+      "target": [
+        "F15 [Remote start]"
+      ],
+      "mitigations": [],
+      "id": "8144ef2f-fb5a-4fda-b390-a2dd6e097cd6"
+    },
+    {
+      "name": "Eavesdropping",
+      "category": "Information Disclosure",
+      "description": "An attacker could eavesdrop the authentication process and steal the token",
+      "target": [
+        "F16 [Remote start]"
+      ],
+      "mitigations": [],
+      "id": "8144ef2f-fb5a-4fda-b390-a2dd6e097cd6"
+    }
+  ],
+  "Denial of Service": [
+    {
+      "name": "RFID module physical DoS",
+      "category": "Denial of Service",
+      "description": "An attacker could break the RFID module (e.g., using a mini EMP to destroy the circuit) to stop the charger's activity (at least partially)",
+      "target": [
+        "N9 [RFID]"
+      ],
+      "mitigations": [],
+      "id": "8d7c2dd6-f371-4d12-b805-99a26f5ce331"
+    },
+    {
+      "name": "DoS",
+      "category": "Denial of Service",
+      "description": "An attacker floods the remote-start endpoint with a high volume of requests, saturating it so legitimate users cannot start a charging session remotely.",
+      "target": [
+        "F3 [Remote start]"
+      ],
+      "mitigations": [],
+      "id": "0db11a5d-16a3-4186-8597-ed7fe60cc190"
+    },
+    {
+      "name": "DoS",
+      "category": "Denial of Service",
+      "description": "An attacker sends malformed remote-start requests that crash or hang the request handler, causing a denial of the remote-start service.",
+      "target": [
+        "F13 [Remote start]"
+      ],
+      "mitigations": [],
+      "id": "f4d1011d-a29e-44ab-9620-17e2a02f5895"
+    },
+    {
+      "name": "DoS",
+      "category": "Denial of Service",
+      "description": "An attacker jams or saturates the network link carrying the remote-start command, preventing the request from reaching the EVSE and denying the remote charging service.",
+      "target": [
+        "F14 [Remote start]"
+      ],
+      "mitigations": [],
+      "id": "55c87c53-3c9f-48e1-964f-f067a7efee9f"
+    },
+    {
+      "name": "DoS",
+      "category": "Denial of Service",
+      "description": "An attacker replays or repeatedly triggers remote-start messages to exhaust session and connection resources on the backend, making the remote-start function unavailable to legitimate users.",
+      "target": [
+        "F15 [Remote start]"
+      ],
+      "mitigations": [],
+      "id": "ea15e110-08a7-4e55-9af0-4c8c6c523b7a"
+    },
+    {
+      "name": "DoS",
+      "category": "Denial of Service",
+      "description": "An attacker exhausts backend resources (CPU, connection pool, message queue) tied to remote-start processing, degrading or blocking the remote-start capability.",
+      "target": [
+        "F16 [Remote start]"
+      ],
+      "mitigations": [],
+      "id": "85f68425-004d-4a07-b67b-d9a642869f6e"
+    }
+  ]
+}

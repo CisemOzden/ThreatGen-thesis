@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+
+# IDE
+.vscode/
+.idea/
+
+# macOS
+.DS_Store
+
+# Generated outputs
+output/
+outputss/
+logs/
+
+# Python tooling
+.pytest_cache/
+.mypy_cache/
+
+.deepeval/
+
+# Secrets / credentials
+*.pem
+*.key

@@ -1,0 +1,430 @@
+{
+  "Denial of Service": [
+    {
+      "name": "Flooding",
+      "category": "Denial of Service",
+      "description": "An attacker floods the OCPP server with messages or connections, exhausting its capacity and preventing legitimate stations from communicating.",
+      "target": [
+        "N2 [OCPP Server]"
+      ],
+      "mitigations": [],
+      "id": "c2d85bb0-23f6-4488-b9e7-8779192506a4"
+    },
+    {
+      "name": "Flooding",
+      "category": "Denial of Service",
+      "description": "An attacker floods the optimization process with excessive requests or data, exhausting its resources and disrupting the utility-constrained optimization service.",
+      "target": [
+        "N7 [Process]"
+      ],
+      "mitigations": [
+        {
+          "name": "",
+          "description": "Provide remediation for this threat or a reason if status is N/A",
+          "type": ""
+        }
+      ],
+      "id": "46ec2e21-2d94-412d-b8fb-5867e404821b"
+    },
+    {
+      "name": "Flooding",
+      "category": "Denial of Service",
+      "description": "An attacker floods the API server with a high volume of requests, saturating it so legitimate clients cannot reach the service.",
+      "target": [
+        "N9 [API server]"
+      ],
+      "mitigations": [],
+      "id": "0acc950f-af10-484a-8a96-15794fc2d1c1"
+    },
+    {
+      "name": "Clearing unavailability",
+      "category": "Denial of Service",
+      "description": "A denial of service during the auction or activation window blocks procurement for every operator connected to the platform at the same time, making the market operator a single point of failure of the flexibility chain.",
+      "target": [
+        "N14 [Market Platform]"
+      ],
+      "mitigations": [],
+      "id": "d5a8c605-efb8-43d8-a9dd-2a33c30a11a3"
+    },
+    {
+      "name": "Activation order suppression",
+      "category": "Denial of Service",
+      "description": "Dropping or delaying the activation order past its notice time prevents the awarded provider from delivering, exposing it to non-delivery penalties and leaving the congestion or the imbalance unresolved.",
+      "target": [
+        "F11 [Activation signal (congestion mgmt)]"
+      ],
+      "mitigations": [],
+      "id": "f68f1309-ef5b-4fe3-b619-008ec78f8f2d"
+    }
+  ],
+  "Elevation of Privilege": [
+    {
+      "name": "Lateral movement",
+      "category": "Elevation of Privilege",
+      "description": "An attacker could exploit a vulnerability to take control of the whole server and access other processes",
+      "target": [
+        "N2 [OCPP Server]"
+      ],
+      "mitigations": [],
+      "id": "ebba1502-5fca-41de-aa36-75d54e6599ad"
+    },
+    {
+      "name": "Insider threat",
+      "category": "Elevation of Privilege",
+      "description": "An insider threat could manipulate critical data directly",
+      "target": [
+        "N7 [Process]"
+      ],
+      "mitigations": [],
+      "id": "d57b8de5-8c25-4135-a15d-fc8306d0e45e"
+    },
+    {
+      "name": "Insider threat",
+      "category": "Elevation of Privilege",
+      "description": "An insider threat could manipulate critical data or physical assets directly",
+      "target": [
+        "N11 [TSO]"
+      ],
+      "mitigations": [],
+      "id": "60f5e05b-bf8b-4444-9952-8433e45f9a35"
+    }
+  ],
+  "Spoofing": [
+    {
+      "name": "CPMS impersonation",
+      "category": "Spoofing",
+      "description": "An attacker could impersonate a CPMS to feed fake data to the aggregator",
+      "target": [
+        "N3 [Merge data]"
+      ],
+      "mitigations": [],
+      "id": "792fad22-3288-4fba-a32d-7867544e3962"
+    },
+    {
+      "name": "CPMS impersonation",
+      "category": "Spoofing",
+      "description": "An attacker could impersonate a CPMS to feed fake data to the aggregator",
+      "target": [
+        "N13 [Merge data]"
+      ],
+      "mitigations": [],
+      "id": "792fad22-3288-4fba-a32d-7867544e3962"
+    },
+    {
+      "name": "Market participant impersonation",
+      "category": "Spoofing",
+      "description": "An attacker could impersonate a BSP/aggregator or a system operator on the platform and submit bids or flexibility needs on their behalf, distorting the clearing and committing resources that will not deliver.",
+      "target": [
+        "N14 [Market Platform]"
+      ],
+      "mitigations": [],
+      "id": "0848ffb1-2906-49d1-b578-70f19e467750"
+    },
+    {
+      "name": "Forged activation order",
+      "category": "Spoofing",
+      "description": "Activation orders are structured but low-assurance messages (in MiNDFlex sent by e-mail with 45 minutes of notice). An attacker could forge one and drive the aggregated fleet upward or downward, creating the imbalance instead of solving it.",
+      "target": [
+        "F11 [Activation signal (congestion mgmt)]"
+      ],
+      "mitigations": [],
+      "id": "7b6143bf-f178-476a-ba19-562566799e2f"
+    }
+  ],
+  "Tampering": [
+    {
+      "name": "Optimization bias",
+      "category": "Tampering",
+      "description": "An insider could introduce a bias in the optimization algorithm/model",
+      "target": [
+        "N3 [Merge data]"
+      ],
+      "mitigations": [],
+      "id": "f8ca0586-3a36-4481-98d1-649ed15298c1"
+    },
+    {
+      "name": "Insider threat",
+      "category": "Tampering",
+      "description": "An insider threat could manipulate critical data or physical assets directly",
+      "target": [
+        "N3 [Merge data]"
+      ],
+      "mitigations": [],
+      "id": "752ac290-52cb-4678-9969-a57f0c5c34a1"
+    },
+    {
+      "name": "Insider threat",
+      "category": "Tampering",
+      "description": "An insider threat could manipulate critical data directly",
+      "target": [
+        "N6 [Process]"
+      ],
+      "mitigations": [],
+      "id": "cfab424c-efa9-4809-a527-a16c3027e25a"
+    },
+    {
+      "name": "Forecast poisoning",
+      "category": "Tampering",
+      "description": "An attacker could inject false data into the forecasting models (AI/ML), causing the BRP to purchase the wrong amount of energy and incur guaranteed imbalance costs.",
+      "target": [
+        "N6 [Process]"
+      ],
+      "mitigations": [],
+      "id": "88f8b3db-fea2-4e81-9f34-13950d889b3f"
+    },
+    {
+      "name": "Optimization bias",
+      "category": "Tampering",
+      "description": "An insider could introduce a bias in the optimization algorithm/model",
+      "target": [
+        "N13 [Merge data]"
+      ],
+      "mitigations": [],
+      "id": "f8ca0586-3a36-4481-98d1-649ed15298c1"
+    },
+    {
+      "name": "Insider threat",
+      "category": "Tampering",
+      "description": "An insider threat could manipulate critical data or physical assets directly",
+      "target": [
+        "N13 [Merge data]"
+      ],
+      "mitigations": [],
+      "id": "752ac290-52cb-4678-9969-a57f0c5c34a1"
+    },
+    {
+      "name": "Clearing manipulation",
+      "category": "Tampering",
+      "description": "An attacker or an insider of the market operator could tamper with the matching and clearing logic or with the order book, awarding chosen bids or excluding competitors, and procuring flexibility that does not solve the actual grid need.",
+      "target": [
+        "N14 [Market Platform]"
+      ],
+      "mitigations": [],
+      "id": "53e5cb3c-4865-4de4-a86e-571c54371155"
+    },
+    {
+      "name": "Pricing tampering",
+      "category": "Tampering",
+      "description": "An attacker could tamper with the pricing sent to the EMS",
+      "target": [
+        "F9 [Prices]"
+      ],
+      "mitigations": [],
+      "id": "445dfa3b-644b-477e-8530-8f48a67bc0a1"
+    },
+    {
+      "name": "Pricing tampering",
+      "category": "Tampering",
+      "description": "An attacker could manipulate pricing to cause financial loss to specific parties",
+      "target": [
+        "F10 [Deal/Prices]"
+      ],
+      "mitigations": [],
+      "id": "7c29d4ef-70ae-4c0d-bd25-898feb2c88fc"
+    },
+    {
+      "name": "Availabilities Tampering",
+      "category": "Tampering",
+      "description": "False data injection on the TSO knowledge of the grid availabilities.\nDSO and TSO might be the same entity, so this communication would be internal, hence less exposed.",
+      "target": [
+        "F12 [Max Availabilities]"
+      ],
+      "mitigations": [],
+      "id": "c88427fb-5595-4138-9507-c90236d5a43c"
+    },
+    {
+      "name": "Metrics tampering",
+      "category": "Tampering",
+      "description": "An attacker could tamper with the frequency metrics sent by the TSO",
+      "target": [
+        "F13 [Activation signal (FCR/aFRR/mFRR/volt. regulation/load shedding)]"
+      ],
+      "mitigations": [],
+      "id": "8b89d4a1-58ce-4654-b276-eaec3d1d46c0"
+    },
+    {
+      "name": "Latency Injection",
+      "category": "Tampering",
+      "description": "Injecting a latency in this communication could delay the real-time adjustments, resulting in a negative impact on the grid",
+      "target": [
+        "F13 [Activation signal (FCR/aFRR/mFRR/volt. regulation/load shedding)]"
+      ],
+      "mitigations": [],
+      "id": "0146297e-8d7d-4b6b-8793-42c134e223e2"
+    },
+    {
+      "name": "Bid tampering",
+      "category": "Tampering",
+      "description": "An attacker could alter price or volume of the offers in transit to the market platform, causing the aggregator to be awarded volumes it cannot deliver or to be excluded from the clearing.",
+      "target": [
+        "F14 [Bids/offers Market results]"
+      ],
+      "mitigations": [],
+      "id": "dfdba459-1cc9-475f-b69a-6bbf10210d69"
+    },
+    {
+      "name": "Communication tampering",
+      "category": "Tampering",
+      "description": "An attacker could tamper with the communication to feed fake data to the BSP/aggregator",
+      "target": [
+        "F15 [Add charger]"
+      ],
+      "mitigations": [],
+      "id": "5aaab481-ed05-4928-a1ba-282a6b94f5ea"
+    },
+    {
+      "name": "Communication Tampering",
+      "category": "Tampering",
+      "description": "An attacker could tamper with the communication to feed fake data to the BSP/aggregator",
+      "target": [
+        "F16 [Aggregated Data]"
+      ],
+      "mitigations": [],
+      "id": "9d30441c-abe5-450e-90ed-752dd640772f"
+    },
+    {
+      "name": "Communication tampering",
+      "category": "Tampering",
+      "description": "An attacker could tamper with the communication to feed fake data to the BSP/aggregator",
+      "target": [
+        "F17 [Add charger]"
+      ],
+      "mitigations": [],
+      "id": "5aaab481-ed05-4928-a1ba-282a6b94f5ea"
+    },
+    {
+      "name": "Flexibility need tampering",
+      "category": "Tampering",
+      "description": "An attacker could tamper with location, volume or delivery window of the need published by the DSO, so that the auction procures flexibility on the wrong feeder or no flexibility at all while the congestion persists.",
+      "target": [
+        "F18 [Needs/ Market results]"
+      ],
+      "mitigations": [],
+      "id": "b4c74276-3936-446e-a6b3-9a1b469cedce"
+    },
+    {
+      "name": "Cascade manipulation",
+      "category": "Tampering",
+      "description": "An attacker could tamper with the offers forwarded from the DSO local market to the TSO mFRR market, re-selling volumes already awarded to the DSO or injecting phantom liquidity into the balancing market.",
+      "target": [
+        "F19 [Needs/ Market results]"
+      ],
+      "mitigations": [],
+      "id": "004f1fa6-4d5b-4fd8-8578-702dd9a329ff"
+    }
+  ],
+  "Information Disclosure": [
+    {
+      "name": "Grid info leakage",
+      "category": "Information Disclosure",
+      "description": "An attacker could exploit a vulnerability in the application to leak grid informations",
+      "target": [
+        "N3 [Merge data]"
+      ],
+      "mitigations": [],
+      "id": "82cec201-98cd-43ff-97e9-13ca98a09345"
+    },
+    {
+      "name": "Model/algorithm inversion",
+      "category": "Information Disclosure",
+      "description": "An attacker could query the model to reconstruct part of the training dataset, revealing users consumption patterns",
+      "target": [
+        "N3 [Merge data]"
+      ],
+      "mitigations": [],
+      "id": "8c2c5a75-619c-4185-9c54-2f60607b71d5"
+    },
+    {
+      "name": "Chargers info leak",
+      "category": "Information Disclosure",
+      "description": "An attacker could exploit app vulnerabilities to view the charging data and fleet status of users on the same platform.",
+      "target": [
+        "N8 [Manager]"
+      ],
+      "mitigations": [],
+      "id": "19cd5deb-5578-4202-8ebd-10a886086609"
+    },
+    {
+      "name": "Prices snooping",
+      "category": "Information Disclosure",
+      "description": "An insider could snoop pricing before publication to take advantage of the energy market",
+      "target": [
+        "N11 [TSO]"
+      ],
+      "mitigations": [],
+      "id": "b362706a-bdc5-46f3-a454-009214050f1f"
+    },
+    {
+      "name": "Grid info leakage",
+      "category": "Information Disclosure",
+      "description": "An attacker could exploit a vulnerability in the application to leak grid informations",
+      "target": [
+        "N13 [Merge data]"
+      ],
+      "mitigations": [],
+      "id": "82cec201-98cd-43ff-97e9-13ca98a09345"
+    },
+    {
+      "name": "Model/algorithm inversion",
+      "category": "Information Disclosure",
+      "description": "An attacker could query the model to reconstruct part of the training dataset, revealing users consumption patterns",
+      "target": [
+        "N13 [Merge data]"
+      ],
+      "mitigations": [],
+      "id": "8c2c5a75-619c-4185-9c54-2f60607b71d5"
+    },
+    {
+      "name": "Cross-operator information aggregation",
+      "category": "Information Disclosure",
+      "description": "The platform concentrates the flexibility needs of several DSOs/TSOs. Leakage of the order book or of the published needs exposes congestion points and weak spots of multiple grids at once, and pre-gate-closure access gives an unfair market advantage.",
+      "target": [
+        "N14 [Market Platform]"
+      ],
+      "mitigations": [],
+      "id": "b5f53ede-eec6-4ed0-a74b-3eee8f939cf6"
+    },
+    {
+      "name": "Bid snooping",
+      "category": "Information Disclosure",
+      "description": "An attacker eavesdropping on the offers before gate closure learns the aggregator's position and can underbid it on the same auction.",
+      "target": [
+        "F14 [Bids/offers Market results]"
+      ],
+      "mitigations": [],
+      "id": "6c93e22a-687a-415b-9e73-7ded0942225d"
+    }
+  ],
+  "Repudiation": [
+    {
+      "name": "Transaction denial",
+      "category": "Repudiation",
+      "description": "An attacker could deny having received a DR signal or price update",
+      "target": [
+        "N3 [Merge data]"
+      ],
+      "mitigations": [],
+      "id": "9a70572b-db91-41e8-b741-f2335f182ae2"
+    },
+    {
+      "name": "Transaction denial",
+      "category": "Repudiation",
+      "description": "An attacker could deny having received a DR signal or price update",
+      "target": [
+        "N13 [Merge data]"
+      ],
+      "mitigations": [],
+      "id": "9a70572b-db91-41e8-b741-f2335f182ae2"
+    },
+    {
+      "name": "Bid/award repudiation",
+      "category": "Repudiation",
+      "description": "Without non-repudiable logging of submissions and awards, a participant could deny having submitted a bid or having received an award, blocking settlement and the verification of the service delivered.",
+      "target": [
+        "N14 [Market Platform]"
+      ],
+      "mitigations": [],
+      "id": "ecbc9478-a924-4516-ac74-289f66c4c398"
+    }
+  ]
+}

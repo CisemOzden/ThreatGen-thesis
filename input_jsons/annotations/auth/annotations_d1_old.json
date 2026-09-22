@@ -1,0 +1,130 @@
+{
+  "nodes": {
+    "N1": {
+      "role": "OCPP Client is a software component that communicates with the backend to manage charging sessions effectively.",
+      "interaction_mode": "active",
+      "confidence": "known"
+    },
+    "N2": {
+      "role": "Server ISO15118 is a backend component responsible for handling the ISO15118 protocol for electric vehicle communication.",
+      "interaction_mode": "active",
+      "confidence": "known"
+    },
+    "N3": {
+      "role": "Client ISO15118 is a software component in an electric vehicle that communicates using the ISO15118 protocol to facilitate charging.",
+      "interaction_mode": "active",
+      "confidence": "known"
+    },
+    "N4": {
+      "role": "OCPP Server is a backend service that handles Open Charge Point Protocol (OCPP) requests and manages communication with charging stations.",
+      "interaction_mode": "active",
+      "confidence": "known"
+    },
+    "N5": {
+      "role": "API is an interface that allows different software systems to communicate and interact with each other.",
+      "interaction_mode": "active",
+      "confidence": "known"
+    },
+    "N6": {
+      "role": "User represents a person interacting with the electric vehicle charging system, providing inputs and receiving information.",
+      "interaction_mode": "active",
+      "confidence": "known"
+    },
+    "N7": {
+      "role": "Mobile App is a software application on a mobile device used by users to manage electric vehicle charging sessions.",
+      "interaction_mode": "active",
+      "confidence": "known"
+    },
+    "N8": {
+      "role": "API is an interface that allows different software systems to interact and request information, specifically related to the EMP context.",
+      "interaction_mode": "active",
+      "confidence": "known"
+    },
+    "N9": {
+      "role": "RFID is a technology that uses radio waves to read information stored on tags, associated with a charging station.",
+      "interaction_mode": "active",
+      "confidence": "known"
+    },
+    "N10": {
+      "role": "Manager is a component responsible for overseeing and managing the operations of the charging station environment.",
+      "interaction_mode": "active",
+      "confidence": "known"
+    },
+    "N11": {
+      "role": "QR code is a visual representation of data that can be scanned to retrieve information about charging sessions or access systems.",
+      "interaction_mode": "passive",
+      "confidence": "known"
+    },
+    "N12": {
+      "role": "API is an interface that facilitates interactions between the Hub and other connected systems or services.",
+      "interaction_mode": "active",
+      "confidence": "known"
+    }
+  },
+  "flows": {
+    "F1": {
+      "flow_kind": "data_transfer",
+      "description": "Data is transferred between the Server ISO15118 (N2) and the Client ISO15118 (N3) as part of the control loop in the charging communication."
+    },
+    "F2": {
+      "flow_kind": "data_transfer",
+      "description": "Data is exchanged internally between the OCPP Server (N4) and the API (N5) within the same system boundaries."
+    },
+    "F3": {
+      "flow_kind": "action",
+      "description": "The Mobile App (N7) sends a command to the API (N5) to initiate a remote start of a charging session."
+    },
+    "F4": {
+      "flow_kind": "data_transfer",
+      "description": "The User (N6) provides a token to the RFID (N9) for authentication as part of the charging process."
+    },
+    "F5": {
+      "flow_kind": "data_transfer",
+      "description": "Data is transferred internally between the Mobile App (N7) and the User (N6), with no crossing of boundaries."
+    },
+    "F6": {
+      "flow_kind": "data_transfer",
+      "description": "The Manager (N10) communicates with the Server ISO15118 (N2) for internal processing without crossing boundaries."
+    },
+    "F7": {
+      "flow_kind": "data_transfer",
+      "description": "Data is shared internally between the RFID (N9) and the Manager (N10), staying within the same boundaries."
+    },
+    "F8": {
+      "flow_kind": "data_transfer",
+      "description": "The Manager (N10) sends data to the OCPP Client (N1) for further processing within the same internal boundaries."
+    },
+    "F9": {
+      "flow_kind": "action",
+      "description": "The Mobile App (N7) scans the QR code (N11) to retrieve information for charging sessions."
+    },
+    "F10": {
+      "flow_kind": "data_transfer",
+      "description": "User ID data is transferred from the API (N5) to the API (N12) for handling in the Hub context."
+    },
+    "F11": {
+      "flow_kind": "data_transfer",
+      "description": "User ID data is sent from the API (N12) to another API (N8) for use within the EMP system."
+    },
+    "F12": {
+      "flow_kind": "action",
+      "description": "The OCPP Client (N1) sends an authentication request to the OCPP Server (N4) as part of the charging process."
+    },
+    "F13": {
+      "flow_kind": "action",
+      "description": "The Mobile App (N7) sends a remote start command to the API (N8) to initiate the process."
+    },
+    "F14": {
+      "flow_kind": "data_transfer",
+      "description": "Data is transferred between the API (N8) and the API (N12) regarding the remote start without crossing into other boundaries."
+    },
+    "F15": {
+      "flow_kind": "data_transfer",
+      "description": "Remote start data is sent from the API (N8) to the API (N5) for further processing within the CPO system."
+    },
+    "F16": {
+      "flow_kind": "data_transfer",
+      "description": "Data related to remote start is transferred from the API (N12) to the API (N5), remaining within the same constraints."
+    }
+  }
+}

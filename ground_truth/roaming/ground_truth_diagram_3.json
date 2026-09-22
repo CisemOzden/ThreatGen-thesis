@@ -1,0 +1,210 @@
+{
+  "Tampering": [
+    {
+      "name": "Payload injection",
+      "category": "Tampering",
+      "description": "An attacker could inject a payload in the application to tamper with the behavior or inject some data",
+      "target": [
+        "N5 [API]"
+      ],
+      "mitigations": [],
+      "id": "3ac5b60d-41ac-4a17-8573-c517034079e9"
+    },
+    {
+      "name": "Charging profile tampernig",
+      "category": "Tampering",
+      "description": "An insider could set malicious charging profiles",
+      "target": [
+        "N5 [API]"
+      ],
+      "mitigations": [],
+      "id": "77f552ee-e524-440b-8dad-9dc554d9232d"
+    },
+    {
+      "name": "Traffic redirection",
+      "category": "Tampering",
+      "description": "An insider could modify the routing to insert a rogue EMP",
+      "target": [
+        "N8 [Broker]"
+      ],
+      "mitigations": [],
+      "id": "6ae4f62d-a63a-4274-8275-b356347ccd45"
+    },
+    {
+      "name": "Charging profile tampering",
+      "category": "Tampering",
+      "description": "An insider could set malicious charging profiles",
+      "target": [
+        "N8 [Broker]"
+      ],
+      "mitigations": [],
+      "id": "036ea574-1b19-4755-ae03-1b6bcd471611"
+    },
+    {
+      "name": "Charging profile tampering",
+      "category": "Tampering",
+      "description": "An insider could set malicious charging profiles",
+      "target": [
+        "N9 [API]"
+      ],
+      "mitigations": [],
+      "id": "0c859bf7-edec-4c93-b0fe-0e3ac32d9f23"
+    },
+    {
+      "name": "Chargers data poisoning",
+      "category": "Tampering",
+      "description": "An attacker could push \"Ghost Chargers\" to the national database, degrading navigation.",
+      "target": [
+        "N12 [API]"
+      ],
+      "mitigations": [],
+      "id": "d265b15a-89f1-46ba-a21d-2db63771b544"
+    },
+    {
+      "name": "Commands tampering",
+      "category": "Tampering",
+      "description": "An attacker could use a MitM attack to tamper with the commands",
+      "target": [
+        "F5 [Deal/CP]"
+      ],
+      "mitigations": [],
+      "id": "6d823bb2-c7ca-44b0-ab54-3224d166681f"
+    },
+    {
+      "name": "Command tampering",
+      "category": "Tampering",
+      "description": "An attacker could use a MitM attack to tamper with the commands",
+      "target": [
+        "F7 [Deal/CP]"
+      ],
+      "mitigations": [],
+      "id": "5d8aa0f9-d6cb-4f35-bc69-56544b23236f"
+    },
+    {
+      "name": "NAP database poisoning",
+      "category": "Tampering",
+      "description": "An attacker could use a MitM attack to poison the NAP database",
+      "target": [
+        "F11 [Prices]"
+      ],
+      "mitigations": [],
+      "id": "f0885f6a-c39a-4685-bffd-1b525f74a4e0"
+    }
+  ],
+  "Repudiation": [
+    {
+      "name": "Session closing repudiation",
+      "category": "Repudiation",
+      "description": "A CPO could deny having received a STOP_SESSION signal to keep the transaction running",
+      "target": [
+        "N5 [API]"
+      ],
+      "mitigations": [],
+      "id": "745c3536-9c7c-420e-861f-7546a774f39b"
+    }
+  ],
+  "Information Disclosure": [
+    {
+      "name": "Sessions data disclosure",
+      "category": "Information Disclosure",
+      "description": "An attacker could exploit a vulnerability to extract other users' charging data",
+      "target": [
+        "N5 [API]"
+      ],
+      "mitigations": [],
+      "id": "61fc3df5-f0ba-4f2c-90a0-ffab35c3b554"
+    },
+    {
+      "name": "Verbose error disclosure",
+      "category": "Information Disclosure",
+      "description": "The roaming API returns overly verbose error responses or stack traces that reveal internal implementation details, tokens, or endpoint structure, giving an attacker information to further target the roaming interface.",
+      "target": [
+        "N5 [API]"
+      ],
+      "mitigations": [
+        {
+          "name": "",
+          "description": "Provide remediation for this threat or a reason if status is N/A",
+          "type": ""
+        }
+      ],
+      "id": "5f902cad-4016-46cf-809f-75e00b8dbc01"
+    },
+    {
+      "name": "Sessions data disclosure",
+      "category": "Information Disclosure",
+      "description": "An attacker could exploit a vulnerability to extract other users' charging data",
+      "target": [
+        "N8 [Broker]"
+      ],
+      "mitigations": [],
+      "id": "58b7233d-6483-4204-ae0c-40edd6c4495e"
+    },
+    {
+      "name": "Business intel leak",
+      "category": "Information Disclosure",
+      "description": "An SPSC could analyze update patterns to infer a CPO's operational health",
+      "target": [
+        "N12 [API]"
+      ],
+      "mitigations": [],
+      "id": "6d88b5c8-03b1-496e-acf3-f9fd5a5539b0"
+    }
+  ],
+  "Elevation of Privilege": [
+    {
+      "name": "Lateral movement",
+      "category": "Elevation of Privilege",
+      "description": "After gaining an initial foothold on the API, an attacker abuses its network position and trust relationships to pivot into adjacent backend services (databases, OCPP server, internal APIs), escalating access beyond the compromised component.",
+      "target": [
+        "N5 [API]"
+      ],
+      "mitigations": [],
+      "id": "8060e6e4-5033-4a31-aa15-65609ac8039e"
+    },
+    {
+      "name": "Free charging",
+      "category": "Elevation of Privilege",
+      "description": "An attacker could exploit vulnerabilities to modify the server's behavior and whitelist their charges",
+      "target": [
+        "N9 [API]"
+      ],
+      "mitigations": [],
+      "id": "ae2c6399-d369-4a3f-9b3f-100aea845836"
+    }
+  ],
+  "Spoofing": [
+    {
+      "name": "EMP impersonation",
+      "category": "Spoofing",
+      "description": "An attacker could use a stolen key to impersonate an EMP",
+      "target": [
+        "N8 [Broker]"
+      ],
+      "mitigations": [],
+      "id": "b71835b4-9a97-499b-bf95-8d341f4a9ad5"
+    },
+    {
+      "name": "CPO/Hub spoofing",
+      "category": "Spoofing",
+      "description": "An attacker could spoof a CPO/hub identity to send a fake invoice",
+      "target": [
+        "N9 [API]"
+      ],
+      "mitigations": [],
+      "id": "e72486b1-2457-461b-b34f-27886ad768f9"
+    }
+  ],
+  "Denial of Service": [
+    {
+      "name": "Flooding",
+      "category": "Denial of Service",
+      "description": "An attacker floods the roaming broker/hub with requests or connections, exhausting its resources so roaming sessions between CPOs and EMPs can no longer be brokered.",
+      "target": [
+        "N8 [Broker]"
+      ],
+      "mitigations": [],
+      "id": "400050e4-ed89-4520-9eb1-2fa7233584c8"
+    }
+  ]
+}
