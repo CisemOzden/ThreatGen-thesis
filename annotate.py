@@ -1,15 +1,9 @@
-from collections import defaultdict
 import json
-import os
 from typing import Dict
-import ollama
 from openai import OpenAI
 
 from call_tracker import CallTracker, call_llm
-from llm.llmConfig import get_huggingface_response
 from parser import ThreatDragonParser
-from google import genai
-from google.genai import types
 
 NODE_ANNOTATION_PROMPT = """
 You are a cybersecurity and systems architecture expert. You will be given a full system

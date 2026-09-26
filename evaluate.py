@@ -9,6 +9,8 @@ import os
 import glob
 import re
 from collections import defaultdict
+
+from call_tracker import CallTracker
  
 
 client = OpenAI()
@@ -21,13 +23,6 @@ DEFAULT_ANCHOR_FIELD = "target"
 
 def _anchor_field_for(category: str) -> str:
     return _ANCHOR_FIELD_BY_CATEGORY.get(category, DEFAULT_ANCHOR_FIELD)
-
-# def _anchor_set(threat: Dict[str, Any], category: str) -> set:
-#     field = _anchor_field_for(category)
-#     values = threat.get(field) or threat.get("target") or []
-#     if isinstance(values, str):
-#         values = [values]
-#     return set(values)
 
 def _anchor_ids(threat: Dict[str, Any], category: str) -> set:
     field = _anchor_field_for(category)
@@ -138,7 +133,7 @@ Respond ONLY with a JSON array, no other text, with exactly {len(pairs)} entries
     response = client.chat.completions.create(
         model=model,
         messages=[{"role": "user", "content": prompt}],
-        temperature=0,   # restored -- see note above
+        #temperature=0,   # restored -- see note above
     )
     duration_s = time.perf_counter() - start
     raw = response.choices[0].message.content.strip().replace("```json", "").replace("```", "").strip()
@@ -222,7 +217,7 @@ as above:
     response = client.chat.completions.create(
         model=model,
         messages=[{"role": "user", "content": prompt}],
-        temperature=1,
+        #temperature=1,
     )
     duration_s = time.perf_counter() - start
     raw = response.choices[0].message.content.strip()
@@ -572,7 +567,6 @@ def main():
         threshold=args.threshold,
         judge_model=args.judge_model,
     )
-
 
 if __name__ == "__main__":
     main()

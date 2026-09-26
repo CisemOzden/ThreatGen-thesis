@@ -33,7 +33,7 @@ import argparse
 import json
 import os
 from lxml import etree
-from typing import List, Dict, Optional
+from typing import List, Dict
 
 
 def local_tag(elem) -> str:
@@ -237,24 +237,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-
-
-# ---------------------------------------------------------------------------
-# FILTERING NOTES
-# ---------------------------------------------------------------------------
-# - CAPEC has ~600 attack patterns; after filtering to ones with both a
-#   description and at least one Consequence/Scope tag, expect roughly
-#   300-450 usable entries. That's small enough that BM25 over the full set
-#   is fast with no further pruning needed.
-# - CWE has 900+ weaknesses; filtering to "has at least one non-empty
-#   mitigation" typically cuts this to a few hundred as well. If your
-#   corpus/cwe.json ends up in the thousands, consider also requiring a
-#   non-empty consequences list (mirroring the CAPEC filter) to shrink it
-#   further -- most of CWE's more abstract/high-level entries (Pillars,
-#   Classes) don't have concrete mitigations anyway and will already be
-#   dropped by the mitigation-text filter.
-# - Both parsers use `status` to drop Deprecated/Obsolete entries, since
-#   including them just adds retrieval noise for no benefit.
-# - If you want CAPEC "Related_Weaknesses" (CWE IDs) captured too, for a
-#   tighter CAPEC<->CWE cross-link at validation time, that's a small
-#   addition to parse_capec() -- ask if you want it added.

@@ -7,97 +7,111 @@ This module contains shared functionality used across the threat modeling module
 import json
 import re
 from typing import List, Dict, Any, Optional
-from urllib import response
-
 from call_tracker import CallTracker
 from llm import llmConfig
-from llm.prompts.stride.all_prompts_1 import TAMPERING_ANALYST_PROMPT
-from llm.prompts.stride.common import CONSOLIDATOR_SYSTEM_PROMPT
-from llm.prompts.stride.tampering_expert import TAMPERING_CORRECTOR_SYSTEM_PROMPT
 
-SPOOFING_SCHEMA = {
-    "type": "ARRAY",
-    "items": {
-        "type": "OBJECT",
-        "properties": {
-            "name": {"type": "STRING"},
-            "category": {"type": "STRING"},
-            "spoofedIdentity": {"type": "STRING"},
-            "deceivedComponent": {"type": "STRING"},
-            "description": {"type": "STRING"},
-            "riskLevel": {
-                "type": "OBJECT",
-                "properties": {
-                    "likelihood": {"type": "STRING"},
-                    "impact": {"type": "STRING"}
-                },
-                "required": ["likelihood", "impact"]
-            },
-            "mitigations": {
-                "type": "ARRAY",
-                "items": {
-                    "type": "OBJECT",
-                    "properties": {
-                        "name": {"type": "STRING"},
-                        "description": {"type": "STRING"},
-                        "type": {"type": "STRING"}
-                    },
-                    "required": ["name", "description", "type"]
-                }
-            }
-        },
-        "required": [
-            "name",
-            "category",
-            "spoofedIdentity",
-            "deceivedComponent",
-            "description",
-            "riskLevel",
-            "mitigations"
-        ]
-    }
-}
 
-THREAT_ANALYSIS_SCHEMA = {
-    "type": "ARRAY",
-    "items": {
-        "type": "OBJECT",
-        "properties": {
-            "name": {"type": "STRING"},
-            "category": {"type": "STRING"},
-            "target": {"type": "STRING"},
-            "description": {"type": "STRING"},
-            "riskLevel": {
-                "type": "OBJECT",
-                "properties": {
-                    "likelihood": {"type": "STRING"},
-                    "impact": {"type": "STRING"}
-                },
-                "required": ["likelihood", "impact"]
-            },
-            "mitigations": {
-                "type": "ARRAY",
-                "items": {
-                    "type": "OBJECT",
-                    "properties": {
-                        "name": {"type": "STRING"},
-                        "description": {"type": "STRING"},
-                        "type": {"type": "STRING"}
-                    },
-                    "required": ["name", "description", "type"]
-                }
-            }
-        },
-        "required": [
-            "name",
-            "category",
-            "target",
-            "description",
-            "riskLevel",
-            "mitigations"
-        ]
-    }
-}
+UNIFIED_FIELDS_SPOOFING = ["name", "category", "spoofedIdentity", "deceivedComponent", "description", "riskLevel", "mitigations", "diagramID"]
+UNIFIED_FIELDS = ["name", "category", "target", "description", "riskLevel", "mitigations", "diagramID"]
+
+def normalize_threat(raw: Dict, new_id: str) -> Dict:
+    """
+    Builds one unified-schema threat dict, preserving field order to match
+    the target format (name, category, target, description, riskLevel,
+    mitigations, id, diagramID), and dropping merge/source-tracking fields.
+    """
+    normalized = {}
+    if raw["category"] == "Spoofing":
+        for field in UNIFIED_FIELDS_SPOOFING:
+            if field in raw:
+                normalized[field] = raw[field]
+            else:
+                # Defensive: if a merged threat is somehow missing a field the
+                # unified schema expects, fail loudly rather than silently
+                # producing a malformed entry.
+                raise ValueError(
+                    f"Threat with original id={raw.get('id', '?')} is missing "
+                    f"required field '{field}' -- cannot normalize."
+                )
+    else:
+        for field in UNIFIED_FIELDS:
+            if field in raw:
+                normalized[field] = raw[field]
+            else:
+                # Defensive: if a merged threat is somehow missing a field the
+                # unified schema expects, fail loudly rather than silently
+                # producing a malformed entry.
+                raise ValueError(
+                    f"Threat with original id={raw.get('id', '?')} is missing "
+                    f"required field '{field}' -- cannot normalize."
+                )
+
+    # id goes after mitigations, before diagramID, to match the target example's
+    # field order ("mitigations" -> "id" -> "diagramID")
+    if (normalized["category"] == "Spoofing"):
+        ordered = {
+            "name": normalized["name"],
+            "category": normalized["category"],
+            "spoofedIdentity": normalized["spoofedIdentity"],
+            "deceivedComponent": normalized["deceivedComponent"],
+            "description": normalized["description"],
+            "riskLevel": normalized["riskLevel"],
+            "mitigations": normalized["mitigations"],
+            "id": new_id,
+            "diagramID": normalized["diagramID"],
+        }
+    else:
+        ordered = {
+            "name": normalized["name"],
+            "category": normalized["category"],
+            "target": normalized["target"],
+            "description": normalized["description"],
+            "riskLevel": normalized["riskLevel"],
+            "mitigations": normalized["mitigations"],
+            "id": new_id,
+            "diagramID": normalized["diagramID"],
+        }
+    return ordered
+
+def normalize_threats(raw_threats: List[Dict]) -> List[Dict]:
+    """
+    Normalize a list of threat dicts to the unified schema, reassigning sequential IDs.
+
+    Args:
+        threats: List of threat dictionaries to normalize.
+    """
+    normalized_threats = []
+    for i, raw in enumerate(raw_threats):
+        new_id = f"threat-{i + 1}"
+        normalized_threats.append(normalize_threat(raw, new_id))
+    return normalized_threats
+
+
+_REF_FIELDS = ["spoofedIdentity", "deceivedComponent"]
+
+def normalize_threat_refs(threats: list, registry: dict) -> list:
+    """Rewrites every node reference field to the canonical 'N# Name' form,
+    regardless of what bracket/prefix noise the LLM wrapped it in."""
+    for t in threats:
+        ref_fields = _REF_FIELDS if t["category"] == "Spoofing" else ["target"]
+        for field in ref_fields:
+            if field not in t:
+                continue
+            fixed = []
+            raw = t[field]
+            match = re.search(r"[NF]\d+", raw)
+            print(f"Normalizing threat {t.get('id')} field '{field}': raw='{raw}', match='{match.group(0) if match else None}'")
+            if not match:
+                fixed.append(raw)  # leave untouched, can't resolve — worth logging
+                continue
+            node_id = match.group(0)
+            name = registry.get(node_id, "UNKNOWN")
+            #print(f" - Resolved {node_id} to '{name}'")
+            fixed.append(f"{node_id} [{name}]")
+            if node_id not in registry:
+                print(f"WARNING: threat {t.get('id')} references unknown node ID {node_id}")
+            t[field] = fixed
+    return threats
 
 def extract_threats_from_response(response: str, default_category: str) -> str:
     try:        
@@ -166,171 +180,7 @@ Identify all potential {threat_category.lower()} threats in this system.
         tracker=tracker,
         diagram_id=diagram_id,
     )
-
-    #print(f"Raw {threat_category} threats response: {response}")
     
     # Use the utility function to extract threats
     return extract_threats_from_response(response, threat_category)
-
-
-# follows 2 analysts -> consolidator pattern for collaborative threat analysis
-def analyze_collaboratively_old(architecture: Dict[str, Any], model: Optional[str] = None, system_prompt_1: str = None, system_prompt_2: str = None, threat_category: str = None, output_file_1: str = None, output_file_2: str = None) -> List[Dict[str, Any]]:
-    """
-    Analyze the system architecture for tampering threats using a collaborative approach.
-    
-    Args:
-        architecture: Dictionary containing the system architecture
-        model: Optional model name to use for the LLM
-        system_prompt_1: The system prompt for the first analyst
-        system_prompt_2: The system prompt for the second analyst
-        threat_category: The category of threats to identify
-        output_file_1: The file path to save the first analyst's findings
-        output_file_2: The file path to save the second analyst's findings
-    """
-    
-    prompt = f"""
-            System Architecture:
-            {architecture}
-
-            Identify all potential {threat_category.lower()} threats in this system.
-            """
-    
-    threatList1 = []
-    response1 = llmConfig.get_llm_response(
-        prompt=prompt,
-        system_message=system_prompt_1,
-        temperature=0.3,  # Slightly higher temperature for more variety in threats
-        model=model
-    )
-    threatList1.extend(extract_threats_from_response(response1, threat_category))
-
-    # with open("output/t_text_llm1_temp0.3_gptmini_fixed_input.json", "w") as f:
-    with open(output_file_1, "w") as f:
-        json.dump(threatList1, f, indent=2)
-
-
-    threatList2 = []
-    response2 = llmConfig.get_llm_response(
-        prompt=prompt,
-        system_message=system_prompt_2,
-        temperature=0.3,  # Slightly higher temperature for more variety in threats
-        model=model
-    )
-
-    threatList2.extend(extract_threats_from_response(response2, threat_category))
-    #with open("output/t_text_llm2_temp0.3_gptmini_fixed_input.json", "w") as f:
-    with open(output_file_2, "w") as f:
-        json.dump(threatList2, f, indent=2)
-
-    # Prepare the raw findings for the Consolidator
-    raw_findings = f"""
-    ANALSYT 1 FINDINGS:
-    {response1}
-
-    ANALYST 2 FINDINGS:
-    {response2}
-    """
-
-    # Final Step: Consolidation
-    consolidation_prompt = f"""
-    System Architecture: {architecture}
-    
-    Review and consolidate the following raw findings into a final master list:
-    {raw_findings}
-    """
-
-    final_response = llmConfig.get_llm_response(
-        prompt=consolidation_prompt,
-        system_message=CONSOLIDATOR_SYSTEM_PROMPT,
-        temperature=0.1,  # Lower temperature for precision during consolidation
-        model=model
-    )
-
-    return extract_threats_from_response(final_response, threat_category)
-
-# follows analyst -> corrector -> replicator pattern for collaborative threat analysis
-def analyze_collaboratively(architecture: Dict[str, Any], model: Optional[str] = None, system_analyst_prompt: str = None, system_corrector_prompt: str = None, system_replicator_prompt: str = None, output_file_1: str = None, output_file_2: str = None, threat_category: str = None) -> List[Dict[str, Any]]:
-    """
-    Analyze the system architecture for tampering threats using a collaborative approach.
-    
-    Args:
-        architecture: Dictionary containing the system architecture
-        model: Optional model name to use for the LLM
-        system_analyst_prompt: The system prompt for the analyst
-        system_corrector_prompt: The system prompt for the corrector
-        system_replicator_prompt: The system prompt for the replicator
-        output_file_1: The file path to save analyst's findings
-        output_file_2: The file path to save the corrector's findings
-        threat_category: The category of threats to identify
-    """
-    
-    prompt = f"""
-            System Architecture:
-            {architecture}
-
-            Identify all potential {threat_category.lower()} threats in this system.
-            """
-    
-    threatList1 = []
-    response1 = llmConfig.get_llm_response(
-        prompt=prompt,
-        system_message=system_analyst_prompt,
-        temperature=0.3,  # Slightly higher temperature for more variety in threats
-        model=model
-    )
-    threatList1.extend(extract_threats_from_response(response1, threat_category))
-
-    # with open("output/tampering_raw_gpt_text_collaborative2.json", "w") as f:
-    with open(output_file_1, "w") as f:
-        json.dump(threatList1, f, indent=2)
-
-    # Prepare the raw findings for the Validator LLM
-    raw_findings = f"""
-    THREAT FINDINGS:
-    {response1}
-    """
-
-    # Validation step
-    validation_prompt = f"""
-    System Architecture: {architecture}
-    
-    Review and validate the following threat findings into a final corrected list:
-    {raw_findings}
-    """
-
-    threatList2 = []
-    response2 = llmConfig.get_llm_response(
-        prompt=validation_prompt,
-        system_message=system_corrector_prompt,
-        temperature=0.1,  # Lower temperature for precision during consolidation
-        model=model
-    )
-    threatList2.extend(extract_threats_from_response(response2, threat_category))
-
-    # with open("output/tampering_validated_gpt_text_collaborative2.json", "w") as f:
-    with open(output_file_2, "w") as f:
-        json.dump(threatList2, f, indent=2)
-
-    # Prepare the validated findings for the Replicator LLM
-    validated_findings = f"""
-    THREAT FINDINGS:
-    {response2}
-    """
-
-    # Validation step
-    replication_prompt = f"""
-    System Architecture: {architecture}
-    
-    Review and replicate the threats when it's necessary based on the following threat findings into a final completed list with comprehensive coverage:
-    {validated_findings}
-    """
-
-    final_response = llmConfig.get_llm_response(
-        prompt=replication_prompt,
-        system_message=system_replicator_prompt,
-        temperature=0.1,  # Lower temperature for precision during consolidation
-        model=model
-    )
-    
-    return extract_threats_from_response(final_response, threat_category)
 

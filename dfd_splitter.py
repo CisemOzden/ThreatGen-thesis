@@ -286,23 +286,3 @@ class DFDSplitter:
                 "text": text,
             })
         return results
-
-
-if __name__ == "__main__":
-    # Quick manual check against your sample diagram — adjust the path,
-    # then eyeball that the printed sections match what we worked out by
-    # hand earlier in the conversation (8 interfaces + 6 internal zones
-    # for diagram 1; 2 interfaces + 3 internal zones for diagram 2).
-    from parser import ThreatDragonParser
-
-    p = ThreatDragonParser("input_jsons/auth.json")
-    p.load()
-    p.parse()
-
-    splitter = DFDSplitter()
-
-    # for d_index in range(len(p.diagrams)):
-    #     print(f"\n=== Diagram {d_index + 1} sections ===")
-        # for section in splitter.split_diagram(p, d_index):
-            # print(f"\n--- {section['section_id']} ({section['type']}) ---")
-        # print(section["text"])

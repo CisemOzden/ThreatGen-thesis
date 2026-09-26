@@ -22,7 +22,7 @@ Usage pattern:
 import json
 import time
 from dataclasses import dataclass, field, asdict
-from typing import Callable, Dict, List, Optional, Tuple
+from typing import Dict, List, Optional, Tuple
 
 from openai import OpenAI
 

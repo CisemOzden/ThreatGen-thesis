@@ -2,148 +2,14 @@ from collections import defaultdict
 import json
 import time
 from typing import Dict, Dict, List, Optional
-from matplotlib import category
-from unicodedata import category
 from openai import OpenAI
 
 from call_tracker import CallTracker
-from llm import llmConfig
 
-
-client = OpenAI()  # assumes OPENAI_API_KEY is set, same as your existing pipeline
-
-
-# def _anchor_key_for(t: dict, category: str) -> tuple:
-#     if category == "Spoofing":
-#         spoofed = tuple(sorted(t.get("spoofedIdentity", [])))
-#         deceived = tuple(sorted(t.get("deceivedComponent", [])))
-#         return (spoofed, deceived)
-#     return (tuple(sorted(t.get("target", []))),)
+client = OpenAI()  # assumes OPENAI_API_KEY is set
 
 
 _RISK_ORDER = {"low": 0, "medium": 1, "high": 2}
-
-DEDUP_SCHEMA = {
-    "type": "OBJECT",
-    "properties": {
-        "clusters": {
-            "type": "ARRAY",
-            "items": {
-                "type": "OBJECT",
-                "properties": {
-                    "group": {
-                        "type": "INTEGER"
-                    },
-                    "indices": {
-                        "type": "ARRAY",
-                        "items": {
-                            "type": "INTEGER"
-                        }
-                    },
-                    "reasoning": {
-                        "type": "STRING"
-                    },
-                    "merged_name": {
-                        "type": "STRING"
-                    },
-                    "merged_description": {
-                        "type": "STRING"
-                    },
-                    "merged_mitigations": {
-                        "type": "ARRAY",
-                        "items": {
-                            "type": "OBJECT",
-                            "properties": {
-                                "name": {"type": "STRING"},
-                                "description": {"type": "STRING"},
-                                "type": {
-                                    "type": "STRING",
-                                    "enum": [
-                                        "preventative",
-                                        "detective",
-                                        "corrective"
-                                    ]
-                                }
-                            },
-                            "required": [
-                                "name",
-                                "description",
-                                "type"
-                            ]
-                        }
-                    }
-                },
-                "required": [
-                    "group",
-                    "indices",
-                    "reasoning",
-                    "merged_name",
-                    "merged_description",
-                    "merged_mitigations"
-                ]
-            }
-        }
-    },
-    "required": ["clusters"]
-}
-
-SPOOFING_DEDUP_SCHEMA = {
-    "type": "OBJECT",
-    "properties": {
-        "clusters": {
-            "type": "ARRAY",
-            "items": {
-                "type": "OBJECT",
-                "properties": {
-                    "group": {
-                        "type": "INTEGER"
-                    },
-                    "reasoning": {
-                        "type": "STRING"
-                    },
-                    "merged_name": {
-                        "type": "STRING"
-                    },
-                    "merged_description": {
-                        "type": "STRING"
-                    },
-                    "merged_mitigations": {
-                        "type": "ARRAY",
-                        "items": {
-                            "type": "OBJECT",
-                            "properties": {
-                                "name": {"type": "STRING"},
-                                "description": {"type": "STRING"},
-                                "type": {
-                                    "type": "STRING",
-                                    "enum": [
-                                        "preventative",
-                                        "detective",
-                                        "corrective"
-                                    ]
-                                }
-                            },
-                            "required": [
-                                "name",
-                                "description",
-                                "type"
-                            ]
-                        }
-                    }
-                },
-                "required": [
-                    "group",
-                    "reasoning",
-                    "merged_name",
-                    "merged_description",
-                    "merged_mitigations"
-                ]
-            }
-        }
-    },
-    "required": ["clusters"]
-}
-
 
 class Deduper:
     def __init__(self, model: str = "gpt-4o-mini", client: OpenAI = None, tracker: Optional[CallTracker] = None, diagram_id: Optional[str] = None):
@@ -158,11 +24,9 @@ class Deduper:
         self.tracker = tracker
         self.diagram_id = diagram_id
 
-
     # ------------------------------------------------------------------
     # Deterministic anchor grouping -- no LLM involved
     # ------------------------------------------------------------------
- 
 
     @staticmethod
     def _max_risk_level(members: list) -> dict:
@@ -450,8 +314,6 @@ class Deduper:
                 diagram_id=self.diagram_id,
             )
 
-        #print(f"DEBUG: raw dedupe response for {category}:\n{raw[:1000]}")
-
         try:
             parsed = json.loads(raw)
         except json.JSONDecodeError:
@@ -485,88 +347,6 @@ class Deduper:
 
         return {"clusters": validated_clusters}
 
-
-    # version 2 (returning as usual threat format)
-    def dedupe_threats_2(self, threats: list, category: str) -> list:
-        if not threats:
-            return []
-
-        groups = self.group_threats_by_anchor(threats, category)
-        result = self._llm_dedupe_within_anchors(threats, groups, category)
-
-        merged_indices = set()
-        output = []
-
-        for cluster in result.get("clusters", []):
-            indices = cluster.get("indices", [])
-            # Safety check: reject any cluster that spans more than one anchor
-            # group, in case the model ignores the instruction — this should
-            # never legitimately happen given the prompt, but it's cheap
-            # insurance against exactly the kind of cross-anchor merge you
-            # explicitly don't want.
-
-            anchor_keys = {self._anchor_key_for(threats[i], category) for i in indices if 0 <= i < len(threats)}
-            if len(anchor_keys) > 1:
-                print(f"WARNING: dedupe suggested merging across different anchors {anchor_keys}, ignoring this cluster.")
-                continue
-
-            members = [threats[i] for i in indices if 0 <= i < len(threats)]
-            if len(members) < 2:
-                continue
-
-            combined_mitigations = []
-            seen_desc = set()
-            for m in members:
-                for mit in m.get("mitigations", []):
-                    desc = mit.get("description", "")
-                    if desc and desc not in seen_desc:
-                        combined_mitigations.append(mit)
-                        seen_desc.add(desc)
-                        
-            # if category == "Spoofing":
-            #     merged_anchor_fields = {
-            #         "spoofedIdentity": members[0].get("spoofedIdentity", []),
-            #         "deceivedComponent": members[0].get("deceivedComponent", []),
-            #     }
-            # else:
-            #     merged_anchor_fields = {"target": members[0].get("target", [])}
-
-            if category == "Spoofing":
-                all_deceived = []
-                seen = set()
-                for m in members:
-                    for d in m.get("deceivedComponent", []):
-                        if d not in seen:
-                            all_deceived.append(d)
-                            seen.add(d)
-                merged_anchor_fields = {
-                    "spoofedIdentity": members[0].get("spoofedIdentity", []),  # safe: guaranteed identical across members by the key
-                    "deceivedComponent": all_deceived,
-                }
-            else:
-                merged_anchor_fields = {"target": members[0].get("target", [])}
-
-            merged = {
-                "name": cluster.get("merged_name"),
-                "category": category,
-                **merged_anchor_fields,
-                "description": cluster.get("merged_description"),
-                "riskLevel": self._max_risk_level(members),
-                "mitigations": cluster.get("merged_mitigations"),
-                "diagramID": members[0].get("diagramID", ""),
-                "id": f"merged-{'-'.join(str(m.get('id', i)) for i, m in zip(indices, members))}",
-                "merged_from": [{"id": m.get("id"), "section": m.get("sourceSection"), "name": m.get("name")} for m in members],
-                "dedupe_reasoning": cluster.get("reasoning", ""),
-            }
-            output.append(merged)
-            merged_indices.update(indices)
-
-        for i, t in enumerate(threats):
-            if i not in merged_indices:
-                output.append(t)
-
-        return output
-
     def dedupe_all_categories(self, threats: List[dict]) -> List[dict]:
         by_category: Dict[str, List[dict]] = defaultdict(list)
         for t in threats:
@@ -576,17 +356,5 @@ class Deduper:
         for category, category_threats in by_category.items():
             all_deduped.extend(self.dedupe_threats(category_threats, category))
         return all_deduped
-
-# if __name__ == '__main__':
-#     input_path = "output/auth/3_d_text_gptmini_split_analyzer_enriched_d1.json"
-#     with open(input_path, "r") as f:
-#         threats = json.load(f)
-#     deduped_threats = dedupe_threats_2(threats, "Denial of Service", "gpt-4o-mini")
-
-#     output_path = input_path.replace(".json", "_deduped_v2.json")
-#     with open(output_path, "w") as f:
-#         json.dump(deduped_threats, f, indent=2)
-
-#     print(f"Saved {len(deduped_threats)} threats for diagram 1 to {output_path}")
 
 
