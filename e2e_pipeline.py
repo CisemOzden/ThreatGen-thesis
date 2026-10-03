@@ -62,7 +62,6 @@ def run_pipeline(
 
     diagram_timings = {}
 
-    num_diagrams = 1 #to test only first diagram
     for d_index in range(num_diagrams):
         diagram_number = d_index + 1
         diagram_start_time = time.time()
@@ -118,14 +117,6 @@ def run_pipeline(
             print(section)
             section_threats = stride_analyzer.analyze_threats_section(section=section, model=model, annotations=annotations_for_section, tracker=call_tracker, diagram_id=str(diagram_number))
             all_threats.extend(section_threats)
-
-        json_output_path = f"{output_dir}/threats_{experiment}_d{diagram_number}_temp.json"
-        with open(json_output_path, "w") as f:
-            json.dump(all_threats, f, indent=2)
-
-        # input_path = f"{output_dir}/threats_{experiment}_d{diagram_number}_temp.json"
-        # with open(input_path, "r") as f:
-        #     all_threats = json.load(f)
 
         # analyze_threats assigns id='threat-1', 'threat-2'... *within* each call,
         # so IDs collide across sections. Reassign globally; sourceSection above

@@ -5,14 +5,10 @@ Provides functions to interact with the LLM.
 
 from dotenv import load_dotenv
 import os
-import json
 from typing import Optional
 from openai import OpenAI
 import time
-import json
 import uuid
-import logging
-from pathlib import Path
 from datetime import datetime, timezone
 from typing import Optional
 
@@ -26,22 +22,6 @@ USE_OPENAI = os.getenv("USE_OPENAI", "true").lower() == "true"
 
 # Initialize the client with your API key
 client = OpenAI(api_key=OPENAI_API_KEY)
-
-
-# --- Logging setup ---
-LOG_DIR = Path(os.getenv("LLM_LOG_DIR", "logs"))
-LOG_DIR.mkdir(parents=True, exist_ok=True)
-LOG_FILE = LOG_DIR / "llm_calls.jsonl"
-
-
-def _log_call(record: dict) -> None:
-    """Append one call's metrics as a JSON line. Never let logging break the pipeline."""
-    try:
-        with open(LOG_FILE, "a") as f:
-            f.write(json.dumps(record) + "\n")
-    except Exception as e:
-        logging.warning(f"Failed to write LLM call log: {e}")
-
 
 def get_openai_response(
     prompt: str,
@@ -99,8 +79,6 @@ def get_openai_response(
                 "total_tokens": response.usage.total_tokens,
                 "raw_output": choice.message.content,
             })
-
-        _log_call(record)
 
         # NEW: also feed the shared CallTracker, if one was passed in.
         if tracker is not None:
